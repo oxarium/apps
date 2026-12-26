@@ -12,5 +12,11 @@
   "values": {
     "PUBLIC_URL": { "value": "${url}" }
   },
-  "login": { "note": "There is no password at first. Set one under Settings right after the install." }
+  "login": { "note": "There is no password at first. Set one under Settings right after the install." },
+  "translations": {
+    "id": {
+      "description": "Memberi tahu saat sebuah halaman web berubah.",
+      "note": "Awalnya tidak ada kata sandi. Tetapkan di Settings begitu selesai dipasang."
+    }
+  }
 }

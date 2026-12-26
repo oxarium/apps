@@ -13,5 +13,11 @@
     "DB_PASSWORD": { "generate": "password" },
     "PUBLIC_URL": { "value": "${url}" }
   },
-  "login": { "note": "Create the admin account at /ghost right after the install." }
+  "login": { "note": "Create the admin account at /ghost right after the install." },
+  "translations": {
+    "id": {
+      "description": "Situs untuk penulis, dengan buletin dan anggota berbayar.",
+      "note": "Buat akun admin di /ghost begitu selesai dipasang."
+    }
+  }
 }

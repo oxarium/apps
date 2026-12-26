@@ -18,5 +18,11 @@
     "user": "admin",
     "password": "umami",
     "note": "Everybody knows this password. Change it right after the first sign-in."
+  },
+  "translations": {
+    "id": {
+      "description": "Statistik situs tanpa cookie.",
+      "note": "Semua orang tahu kata sandi ini. Ganti begitu Anda masuk pertama kali."
+    }
   }
 }

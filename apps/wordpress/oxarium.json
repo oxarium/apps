@@ -14,5 +14,11 @@
   },
   "login": {
     "note": "The first visitor creates the admin account. Open the app right after the install."
+  },
+  "translations": {
+    "id": {
+      "description": "Situs atau blog, dengan tema dan plugin.",
+      "note": "Pengunjung pertama membuat akun admin. Buka aplikasinya begitu selesai dipasang."
+    }
   }
 }

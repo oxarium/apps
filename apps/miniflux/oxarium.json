@@ -19,5 +19,11 @@
   "login": {
     "user": "${ADMIN_USERNAME}",
     "password": "${ADMIN_PASSWORD}"
+  },
+  "translations": {
+    "id": {
+      "description": "Pembaca RSS dan Atom yang tenang.",
+      "ask": { "ADMIN_USERNAME": "Nama pengguna admin" }
+    }
   }
 }

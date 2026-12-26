@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/oxarium.schema.json",
   "name": "Uptime Kuma",
-  "description": "Watches your sites and services and tells you when one is down.",
+  "description": "Tells you when one of your sites or services is down.",
   "category": "monitoring",
   "tags": ["uptime", "status page", "alerts"],
   "website": "https://uptime.kuma.pet",
@@ -11,5 +11,11 @@
   "web": [{ "service": "uptime-kuma", "port": 3001 }],
   "login": {
     "note": "The first visitor creates the admin account. Open the app right after the install."
+  },
+  "translations": {
+    "id": {
+      "description": "Memberi tahu saat situs atau layanan Anda mati.",
+      "note": "Pengunjung pertama membuat akun admin. Buka aplikasinya begitu selesai dipasang."
+    }
   }
 }

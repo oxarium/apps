@@ -7,5 +7,10 @@
   "website": "https://it-tools.tech",
   "source": "https://github.com/CorentinTh/it-tools",
   "memory": 20,
-  "web": [{ "service": "it-tools", "port": 80 }]
+  "web": [{ "service": "it-tools", "port": 80 }],
+  "translations": {
+    "id": {
+      "description": "Alat kecil untuk developer: hash, token, konverter."
+    }
+  }
 }

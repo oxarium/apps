@@ -18,5 +18,11 @@
     "user": "admin@admin.com",
     "password": "password",
     "note": "Everybody knows this password. Change it right after the first sign-in."
+  },
+  "translations": {
+    "id": {
+      "description": "Dokumentasi yang disusun dalam rak, buku, dan halaman.",
+      "note": "Semua orang tahu kata sandi ini. Ganti begitu Anda masuk pertama kali."
+    }
   }
 }

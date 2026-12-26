@@ -8,5 +8,10 @@
   "docs": "https://github.com/PrivateBin/PrivateBin/wiki",
   "source": "https://github.com/PrivateBin/PrivateBin",
   "memory": 40,
-  "web": [{ "service": "privatebin", "port": 8080 }]
+  "web": [{ "service": "privatebin", "port": 8080 }],
+  "translations": {
+    "id": {
+      "description": "Bagikan teks yang hanya bisa dibuka oleh pembacanya."
+    }
+  }
 }

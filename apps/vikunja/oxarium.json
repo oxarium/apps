@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/oxarium.schema.json",
   "name": "Vikunja",
-  "description": "Tasks and projects as lists, boards, tables and a timeline.",
+  "description": "Tasks and projects as lists, boards and a timeline.",
   "category": "business",
   "tags": ["tasks", "kanban", "gantt"],
   "website": "https://vikunja.io",
@@ -16,5 +16,12 @@
     "PUBLIC_URL": { "value": "${url}" },
     "ENABLE_REGISTRATION": { "ask": "Everybody may sign up", "type": "choice", "choices": ["true", "false"] }
   },
-  "login": { "note": "Create your account, then set ENABLE_REGISTRATION to false so that nobody else can." }
+  "login": { "note": "Create your account, then set ENABLE_REGISTRATION to false so that nobody else can." },
+  "translations": {
+    "id": {
+      "description": "Tugas dan proyek dalam daftar, papan, dan lini masa.",
+      "note": "Buat akun Anda, lalu isi ENABLE_REGISTRATION dengan false supaya orang lain tidak bisa mendaftar.",
+      "ask": { "ENABLE_REGISTRATION": "Semua orang boleh mendaftar" }
+    }
+  }
 }

@@ -15,5 +15,11 @@
     "JWT_SECRET": { "generate": "hex" },
     "PUBLIC_URL": { "value": "${url}" }
   },
-  "login": { "note": "The first visitor creates the admin account. Open the app right after the install." }
+  "login": { "note": "The first visitor creates the admin account. Open the app right after the install." },
+  "translations": {
+    "id": {
+      "description": "Tabel seperti spreadsheet, di atas database sungguhan.",
+      "note": "Pengunjung pertama membuat akun admin. Buka aplikasinya begitu selesai dipasang."
+    }
+  }
 }

@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/oxarium.schema.json",
   "name": "FreshRSS",
-  "description": "A feed reader for you or for many people, with apps for the phone.",
+  "description": "A feed reader for one person or for many.",
   "category": "reading",
   "tags": ["rss", "news"],
   "website": "https://freshrss.org",
@@ -12,5 +12,12 @@
   "values": {
     "TIMEZONE": { "ask": "Time zone" }
   },
-  "login": { "note": "The first visitor sets it up. Choose SQLite there." }
+  "login": { "note": "The first visitor sets it up. Choose SQLite there." },
+  "translations": {
+    "id": {
+      "description": "Pembaca feed untuk satu orang atau banyak orang.",
+      "note": "Pengunjung pertama menyiapkannya. Pilih SQLite di sana.",
+      "ask": { "TIMEZONE": "Zona waktu" }
+    }
+  }
 }

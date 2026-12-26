@@ -14,5 +14,11 @@
     "PUBLIC_URL": { "value": "${url}" },
     "ADMIN_USER": { "ask": "Admin user name" }
   },
-  "login": { "user": "${ADMIN_USER}", "password": "${ADMIN_PASSWORD}" }
+  "login": { "user": "${ADMIN_USER}", "password": "${ADMIN_PASSWORD}" },
+  "translations": {
+    "id": {
+      "description": "Dasbor untuk metrik, log, dan data lain menurut waktu.",
+      "ask": { "ADMIN_USER": "Nama pengguna admin" }
+    }
+  }
 }

@@ -15,5 +15,12 @@
   },
   "login": {
     "note": "Everybody who knows a topic's name can read and write it. Choose names that nobody guesses, or set DEFAULT_ACCESS to deny-all."
+  },
+  "translations": {
+    "id": {
+      "description": "Kirim notifikasi ke ponsel Anda dari skrip apa pun.",
+      "note": "Siapa pun yang tahu nama topik bisa membaca dan menulisnya. Pilih nama yang sulit ditebak, atau isi DEFAULT_ACCESS dengan deny-all.",
+      "ask": { "DEFAULT_ACCESS": "Semua orang boleh" }
+    }
   }
 }

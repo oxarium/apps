@@ -13,5 +13,11 @@
     "user": "admin",
     "password": "admin",
     "note": "Everybody knows this password. Change it right after the first sign-in."
+  },
+  "translations": {
+    "id": {
+      "description": "Papan Kanban sederhana untuk proyek.",
+      "note": "Semua orang tahu kata sandi ini. Ganti begitu Anda masuk pertama kali."
+    }
   }
 }

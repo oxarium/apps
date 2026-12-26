@@ -9,5 +9,11 @@
   "source": "https://github.com/usememos/memos",
   "memory": 50,
   "web": [{ "service": "memos", "port": 5230 }],
-  "login": { "note": "The first visitor creates the admin account. Open the app right after the install." }
+  "login": { "note": "The first visitor creates the admin account. Open the app right after the install." },
+  "translations": {
+    "id": {
+      "description": "Catatan pendek untuk diri sendiri atau dibaca orang lain.",
+      "note": "Pengunjung pertama membuat akun admin. Buka aplikasinya begitu selesai dipasang."
+    }
+  }
 }

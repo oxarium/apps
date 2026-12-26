@@ -17,5 +17,11 @@
     "PUBLIC_URL": { "value": "${url}" },
     "ADMIN_EMAIL": { "ask": "Admin e-mail address", "type": "email" }
   },
-  "login": { "user": "${ADMIN_EMAIL}", "password": "${ADMIN_PASSWORD}" }
+  "login": { "user": "${ADMIN_EMAIL}", "password": "${ADMIN_PASSWORD}" },
+  "translations": {
+    "id": {
+      "description": "Pengelola konten dan data di atas database SQL.",
+      "ask": { "ADMIN_EMAIL": "Alamat email admin" }
+    }
+  }
 }

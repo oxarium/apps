@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/oxarium.schema.json",
   "name": "Stirling PDF",
-  "description": "Merge, split, sign, convert and read PDFs in the browser.",
+  "description": "Merge, split, sign and convert PDFs in the browser.",
   "category": "documents",
   "tags": ["pdf", "convert", "ocr"],
   "website": "https://www.stirlingpdf.com",
@@ -13,5 +13,11 @@
     "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
     "ADMIN_USERNAME": { "ask": "Admin user name" }
   },
-  "login": { "user": "${ADMIN_USERNAME}", "password": "${ADMIN_PASSWORD}" }
+  "login": { "user": "${ADMIN_USERNAME}", "password": "${ADMIN_PASSWORD}" },
+  "translations": {
+    "id": {
+      "description": "Gabung, pisah, tanda tangani, dan ubah PDF di browser.",
+      "ask": { "ADMIN_USERNAME": "Nama pengguna admin" }
+    }
+  }
 }

@@ -9,5 +9,11 @@
   "source": "https://github.com/actualbudget/actual",
   "memory": 300,
   "web": [{ "service": "actual", "port": 5006 }],
-  "login": { "note": "The first visitor sets the password. Open the app right after the install." }
+  "login": { "note": "The first visitor sets the password. Open the app right after the install." },
+  "translations": {
+    "id": {
+      "description": "Anggaran rumah tangga, satu amplop untuk tiap keperluan.",
+      "note": "Pengunjung pertama menentukan kata sandi. Buka aplikasinya begitu selesai dipasang."
+    }
+  }
 }

@@ -15,5 +15,11 @@
     "APP_SECRET": { "generate": "hex" },
     "PUBLIC_URL": { "value": "${url}" }
   },
-  "login": { "note": "The first visitor creates the admin account. Open the app right after the install." }
+  "login": { "note": "The first visitor creates the admin account. Open the app right after the install." },
+  "translations": {
+    "id": {
+      "description": "Wiki yang ditulis bersama oleh satu tim.",
+      "note": "Pengunjung pertama membuat akun admin. Buka aplikasinya begitu selesai dipasang."
+    }
+  }
 }

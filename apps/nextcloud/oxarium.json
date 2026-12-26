@@ -17,5 +17,11 @@
     "PUBLIC_URL": { "value": "${url}" },
     "ADMIN_USER": { "ask": "Admin user name" }
   },
-  "login": { "user": "${ADMIN_USER}", "password": "${ADMIN_PASSWORD}" }
+  "login": { "user": "${ADMIN_USER}", "password": "${ADMIN_PASSWORD}" },
+  "translations": {
+    "id": {
+      "description": "Berkas, kalender, dan kontak di server Anda sendiri.",
+      "ask": { "ADMIN_USER": "Nama pengguna admin" }
+    }
+  }
 }

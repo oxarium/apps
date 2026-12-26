@@ -17,5 +17,12 @@
   },
   "login": {
     "note": "The first visitor creates the admin account. Enter your provider and its key under Admin Panel, Settings, Connections."
+  },
+  "translations": {
+    "id": {
+      "description": "Halaman chat untuk model AI pilihan Anda.",
+      "note": "Pengunjung pertama membuat akun admin. Isi penyedia dan kuncinya di Admin Panel, Settings, Connections.",
+      "ask": { "OPENAI_API_BASE_URL": "Alamat API model", "OPENAI_API_KEY": "Kunci API model" }
+    }
   }
 }

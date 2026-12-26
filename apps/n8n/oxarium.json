@@ -18,5 +18,12 @@
   },
   "login": {
     "note": "The first visitor creates the owner's account. Open the app right after the install."
+  },
+  "translations": {
+    "id": {
+      "description": "Menghubungkan aplikasi Anda dan mengotomatiskan kerjanya.",
+      "note": "Pengunjung pertama membuat akun pemilik. Buka aplikasinya begitu selesai dipasang.",
+      "ask": { "TIMEZONE": "Zona waktu" }
+    }
   }
 }

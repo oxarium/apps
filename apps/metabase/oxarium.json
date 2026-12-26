@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/oxarium.schema.json",
   "name": "Metabase",
-  "description": "Questions to your databases, answered as charts and dashboards.",
+  "description": "Questions to your databases, answered as charts.",
   "category": "analytics",
   "tags": ["charts", "sql", "reports"],
   "website": "https://www.metabase.com",
@@ -15,5 +15,12 @@
     "SECRET_KEY": { "generate": "hex" },
     "JAVA_OPTIONS": { "ask": "Java options" }
   },
-  "login": { "note": "The first visitor creates the admin account. Open the app right after the install." }
+  "login": { "note": "The first visitor creates the admin account. Open the app right after the install." },
+  "translations": {
+    "id": {
+      "description": "Pertanyaan ke database Anda, dijawab dengan grafik.",
+      "note": "Pengunjung pertama membuat akun admin. Buka aplikasinya begitu selesai dipasang.",
+      "ask": { "JAVA_OPTIONS": "Opsi Java" }
+    }
+  }
 }

@@ -15,5 +15,12 @@
   },
   "login": {
     "note": "Create your account, then set SIGNUPS_ALLOWED to false so that nobody else can."
+  },
+  "translations": {
+    "id": {
+      "description": "Pengelola kata sandi yang cocok dengan aplikasi Bitwarden.",
+      "note": "Buat akun Anda, lalu isi SIGNUPS_ALLOWED dengan false supaya orang lain tidak bisa mendaftar.",
+      "ask": { "SIGNUPS_ALLOWED": "Semua orang boleh mendaftar" }
+    }
   }
 }

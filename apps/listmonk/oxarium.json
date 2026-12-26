@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/oxarium.schema.json",
   "name": "listmonk",
-  "description": "Newsletters and mailing lists, sent through your own SMTP server.",
+  "description": "Newsletters and mailing lists over your SMTP server.",
   "category": "email",
   "tags": ["newsletter", "mailing list"],
   "website": "https://listmonk.app",
@@ -19,5 +19,12 @@
     "user": "${ADMIN_USER}",
     "password": "${ADMIN_PASSWORD}",
     "note": "Enter your SMTP server under Settings before the first campaign."
+  },
+  "translations": {
+    "id": {
+      "description": "Buletin dan milis lewat server SMTP Anda sendiri.",
+      "note": "Isi server SMTP Anda di Settings sebelum kampanye pertama.",
+      "ask": { "ADMIN_USER": "Nama pengguna admin" }
+    }
   }
 }
