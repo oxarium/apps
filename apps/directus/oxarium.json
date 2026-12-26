@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Directus",
+  "description": "A content and data platform on top of a SQL database.",
+  "category": "website",
+  "tags": ["cms", "headless", "api"],
+  "website": "https://directus.io",
+  "docs": "https://directus.io/docs",
+  "source": "https://github.com/directus/directus",
+  "memory": 350,
+  "web": [{ "service": "directus", "port": 8055 }],
+  "managed": { "db": "postgres" },
+  "values": {
+    "DB_PASSWORD": { "generate": "password" },
+    "SECRET": { "generate": "hex" },
+    "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
+    "PUBLIC_URL": { "value": "${url}" }
+  },
+  "login": { "user": "${ADMIN_EMAIL}", "password": "${ADMIN_PASSWORD}" }
+}
