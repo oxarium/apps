@@ -9,9 +9,30 @@ Apps for [Oxarium](https://github.com/oxarium/oxarium), installed with one click
 
 | | App | |
 | --- | --- | --- |
+| <img src="apps/actual/logo.svg" width="24" height="24" alt=""> | [Actual Budget](apps/actual) | Your household budget, one envelope for every purpose. |
+| <img src="apps/bookstack/logo.svg" width="24" height="24" alt=""> | [BookStack](apps/bookstack) | Documentation in shelves, books and pages. |
+| <img src="apps/changedetection/logo.svg" width="24" height="24" alt=""> | [changedetection.io](apps/changedetection) | Tells you when a web page changes. |
+| <img src="apps/directus/logo.svg" width="24" height="24" alt=""> | [Directus](apps/directus) | A content and data platform on top of a SQL database. |
+| <img src="apps/docmost/logo.png" width="24" height="24" alt=""> | [Docmost](apps/docmost) | A wiki that a team writes together. |
+| <img src="apps/forgejo/logo.svg" width="24" height="24" alt=""> | [Forgejo](apps/forgejo) | Your own place for Git repositories, issues and pull requests. |
+| <img src="apps/freshrss/logo.svg" width="24" height="24" alt=""> | [FreshRSS](apps/freshrss) | A feed reader for you or for many people, with apps for the phone. |
+| <img src="apps/ghost/logo.png" width="24" height="24" alt=""> | [Ghost](apps/ghost) | A site for writers, with newsletters and paid members. |
+| <img src="apps/grafana/logo.svg" width="24" height="24" alt=""> | [Grafana](apps/grafana) | Dashboards for metrics, logs and everything with a time. |
+| <img src="apps/it-tools/logo.svg" width="24" height="24" alt=""> | [IT Tools](apps/it-tools) | Small helpers for developers: hashes, tokens, converters. |
+| <img src="apps/kanboard/logo.svg" width="24" height="24" alt=""> | [Kanboard](apps/kanboard) | A plain Kanban board for projects. |
+| <img src="apps/linkding/logo.svg" width="24" height="24" alt=""> | [linkding](apps/linkding) | Bookmarks with tags, search and a browser extension. |
 | <img src="apps/listmonk/logo.svg" width="24" height="24" alt=""> | [listmonk](apps/listmonk) | Newsletters and mailing lists, sent through your own SMTP server. |
+| <img src="apps/mattermost/logo.svg" width="24" height="24" alt=""> | [Mattermost](apps/mattermost) | Team chat with channels, threads and calls. |
+| <img src="apps/memos/logo.svg" width="24" height="24" alt=""> | [Memos](apps/memos) | Short notes in one stream, for yourself or for others to read. |
+| <img src="apps/metabase/logo.svg" width="24" height="24" alt=""> | [Metabase](apps/metabase) | Questions to your databases, answered as charts and dashboards. |
 | <img src="apps/miniflux/logo.svg" width="24" height="24" alt=""> | [Miniflux](apps/miniflux) | A quiet feed reader for RSS and Atom. |
 | <img src="apps/n8n/logo.svg" width="24" height="24" alt=""> | [n8n](apps/n8n) | Connects your apps and automates work between them. |
+| <img src="apps/nextcloud/logo.svg" width="24" height="24" alt=""> | [Nextcloud](apps/nextcloud) | Files, calendars and contacts on your own server. |
+| <img src="apps/nocodb/logo.svg" width="24" height="24" alt=""> | [NocoDB](apps/nocodb) | Tables like a spreadsheet, on a real database. |
+| <img src="apps/ntfy/logo.svg" width="24" height="24" alt=""> | [ntfy](apps/ntfy) | Push messages to your phone from any script. |
+| <img src="apps/open-webui/logo.svg" width="24" height="24" alt=""> | [Open WebUI](apps/open-webui) | A chat page for the AI models you choose. |
+| <img src="apps/paperless-ngx/logo.svg" width="24" height="24" alt=""> | [Paperless-ngx](apps/paperless-ngx) | Scans and PDFs, read by OCR, sorted and easy to find again. |
+| <img src="apps/privatebin/logo.svg" width="24" height="24" alt=""> | [PrivateBin](apps/privatebin) | Share a text that only the reader can decrypt. |
 | <img src="apps/umami/logo.svg" width="24" height="24" alt=""> | [Umami](apps/umami) | Website statistics without cookies. |
 | <img src="apps/uptime-kuma/logo.svg" width="24" height="24" alt=""> | [Uptime Kuma](apps/uptime-kuma) | Watches your sites and services and tells you when one is down. |
 | <img src="apps/vaultwarden/logo.svg" width="24" height="24" alt=""> | [Vaultwarden](apps/vaultwarden) | A password manager that works with the Bitwarden apps. |
