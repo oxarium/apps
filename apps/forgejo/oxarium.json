@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Forgejo",
+  "description": "Your own place for Git repositories, issues and pull requests.",
+  "category": "development",
+  "tags": ["git", "code"],
+  "website": "https://forgejo.org",
+  "docs": "https://forgejo.org/docs/",
+  "source": "https://codeberg.org/forgejo/forgejo",
+  "memory": 200,
+  "web": [{ "service": "forgejo", "port": 3000 }],
+  "managed": { "db": "postgres" },
+  "values": {
+    "DB_PASSWORD": { "generate": "password" },
+    "SECRET_KEY": { "generate": "hex" },
+    "PUBLIC_URL": { "value": "${url}" }
+  },
+  "login": { "note": "Whoever registers first is the admin. Repositories are cloned over HTTPS." }
+}
