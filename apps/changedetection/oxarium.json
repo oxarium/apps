@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "changedetection.io",
+  "description": "Tells you when a web page changes.",
+  "category": "monitoring",
+  "tags": ["watch", "alerts"],
+  "website": "https://changedetection.io",
+  "docs": "https://github.com/dgtlmoon/changedetection.io/wiki",
+  "source": "https://github.com/dgtlmoon/changedetection.io",
+  "memory": 200,
+  "web": [{ "service": "changedetection", "port": 5000 }],
+  "values": {
+    "PUBLIC_URL": { "value": "${url}" }
+  },
+  "login": { "note": "There is no password at first. Set one under Settings right after the install." }
+}

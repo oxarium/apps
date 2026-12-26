@@ -1,0 +1,12 @@
+services:
+  changedetection:
+    image: ghcr.io/dgtlmoon/changedetection.io:0.71.5
+    restart: always
+    environment:
+      BASE_URL: ${PUBLIC_URL}
+      USE_X_SETTINGS: "1"
+    volumes:
+      - data:/datastore
+
+volumes:
+  data:
