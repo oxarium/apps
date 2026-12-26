@@ -103,8 +103,10 @@ def sources_of(service):
 def managed_problem(name, services):
     service = services[name]
     image = str(service.get("image", "")).split("@")[0]
-    last = image.rsplit("/", 2)[-2:]
-    if last[-1].split(":")[0] not in ("postgres", "pgvector") or (last[-1].startswith("pgvector") and last[0] != "pgvector"):
+    # The part before the first slash is a registry when it looks like a host. `supabase/postgres` is another image.
+    host, _, rest = image.partition("/")
+    path = rest if rest and (any(c in host for c in ".:") or host == "localhost") else image
+    if path.split(":")[0] not in ("postgres", "library/postgres", "pgvector/pgvector"):
         return f"is `{image}`; only the images `postgres` and `pgvector/pgvector` can be managed"
     for key in ("command", "entrypoint", "configs"):
         if service.get(key):
