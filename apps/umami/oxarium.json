@@ -1,0 +1,22 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Umami",
+  "description": "Website statistics without cookies.",
+  "category": "analytics",
+  "tags": ["statistics", "privacy"],
+  "website": "https://umami.is",
+  "docs": "https://umami.is/docs",
+  "source": "https://github.com/umami-software/umami",
+  "memory": 300,
+  "web": [{ "service": "umami", "port": 3000 }],
+  "managed": { "db": "postgres" },
+  "values": {
+    "DB_PASSWORD": { "generate": "password" },
+    "APP_SECRET": { "generate": "hex" }
+  },
+  "login": {
+    "user": "admin",
+    "password": "umami",
+    "note": "Everybody knows this password. Change it right after the first sign-in."
+  }
+}
