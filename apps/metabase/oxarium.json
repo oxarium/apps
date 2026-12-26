@@ -1,0 +1,18 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Metabase",
+  "description": "Questions to your databases, answered as charts and dashboards.",
+  "category": "analytics",
+  "tags": ["charts", "sql", "reports"],
+  "website": "https://www.metabase.com",
+  "docs": "https://www.metabase.com/docs/latest/",
+  "source": "https://github.com/metabase/metabase",
+  "memory": 1000,
+  "web": [{ "service": "metabase", "port": 3000 }],
+  "managed": { "db": "postgres" },
+  "values": {
+    "DB_PASSWORD": { "generate": "password" },
+    "SECRET_KEY": { "generate": "hex" }
+  },
+  "login": { "note": "The first visitor creates the admin account. Open the app right after the install." }
+}
