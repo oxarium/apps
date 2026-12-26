@@ -1,0 +1,11 @@
+services:
+  code-server:
+    image: codercom/code-server:4.151.0
+    restart: always
+    environment:
+      PASSWORD: ${ADMIN_PASSWORD}
+    volumes:
+      - home:/home/coder
+
+volumes:
+  home:
