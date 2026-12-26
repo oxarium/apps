@@ -1,0 +1,18 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "WordPress",
+  "description": "A website or a blog, with themes and plugins.",
+  "category": "website",
+  "tags": ["cms", "blog"],
+  "website": "https://wordpress.org",
+  "docs": "https://wordpress.org/documentation/",
+  "source": "https://github.com/WordPress/WordPress",
+  "memory": 400,
+  "web": [{ "service": "wordpress", "port": 80 }],
+  "values": {
+    "DB_PASSWORD": { "generate": "password" }
+  },
+  "login": {
+    "note": "The first visitor creates the admin account. Open the app right after the install."
+  }
+}
