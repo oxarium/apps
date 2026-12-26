@@ -11,7 +11,8 @@
   "web": [{ "service": "linkding", "port": 9090 }],
   "values": {
     "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
-    "PUBLIC_URL": { "value": "${url}" }
+    "PUBLIC_URL": { "value": "${url}" },
+    "ADMIN_USER": { "ask": "Admin user name" }
   },
-  "login": { "user": "admin", "password": "${ADMIN_PASSWORD}" }
+  "login": { "user": "${ADMIN_USER}", "password": "${ADMIN_PASSWORD}" }
 }

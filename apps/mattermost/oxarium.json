@@ -12,7 +12,8 @@
   "managed": { "db": "postgres" },
   "values": {
     "DB_PASSWORD": { "generate": "password" },
-    "PUBLIC_URL": { "value": "${url}" }
+    "PUBLIC_URL": { "value": "${url}" },
+    "TIMEZONE": { "ask": "Time zone" }
   },
   "login": { "note": "The first visitor creates the admin account. Open the app right after the install." }
 }

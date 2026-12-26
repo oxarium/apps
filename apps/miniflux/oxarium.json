@@ -13,10 +13,11 @@
   "values": {
     "DB_PASSWORD": { "generate": "password" },
     "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
-    "BASE_URL": { "value": "${url}" }
+    "BASE_URL": { "value": "${url}" },
+    "ADMIN_USERNAME": { "ask": "Admin user name" }
   },
   "login": {
-    "user": "admin",
+    "user": "${ADMIN_USERNAME}",
     "password": "${ADMIN_PASSWORD}"
   }
 }

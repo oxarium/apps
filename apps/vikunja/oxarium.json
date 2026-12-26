@@ -13,7 +13,8 @@
   "values": {
     "DB_PASSWORD": { "generate": "password" },
     "SECRET": { "generate": "hex" },
-    "PUBLIC_URL": { "value": "${url}" }
+    "PUBLIC_URL": { "value": "${url}" },
+    "ENABLE_REGISTRATION": { "ask": "Everybody may sign up", "type": "choice", "choices": ["true", "false"] }
   },
   "login": { "note": "Create your account, then set ENABLE_REGISTRATION to false so that nobody else can." }
 }

@@ -9,5 +9,8 @@
   "source": "https://github.com/FreshRSS/FreshRSS",
   "memory": 80,
   "web": [{ "service": "freshrss", "port": 80 }],
+  "values": {
+    "TIMEZONE": { "ask": "Time zone" }
+  },
   "login": { "note": "The first visitor sets it up. Choose SQLite there." }
 }

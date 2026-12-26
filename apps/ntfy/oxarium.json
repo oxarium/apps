@@ -10,7 +10,8 @@
   "memory": 40,
   "web": [{ "service": "ntfy", "port": 80 }],
   "values": {
-    "PUBLIC_URL": { "value": "${url}" }
+    "PUBLIC_URL": { "value": "${url}" },
+    "DEFAULT_ACCESS": { "ask": "Everybody may", "type": "choice", "choices": ["read-write", "read-only", "write-only", "deny-all"] }
   },
   "login": {
     "note": "Everybody who knows a topic's name can read and write it. Choose names that nobody guesses, or set DEFAULT_ACCESS to deny-all."

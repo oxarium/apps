@@ -11,7 +11,9 @@
   "web": [{ "service": "open-webui", "port": 8080 }],
   "values": {
     "SECRET_KEY": { "generate": "hex" },
-    "PUBLIC_URL": { "value": "${url}" }
+    "PUBLIC_URL": { "value": "${url}" },
+    "OPENAI_API_BASE_URL": { "ask": "Address of the model API", "type": "url" },
+    "OPENAI_API_KEY": { "ask": "Key of the model API", "type": "secret" }
   },
   "login": {
     "note": "The first visitor creates the admin account. Enter your provider and its key under Admin Panel, Settings, Connections."

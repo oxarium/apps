@@ -12,10 +12,11 @@
   "managed": { "db": "postgres" },
   "values": {
     "DB_PASSWORD": { "generate": "password" },
-    "ADMIN_PASSWORD": { "generate": "password", "length": 24 }
+    "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
+    "ADMIN_USER": { "ask": "Admin user name" }
   },
   "login": {
-    "user": "admin",
+    "user": "${ADMIN_USER}",
     "password": "${ADMIN_PASSWORD}",
     "note": "Enter your SMTP server under Settings before the first campaign."
   }

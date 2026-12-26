@@ -12,7 +12,8 @@
   "managed": { "db": "postgres" },
   "values": {
     "DB_PASSWORD": { "generate": "password" },
-    "SECRET_KEY": { "generate": "hex" }
+    "SECRET_KEY": { "generate": "hex" },
+    "JAVA_OPTIONS": { "ask": "Java options" }
   },
   "login": { "note": "The first visitor creates the admin account. Open the app right after the install." }
 }

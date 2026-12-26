@@ -10,7 +10,8 @@
   "memory": 60,
   "web": [{ "service": "vaultwarden", "port": 80 }],
   "values": {
-    "DOMAIN": { "value": "${url}" }
+    "DOMAIN": { "value": "${url}" },
+    "SIGNUPS_ALLOWED": { "ask": "Everybody may sign up", "type": "choice", "choices": ["true", "false"] }
   },
   "login": {
     "note": "Create your account, then set SIGNUPS_ALLOWED to false so that nobody else can."

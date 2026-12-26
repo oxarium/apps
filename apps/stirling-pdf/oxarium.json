@@ -10,7 +10,8 @@
   "memory": 900,
   "web": [{ "service": "stirling-pdf", "port": 8080 }],
   "values": {
-    "ADMIN_PASSWORD": { "generate": "password", "length": 24 }
+    "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
+    "ADMIN_USERNAME": { "ask": "Admin user name" }
   },
-  "login": { "user": "admin", "password": "${ADMIN_PASSWORD}" }
+  "login": { "user": "${ADMIN_USERNAME}", "password": "${ADMIN_PASSWORD}" }
 }
