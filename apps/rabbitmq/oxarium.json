@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "RabbitMQ",
+  "description": "Queues that pass messages from one service to another.",
+  "category": "database",
+  "tags": ["queue", "amqp", "messages"],
+  "website": "https://www.rabbitmq.com",
+  "docs": "https://www.rabbitmq.com/docs",
+  "source": "https://github.com/rabbitmq/rabbitmq-server",
+  "memory": 130,
+  "oxarium": "0.3.0",
+  "gives": { "RABBITMQ_URL": "amqp://app:${RABBITMQ_PASSWORD}@${name}:5672" },
+  "values": { "RABBITMQ_PASSWORD": { "generate": "password" } },
+  "translations": { "id": { "description": "Antrean yang meneruskan pesan antarlayanan." } }
+}

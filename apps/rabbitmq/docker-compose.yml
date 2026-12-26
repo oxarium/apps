@@ -1,0 +1,19 @@
+services:
+  rabbitmq:
+    image: rabbitmq:4.4.2-alpine
+    restart: always
+    # Its data lies in a folder of this name.
+    hostname: rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: app
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD}
+    volumes:
+      - data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "nc", "-z", "127.0.0.1", "5672"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  data:
