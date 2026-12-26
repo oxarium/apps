@@ -1,0 +1,22 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "listmonk",
+  "description": "Newsletters and mailing lists, sent through your own SMTP server.",
+  "category": "email",
+  "tags": ["newsletter", "mailing list"],
+  "website": "https://listmonk.app",
+  "docs": "https://listmonk.app/docs/",
+  "source": "https://github.com/knadh/listmonk",
+  "memory": 60,
+  "web": [{ "service": "listmonk", "port": 9000 }],
+  "managed": { "db": "postgres" },
+  "values": {
+    "DB_PASSWORD": { "generate": "password" },
+    "ADMIN_PASSWORD": { "generate": "password", "length": 24 }
+  },
+  "login": {
+    "user": "admin",
+    "password": "${ADMIN_PASSWORD}",
+    "note": "Enter your SMTP server under Settings before the first campaign."
+  }
+}
