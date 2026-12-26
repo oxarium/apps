@@ -35,7 +35,7 @@ jobs:
       - id: changed
         name: Which apps to start
         env:
-          BASE: ${{ github.event.pull_request.base.sha }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: echo "apps=$(python3 scripts/changed.py "$BASE")" | tee -a "$GITHUB_OUTPUT"
 
   start:
@@ -57,3 +57,42 @@ jobs:
         env:
           APP: ${{ matrix.app }}
         run: python3 scripts/try.py "$APP"
+
+  # What Oxarium servers read: https://github.com/oxarium/apps/releases/latest/download/catalog.tar.gz
+  catalog:
+    needs: [rules, start]
+    if: always() && needs.rules.result == 'success' && (needs.start.result == 'success' || needs.start.result == 'skipped')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: python3 -m pip install --quiet --break-system-packages -r requirements.txt
+      - run: python3 scripts/catalog.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: catalog
+          path: dist/
+          retention-days: 7
+
+  publish:
+    needs: catalog
+    if: always() && needs.catalog.result == 'success' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write # a release; this job runs no file of the repository
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: catalog
+          path: dist
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: catalog-${{ github.run_number }}
+        run: |
+          (cd dist && sha256sum -c SHA256SUMS)
+          gh release create "$TAG" dist/catalog.tar.gz dist/SHA256SUMS --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "Catalogue $GITHUB_RUN_NUMBER" --notes "The apps as of ${GITHUB_SHA:0:7}." --latest
