@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Odoo",
+  "description": "Sales, stock, invoices and a web shop in one place.",
+  "category": "business",
+  "tags": ["erp", "crm", "accounting", "shop"],
+  "website": "https://www.odoo.com",
+  "docs": "https://www.odoo.com/documentation",
+  "source": "https://github.com/odoo/odoo",
+  "memory": 450,
+  "web": [{ "service": "odoo", "port": 8069 }],
+  "values": {
+    "DB_PASSWORD": { "generate": "password" }
+  },
+  "login": {
+    "note": "The first page makes your database and its admin account. Open it right after the install."
+  },
+  "translations": {
+    "id": {
+      "description": "Penjualan, stok, faktur, dan toko online di satu tempat.",
+      "note": "Halaman pertama membuat database dan akun adminnya. Buka begitu selesai dipasang."
+    }
+  }
+}
