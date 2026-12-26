@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Stirling PDF",
+  "description": "Merge, split, sign, convert and read PDFs in the browser.",
+  "category": "documents",
+  "tags": ["pdf", "convert", "ocr"],
+  "website": "https://www.stirlingpdf.com",
+  "docs": "https://docs.stirlingpdf.com",
+  "source": "https://github.com/Stirling-Tools/Stirling-PDF",
+  "memory": 900,
+  "web": [{ "service": "stirling-pdf", "port": 8080 }],
+  "values": {
+    "ADMIN_PASSWORD": { "generate": "password", "length": 24 }
+  },
+  "login": { "user": "admin", "password": "${ADMIN_PASSWORD}" }
+}
