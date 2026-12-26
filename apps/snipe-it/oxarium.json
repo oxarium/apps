@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Snipe-IT",
+  "description": "Laptops, licences and other equipment, and who has them.",
+  "category": "business",
+  "tags": ["assets", "inventory"],
+  "website": "https://snipeitapp.com",
+  "docs": "https://snipe-it.readme.io",
+  "source": "https://github.com/grokability/snipe-it",
+  "memory": 200,
+  "web": [{ "service": "snipe-it", "port": 80 }],
+  "values": {
+    "DB_PASSWORD": { "generate": "password" },
+    "APP_KEY": { "generate": "base64", "length": 32 },
+    "PUBLIC_URL": { "value": "${url}" },
+    "TIMEZONE": { "ask": "Time zone" },
+    "LANGUAGE": { "ask": "Language, such as en-US or id-ID" },
+    "MAIL_FROM": { "ask": "Sender of e-mails", "type": "email" }
+  },
+  "login": { "note": "The first visitor creates the admin account. Open the app right after the install." },
+  "translations": {
+    "id": {
+      "description": "Laptop, lisensi, dan alat lain, serta siapa pemegangnya.",
+      "note": "Pengunjung pertama membuat akun admin. Buka aplikasinya begitu selesai dipasang.",
+      "ask": { "TIMEZONE": "Zona waktu", "LANGUAGE": "Bahasa, misalnya en-US atau id-ID", "MAIL_FROM": "Pengirim email" }
+    }
+  }
+}
