@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/oxarium/apps/main/schema/oxarium.schema.json",
+  "title": "oxarium.json",
+  "description": "What Oxarium needs to know about an app beyond its docker-compose.yml.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "description", "category", "website", "memory", "web"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "name": { "type": "string", "minLength": 1, "maxLength": 40, "description": "The app's name as its makers write it." },
+    "description": { "type": "string", "minLength": 10, "maxLength": 80, "description": "One sentence: what somebody does with it." },
+    "category": {
+      "enum": ["ai", "analytics", "automation", "business", "chat", "database", "development", "documents", "email", "files", "media", "monitoring", "reading", "security", "website", "other"]
+    },
+    "tags": { "type": "array", "maxItems": 6, "uniqueItems": true, "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9 .+-]{0,23}$" } },
+    "website": { "$ref": "#/$defs/link" },
+    "docs": { "$ref": "#/$defs/link" },
+    "source": { "$ref": "#/$defs/link" },
+    "memory": { "type": "integer", "minimum": 10, "maximum": 32768, "description": "MiB that the whole app takes in normal use, without the services under `managed`." },
+    "web": {
+      "type": "array", "minItems": 1, "maxItems": 5,
+      "description": "The services that get an address. The first one is the app's.",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["service", "port"],
+        "properties": {
+          "service": { "$ref": "#/$defs/service" },
+          "port": { "type": "integer", "minimum": 1, "maximum": 65535 },
+          "path": { "type": "string", "pattern": "^/[^\\s]*$", "maxLength": 200, "description": "What `Open` opens, `/` by default." }
+        }
+      }
+    },
+    "managed": {
+      "type": "object", "maxProperties": 5,
+      "description": "Services of the compose file that Oxarium provides itself instead of starting their container.",
+      "propertyNames": { "$ref": "#/$defs/service" },
+      "additionalProperties": {
+        "oneOf": [
+          { "const": "postgres" },
+          {
+            "type": "object", "additionalProperties": false, "required": ["type"],
+            "properties": { "type": { "const": "postgres" }, "extensions": { "type": "array", "uniqueItems": true, "items": { "enum": ["vector"] } } }
+          }
+        ]
+      }
+    },
+    "values": {
+      "type": "object", "maxProperties": 50,
+      "description": "How each `${NAME}` of the compose file gets its value.",
+      "propertyNames": { "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$" },
+      "additionalProperties": {
+        "oneOf": [
+          {
+            "type": "object", "additionalProperties": false, "required": ["generate"],
+            "properties": { "generate": { "enum": ["password", "hex", "base64", "uuid", "username"] }, "length": { "type": "integer", "minimum": 8, "maximum": 128 } }
+          },
+          {
+            "type": "object", "additionalProperties": false, "required": ["ask"],
+            "properties": {
+              "ask": { "type": "string", "minLength": 2, "maxLength": 80 },
+              "type": { "enum": ["text", "email", "url", "number", "secret", "choice"] },
+              "choices": { "type": "array", "minItems": 2, "maxItems": 20, "items": { "type": "string" } },
+              "default": { "type": "string" },
+              "optional": { "type": "boolean" }
+            }
+          },
+          {
+            "type": "object", "additionalProperties": false, "required": ["value"],
+            "properties": { "value": { "type": "string", "maxLength": 500, "description": "A fixed text. `${url}` and `${host}` are the app's address; `${url.<service>}` and `${host.<service>}` those of the others." } }
+          }
+        ]
+      }
+    },
+    "login": {
+      "type": "object", "additionalProperties": false, "minProperties": 1,
+      "description": "Shown once the app runs.",
+      "properties": {
+        "user": { "type": "string", "maxLength": 200 },
+        "password": { "type": "string", "maxLength": 200 },
+        "note": { "type": "string", "maxLength": 200 }
+      }
+    }
+  },
+  "$defs": {
+    "link": { "type": "string", "pattern": "^https://[^\\s]+$", "maxLength": 300 },
+    "service": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,62}$" }
+  }
+}
