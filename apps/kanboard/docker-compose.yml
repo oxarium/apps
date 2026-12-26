@@ -1,0 +1,11 @@
+services:
+  kanboard:
+    image: kanboard/kanboard:v1.2.60
+    restart: always
+    volumes:
+      - data:/var/www/app/data
+      - plugins:/var/www/app/plugins
+
+volumes:
+  data:
+  plugins:

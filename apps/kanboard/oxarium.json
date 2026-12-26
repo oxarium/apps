@@ -1,0 +1,17 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Kanboard",
+  "description": "A plain Kanban board for projects.",
+  "category": "business",
+  "tags": ["kanban", "projects", "tasks"],
+  "website": "https://kanboard.org",
+  "docs": "https://docs.kanboard.org",
+  "source": "https://github.com/kanboard/kanboard",
+  "memory": 60,
+  "web": [{ "service": "kanboard", "port": 80 }],
+  "login": {
+    "user": "admin",
+    "password": "admin",
+    "note": "Everybody knows this password. Change it right after the first sign-in."
+  }
+}
