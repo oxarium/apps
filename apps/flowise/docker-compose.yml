@@ -1,0 +1,17 @@
+services:
+  flowise:
+    image: flowiseai/flowise:3.1.4
+    restart: always
+    environment:
+      PORT: "3000"
+      APP_URL: ${PUBLIC_URL}
+      DATABASE_PATH: /home/node/.flowise
+      SECRETKEY_PATH: /home/node/.flowise
+      BLOB_STORAGE_PATH: /home/node/.flowise/storage
+      NUMBER_OF_PROXIES: "1"
+      DISABLE_FLOWISE_TELEMETRY: "true"
+    volumes:
+      - home:/home/node
+
+volumes:
+  home:
