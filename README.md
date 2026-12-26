@@ -33,9 +33,11 @@ Apps for [Oxarium](https://github.com/oxarium/oxarium), installed with one click
 | <img src="apps/open-webui/logo.svg" width="24" height="24" alt=""> | [Open WebUI](apps/open-webui) | A chat page for the AI models you choose. |
 | <img src="apps/paperless-ngx/logo.svg" width="24" height="24" alt=""> | [Paperless-ngx](apps/paperless-ngx) | Scans and PDFs, read by OCR, sorted and easy to find again. |
 | <img src="apps/privatebin/logo.svg" width="24" height="24" alt=""> | [PrivateBin](apps/privatebin) | Share a text that only the reader can decrypt. |
+| <img src="apps/stirling-pdf/logo.svg" width="24" height="24" alt=""> | [Stirling PDF](apps/stirling-pdf) | Merge, split, sign, convert and read PDFs in the browser. |
 | <img src="apps/umami/logo.svg" width="24" height="24" alt=""> | [Umami](apps/umami) | Website statistics without cookies. |
 | <img src="apps/uptime-kuma/logo.svg" width="24" height="24" alt=""> | [Uptime Kuma](apps/uptime-kuma) | Watches your sites and services and tells you when one is down. |
 | <img src="apps/vaultwarden/logo.svg" width="24" height="24" alt=""> | [Vaultwarden](apps/vaultwarden) | A password manager that works with the Bitwarden apps. |
+| <img src="apps/vikunja/logo.svg" width="24" height="24" alt=""> | [Vikunja](apps/vikunja) | Tasks and projects as lists, boards, tables and a timeline. |
 | <img src="apps/wordpress/logo.svg" width="24" height="24" alt=""> | [WordPress](apps/wordpress) | A website or a blog, with themes and plugins. |
 
 <!-- /apps -->
