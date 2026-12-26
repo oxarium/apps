@@ -1,0 +1,18 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Mattermost",
+  "description": "Team chat with channels, threads and calls.",
+  "category": "chat",
+  "tags": ["team", "messages"],
+  "website": "https://mattermost.com",
+  "docs": "https://docs.mattermost.com",
+  "source": "https://github.com/mattermost/mattermost",
+  "memory": 500,
+  "web": [{ "service": "mattermost", "port": 8065 }],
+  "managed": { "db": "postgres" },
+  "values": {
+    "DB_PASSWORD": { "generate": "password" },
+    "PUBLIC_URL": { "value": "${url}" }
+  },
+  "login": { "note": "The first visitor creates the admin account. Open the app right after the install." }
+}
