@@ -1,0 +1,23 @@
+services:
+  mariadb:
+    image: mariadb:12.3.4
+    restart: always
+    command:
+      - --innodb-buffer-pool-size=${BUFFER_POOL:-128M}
+      - --max-connections=100
+    environment:
+      MARIADB_DATABASE: app
+      MARIADB_USER: app
+      MARIADB_PASSWORD: ${MARIADB_PASSWORD}
+      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD}
+      MARIADB_AUTO_UPGRADE: "1"
+    volumes:
+      - data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  data:

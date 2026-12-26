@@ -1,0 +1,35 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "MariaDB",
+  "description": "A free relative of MySQL that takes less memory.",
+  "category": "database",
+  "tags": ["sql", "mysql", "laravel", "php"],
+  "website": "https://mariadb.org",
+  "docs": "https://mariadb.com/docs/server/",
+  "source": "https://github.com/MariaDB/server",
+  "memory": 120,
+  "oxarium": "0.3.0",
+  "gives": {
+    "MYSQL_URL": "mysql://app:${MARIADB_PASSWORD}@${name}:3306/app",
+    "MYSQL_HOST": "${name}",
+    "MYSQL_PORT": "3306",
+    "MYSQL_DATABASE": "app",
+    "MYSQL_USER": "app",
+    "MYSQL_PASSWORD": "${MARIADB_PASSWORD}"
+  },
+  "values": {
+    "MARIADB_PASSWORD": { "generate": "password" },
+    "MARIADB_ROOT_PASSWORD": { "generate": "password" },
+    "BUFFER_POOL": {
+      "ask": "Memory for tables that are read often",
+      "type": "choice",
+      "choices": ["64M", "128M", "512M", "2G"]
+    }
+  },
+  "translations": {
+    "id": {
+      "description": "Kerabat MySQL yang bebas dan lebih hemat memori.",
+      "ask": { "BUFFER_POOL": "Memori untuk tabel yang sering dibaca" }
+    }
+  }
+}
