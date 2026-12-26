@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "FreshRSS",
+  "description": "A feed reader for you or for many people, with apps for the phone.",
+  "category": "reading",
+  "tags": ["rss", "news"],
+  "website": "https://freshrss.org",
+  "docs": "https://freshrss.github.io/FreshRSS/",
+  "source": "https://github.com/FreshRSS/FreshRSS",
+  "memory": 80,
+  "web": [{ "service": "freshrss", "port": 80 }],
+  "login": { "note": "The first visitor sets it up. Choose SQLite there." }
+}
