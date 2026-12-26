@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Open WebUI",
+  "description": "A chat page for the AI models you choose.",
+  "category": "ai",
+  "tags": ["chat", "llm"],
+  "website": "https://openwebui.com",
+  "docs": "https://docs.openwebui.com",
+  "source": "https://github.com/open-webui/open-webui",
+  "memory": 1000,
+  "web": [{ "service": "open-webui", "port": 8080 }],
+  "values": {
+    "SECRET_KEY": { "generate": "hex" },
+    "PUBLIC_URL": { "value": "${url}" }
+  },
+  "login": {
+    "note": "The first visitor creates the admin account. Enter your provider and its key under Admin Panel, Settings, Connections."
+  }
+}

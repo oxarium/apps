@@ -1,0 +1,15 @@
+services:
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:v0.14.3
+    restart: always
+    environment:
+      WEBUI_URL: ${PUBLIC_URL}
+      WEBUI_SECRET_KEY: ${SECRET_KEY}
+      OPENAI_API_BASE_URL: ${OPENAI_API_BASE_URL:-https://api.openai.com/v1}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      ENABLE_OLLAMA_API: "false"
+    volumes:
+      - data:/app/backend/data
+
+volumes:
+  data:
