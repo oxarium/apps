@@ -1,0 +1,12 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "PrivateBin",
+  "description": "Share a text that only the reader can decrypt.",
+  "category": "security",
+  "tags": ["paste", "encryption"],
+  "website": "https://privatebin.info",
+  "docs": "https://github.com/PrivateBin/PrivateBin/wiki",
+  "source": "https://github.com/PrivateBin/PrivateBin",
+  "memory": 40,
+  "web": [{ "service": "privatebin", "port": 8080 }]
+}
