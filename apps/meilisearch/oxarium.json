@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Meilisearch",
+  "description": "Search for your app that forgives typing mistakes.",
+  "category": "database",
+  "tags": ["search", "laravel", "full text"],
+  "website": "https://www.meilisearch.com",
+  "docs": "https://www.meilisearch.com/docs",
+  "source": "https://github.com/meilisearch/meilisearch",
+  "memory": 60,
+  "oxarium": "0.3.0",
+  "gives": { "MEILISEARCH_HOST": "http://${name}:7700", "MEILISEARCH_KEY": "${MEILISEARCH_KEY}" },
+  "values": {
+    "MEILISEARCH_KEY": { "generate": "password", "length": 40 },
+    "INDEXING_MEMORY": {
+      "ask": "Memory while it takes in documents, at most",
+      "type": "choice",
+      "choices": ["128MiB", "256MiB", "1GiB", "4GiB"]
+    }
+  },
+  "translations": {
+    "id": {
+      "description": "Pencarian untuk aplikasi Anda yang memaklumi salah ketik.",
+      "ask": { "INDEXING_MEMORY": "Memori saat memasukkan dokumen, paling banyak" }
+    }
+  }
+}
