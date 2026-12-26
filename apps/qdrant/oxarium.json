@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Qdrant",
+  "description": "A vector database for search and AI agents.",
+  "category": "database",
+  "tags": ["vectors", "rag", "search"],
+  "website": "https://qdrant.tech",
+  "docs": "https://qdrant.tech/documentation/",
+  "source": "https://github.com/qdrant/qdrant",
+  "memory": 100,
+  "web": [{ "service": "qdrant", "port": 6333, "path": "/dashboard" }],
+  "values": {
+    "API_KEY": { "generate": "hex", "length": 48 }
+  },
+  "login": {
+    "password": "${API_KEY}",
+    "note": "The password is the API key: the dashboard asks for it, and your apps send it as `api-key`."
+  },
+  "translations": {
+    "id": {
+      "description": "Database vektor untuk pencarian dan agen AI.",
+      "note": "Kata sandinya adalah kunci API: diminta oleh dasbor, dan dikirim aplikasi Anda sebagai `api-key`."
+    }
+  }
+}
