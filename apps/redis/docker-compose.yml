@@ -1,0 +1,29 @@
+services:
+  redis:
+    image: redis:8.12.2-alpine
+    restart: always
+    command: ["redis-server", "/etc/redis.conf"]
+    environment:
+      REDISCLI_AUTH: ${REDIS_PASSWORD}
+    configs:
+      - source: redis
+        target: /etc/redis.conf
+    volumes:
+      - data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "-e", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+
+configs:
+  redis:
+    content: |
+      requirepass ${REDIS_PASSWORD}
+      maxmemory ${MEMORY:-256mb}
+      maxmemory-policy ${WHEN_FULL:-noeviction}
+      appendonly yes
+      dir /data
+
+volumes:
+  data:
