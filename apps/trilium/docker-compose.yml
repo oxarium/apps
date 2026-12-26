@@ -1,0 +1,11 @@
+services:
+  trilium:
+    image: triliumnext/trilium:v0.109.0
+    restart: always
+    environment:
+      TZ: ${TIMEZONE:-UTC}
+    volumes:
+      - data:/home/node/trilium-data
+
+volumes:
+  data:
