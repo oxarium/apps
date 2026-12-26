@@ -6,7 +6,9 @@
         "settings": { … oxarium.json … }, "compose": "…", "logo": "logos/umami.svg",
         "images": { "postgres:18.7-alpine": { "digest": "sha256:…", "bytes": 108003149 } } } ] }
 
-`digest` is the image for linux/amd64 at this moment, and `bytes` what a server downloads for it.
+`digest` is the image for linux/amd64 at this moment, and `bytes` what a server downloads for it. `revision` changes when an install
+would become something else, so that nobody is offered an update for a corrected sentence or a new logo. A server passes over what
+it does not know in here: a new field needs no new `format`.
 """
 import concurrent.futures, datetime, gzip, hashlib, io, json, re, subprocess, sys, tarfile, urllib.error, urllib.parse, urllib.request
 
@@ -66,6 +68,13 @@ def git(*command):
     return subprocess.run(["git", "-C", str(ROOT), *command], text=True, stdout=subprocess.PIPE, check=True).stdout.strip()
 
 
+def revision(compose, settings):
+    """What an install does: the compose file, and what oxarium.json adds to it, without the words that people read."""
+    values = {name: {k: v for k, v in value.items() if k != "ask"} | {"asked": "ask" in value} for name, value in settings.get("values", {}).items()}
+    does = json.dumps([compose, settings["web"], settings.get("managed", {}), values], sort_keys=True)
+    return hashlib.sha256(does.encode()).hexdigest()[:12]
+
+
 def main():
     apps, images = [], {}
     names = slugs([])
@@ -98,17 +107,16 @@ def main():
             text, compose = compose_of(slug)
             settings = settings_of(slug)
             settings.pop("$schema", None)
-            content = [text.encode(), json.dumps(settings, sort_keys=True).encode(), logo.read_bytes()]
             apps.append({
                 "slug": slug,
-                "revision": hashlib.sha256(b"\0".join(hashlib.sha256(c).digest() for c in content)).hexdigest()[:12],
+                "revision": revision(text, settings),
                 "updated_at": git("log", "-1", "--format=%cI", "--", f"apps/{slug}"),
                 "settings": settings,
                 "compose": text,
                 "logo": f"logos/{slug}{logo.suffix}",
                 "images": {s["image"]: images[s["image"]] for s in compose["services"].values()},
             })
-            logos.append((apps[-1]["logo"], content[2]))
+            logos.append((apps[-1]["logo"], logo.read_bytes()))
         now = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
         add("catalog.json", json.dumps({"format": 1, "generated_at": now, "apps": apps}, ensure_ascii=False, separators=(",", ":")).encode())
         for name, data in logos:

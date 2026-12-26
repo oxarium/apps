@@ -63,6 +63,7 @@ With the `$schema` line your editor completes the fields and marks mistakes.
 | `managed` | Services that Oxarium provides itself, see below |
 | `values` | Where each `${NAME}` gets its value from, see below |
 | `login` | `user`, `password` and `note`: what somebody needs to get in the first time |
+| `translations` | The description, the note and the questions in another language, `id` for Indonesian. Leave it out if you do not speak it: we add it |
 
 ### values
 

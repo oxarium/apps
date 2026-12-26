@@ -229,6 +229,11 @@ def problems(slug):
         for name, _ in variables(login.get(field, "")):
             if name not in used:
                 yield f"oxarium.json: login.{field}: docker-compose.yml never uses `{name}`"
+    for language, texts in settings.get("translations", {}).items():
+        if "note" in texts and "note" not in login:
+            yield f"oxarium.json: translations.{language}.note: `login` has no note"
+        for name in sorted(set(texts.get("ask", {})) - {n for n, how in values.items() if "ask" in how}):
+            yield f"oxarium.json: translations.{language}.ask: `{name}` is not asked under `values`"
 
 
 def main():
