@@ -2,13 +2,15 @@
 """Starts one app with plain Docker Compose and opens its page: python3 scripts/try.py <app> [--keep]
 
 Every ${NAME} gets a value the way an install fills it. The app is started, its pages have to answer, it is replaced by new
-containers on the same volumes, and its pages have to answer again. Then it is removed with its volumes, unless --keep.
+containers on the same volumes, and its pages have to answer again. It may not take clearly more memory than its oxarium.json says.
+Then it is removed with its volumes, unless --keep.
 """
 import argparse, html, json, os, pathlib, re, subprocess, sys, tempfile, time, urllib.error, urllib.request
 
 from common import APPS, compose_of, fill, placeholders, settings_of, slugs
 
 PATIENCE_S = 300
+MEMORY_MARGIN = 1.1  # a start is never twice the same
 
 
 def run(*command, **kw):
@@ -100,6 +102,8 @@ def main():
                 wait_for(pages, compose)
             used = memory(compose, settings.get("managed", {}))
             print(f"  together {used:.0f} MiB, oxarium.json says {settings['memory']}")
+            if used > settings["memory"] * MEMORY_MARGIN:
+                sys.exit(f"{slug}: it takes {used:.0f} MiB right after its start; write at least that as `memory`")
             ok = True
         finally:
             if options.keep and ok:

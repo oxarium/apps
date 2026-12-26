@@ -58,7 +58,7 @@ With the `$schema` line your editor completes the fields and marks mistakes.
 | `category` | One of `ai`, `analytics`, `automation`, `business`, `chat`, `database`, `development`, `documents`, `email`, `files`, `media`, `monitoring`, `reading`, `security`, `website`, `other` |
 | `tags` | Up to six words people search for |
 | `website`, `docs`, `source` | Links, `https://` |
-| `memory` | MiB the whole app takes in normal use, without what stands under `managed`. `scripts/try.py` prints what it took |
+| `memory` | MiB the whole app takes in normal use, without what stands under `managed`. `scripts/try.py` prints what it took, and fails when that is more than 10 % above |
 | `web` | The services with a page: `service`, `port`, and `path` when `/` is not the right one. The first is the app's address |
 | `managed` | Services that Oxarium provides itself, see below |
 | `values` | Where each `${NAME}` gets its value from, see below |
