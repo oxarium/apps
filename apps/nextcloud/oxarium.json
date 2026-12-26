@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Nextcloud",
+  "description": "Files, calendars and contacts on your own server.",
+  "category": "files",
+  "tags": ["cloud", "calendar", "sync"],
+  "website": "https://nextcloud.com",
+  "docs": "https://docs.nextcloud.com",
+  "source": "https://github.com/nextcloud/server",
+  "memory": 400,
+  "web": [{ "service": "nextcloud", "port": 80 }],
+  "managed": { "db": "postgres" },
+  "values": {
+    "DB_PASSWORD": { "generate": "password" },
+    "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
+    "DOMAIN": { "value": "${host}" },
+    "PUBLIC_URL": { "value": "${url}" }
+  },
+  "login": { "user": "admin", "password": "${ADMIN_PASSWORD}" }
+}
