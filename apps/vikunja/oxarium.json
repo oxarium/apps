@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Vikunja",
+  "description": "Tasks and projects as lists, boards, tables and a timeline.",
+  "category": "business",
+  "tags": ["tasks", "kanban", "gantt"],
+  "website": "https://vikunja.io",
+  "docs": "https://vikunja.io/docs/",
+  "source": "https://github.com/go-vikunja/vikunja",
+  "memory": 80,
+  "web": [{ "service": "vikunja", "port": 3456 }],
+  "managed": { "db": "postgres" },
+  "values": {
+    "DB_PASSWORD": { "generate": "password" },
+    "SECRET": { "generate": "hex" },
+    "PUBLIC_URL": { "value": "${url}" }
+  },
+  "login": { "note": "Create your account, then set ENABLE_REGISTRATION to false so that nobody else can." }
+}
