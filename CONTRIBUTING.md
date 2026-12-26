@@ -1,0 +1,107 @@
+# Adding an app
+
+One folder, three files:
+
+```
+apps/your-app/
+├─ docker-compose.yml
+├─ oxarium.json
+└─ logo.svg             or logo.png, a square of 64 to 512 pixels, 64 KiB at most
+```
+
+The folder's name is the app's name in small letters, with `-` for spaces. One app per pull request.
+
+## What fits
+
+- An app with a web page that runs from finished, public images. The images come from the app's makers or are Docker's official ones, not somebody's own copy.
+- It needs nothing but its containers and named volumes. Apps that want the Docker socket, a folder of the server, the host's network or extra
+  privileges do not run on Oxarium, so they cannot be listed.
+
+## docker-compose.yml
+
+Take the file that the app's makers publish and change as little as possible. It has to work with plain `docker compose up`.
+
+| | |
+| --- | --- |
+| Images | A fixed version, `:1.4.2`, never `latest` |
+| Data | Named volumes, also listed under `volumes` |
+| Ports | None. The port goes into `web` of `oxarium.json` |
+| Passwords and keys | `${NAME}`, never a value in the file |
+| A small configuration file | Under `configs`, with `content` |
+| A service that others wait for | `healthcheck`, and `depends_on` with `condition: service_healthy` |
+| Not allowed | `build`, `container_name`, `privileged`, `devices`, `network_mode`, `env_file` and everything else that opens the server or needs a file which is not here |
+
+## oxarium.json
+
+```json
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Umami",
+  "description": "Website statistics without cookies.",
+  "category": "analytics",
+  "website": "https://umami.is",
+  "memory": 300,
+  "web": [{ "service": "umami", "port": 3000 }],
+  "managed": { "db": "postgres" },
+  "values": {
+    "DB_PASSWORD": { "generate": "password" },
+    "APP_SECRET": { "generate": "hex" }
+  }
+}
+```
+
+With the `$schema` line your editor completes the fields and marks mistakes.
+
+| Field | |
+| --- | --- |
+| `name`, `description` | As the makers write the name; one sentence of at most 80 characters that says what somebody does with it |
+| `category` | One of `ai`, `analytics`, `automation`, `business`, `chat`, `database`, `development`, `documents`, `email`, `files`, `media`, `monitoring`, `reading`, `security`, `website`, `other` |
+| `tags` | Up to six words people search for |
+| `website`, `docs`, `source` | Links, `https://` |
+| `memory` | MiB the whole app takes in normal use, without what stands under `managed`. `scripts/try.py` prints what it took |
+| `web` | The services with a page: `service`, `port`, and `path` when `/` is not the right one. The first is the app's address |
+| `managed` | Services that Oxarium provides itself, see below |
+| `values` | Where each `${NAME}` gets its value from, see below |
+| `login` | `user`, `password` and `note`: what somebody needs to get in the first time |
+
+### values
+
+People should be able to install the app without typing anything. So every `${NAME}` has a default in the compose file (`${TIMEZONE:-UTC}`) or stands here:
+
+| | |
+| --- | --- |
+| `{ "generate": "password" }` | A new one for every install. Also `hex`, `base64`, `uuid`, `username`, and `length` |
+| `{ "value": "${url}" }` | The app's address. `${host}` is the same without `https://`; `${url.api}` is the address of the service `api` |
+| `{ "ask": "Your e-mail address", "type": "email" }` | A question in the form. Only when nothing else works. Types: `text`, `email`, `url`, `number`, `secret`, `choice` with `choices`; also `default` and `optional` |
+
+### managed
+
+`"managed": { "db": "postgres" }` means: the service `db` is a plain Postgres, and the app is fine with Oxarium's. It then gets a database of its own on the
+Postgres that all apps share, under the same name, user and password. Leave the service in the compose file, so that it also runs without Oxarium.
+
+- It works for the official `postgres` image without `command`, start scripts or a configuration of its own.
+- The app is the owner of its database, not a superuser. It can create the usual extensions (`pgcrypto`, `uuid-ossp`, `pg_trgm`, `citext`, `hstore`, `unaccent`). For pgvector
+  write `{ "type": "postgres", "extensions": ["vector"] }`.
+- When the app needs more than that, leave `managed` out. Its own container runs then.
+
+## Check it yourself
+
+```sh
+python3 -m pip install -r requirements.txt
+python3 scripts/check.py your-app
+python3 scripts/try.py your-app
+```
+
+`check.py` reads the files. `try.py` starts the app with Docker Compose, opens its page, replaces its containers and opens the page again. CI does the same with your pull request.
+
+## Updating an app
+
+A pull request that changes the version of its images is enough. Say in one line what changed for people who run it, above all when they have to do something.
+
+## What we look at
+
+That the images are the makers' own, that no command downloads something at the start, that the first sign-in is explained, and that the app does what the description says.
+
+By opening a pull request you put your files under the licence of this repository, [Apache-2.0](LICENSE).
+
+A security problem in an app belongs to its makers. One in this repository or in Oxarium goes [here, privately](https://github.com/oxarium/oxarium/security/advisories/new).

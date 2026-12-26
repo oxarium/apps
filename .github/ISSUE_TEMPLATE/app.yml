@@ -1,0 +1,12 @@
+name: Ask for an app
+description: An app you would like to install with one click
+title: "App: "
+labels: [app]
+body:
+  - type: input
+    attributes: { label: Its website }
+    validations: { required: true }
+  - type: input
+    attributes: { label: Its docker-compose.yml, description: A link to the makers' own file, if there is one }
+  - type: textarea
+    attributes: { label: What do you use it for? }
