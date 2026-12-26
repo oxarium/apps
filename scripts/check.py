@@ -29,6 +29,8 @@ REFUSED = {
     "container_name": "two copies of the app could not run on one machine",
     "ports": "write the port into `web` of oxarium.json; no port of the server is opened",
 }
+# The dashboard shows an app under its folder's name, beside these pages of its own.
+RESERVED = {"compose", "database"}
 # What every container may do anyway.
 CAPABILITIES = {"AUDIT_WRITE", "CHOWN", "DAC_OVERRIDE", "FOWNER", "FSETID", "KILL", "MKNOD", "NET_BIND_SERVICE", "SETFCAP", "SETGID", "SETPCAP", "SETUID", "SYS_CHROOT"}
 ACTIVE_SVG = re.compile(r"<\s*(script|foreignObject|iframe|image|use)\b|\son[a-z]+\s*=|javascript:|(?:href|src)\s*=\s*[\"'](?!#)|@import|url\(\s*[\"']?(?!#)", re.I)
@@ -133,6 +135,8 @@ def logo_problems(folder):
             yield "logo.svg is not an SVG"
         if found := ACTIVE_SVG.search(text):
             yield f"logo.svg may only draw: `{found.group(0).strip()}` has to go"
+        if re.search(r"var\(\s*--[\w-]+\s*\)", text):
+            yield "logo.svg takes a colour from a style sheet that is not in the folder"
     elif data[:8] != b"\x89PNG\r\n\x1a\n":
         yield "logo.png is not a PNG"
     else:
@@ -145,6 +149,8 @@ def problems(slug):
     folder = APPS / slug
     if not re.fullmatch(r"[a-z0-9][a-z0-9-]{1,39}", slug):
         yield "the folder's name may have small letters, digits and `-`"
+    if slug in RESERVED:
+        yield "Oxarium has a page of its own under this name; take another one for the folder"
     files = {p.name for p in folder.iterdir()}
     for missing in {"docker-compose.yml", "oxarium.json"} - files:
         yield f"{missing} is missing"
