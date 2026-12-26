@@ -1,0 +1,22 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Miniflux",
+  "description": "A quiet feed reader for RSS and Atom.",
+  "category": "reading",
+  "tags": ["rss", "news"],
+  "website": "https://miniflux.app",
+  "docs": "https://miniflux.app/docs/",
+  "source": "https://github.com/miniflux/v2",
+  "memory": 40,
+  "web": [{ "service": "miniflux", "port": 8080 }],
+  "managed": { "db": "postgres" },
+  "values": {
+    "DB_PASSWORD": { "generate": "password" },
+    "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
+    "BASE_URL": { "value": "${url}" }
+  },
+  "login": {
+    "user": "admin",
+    "password": "${ADMIN_PASSWORD}"
+  }
+}
