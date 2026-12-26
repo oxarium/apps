@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Dolibarr",
+  "description": "Quotes, invoices, stock and contacts for a small company.",
+  "category": "business",
+  "tags": ["erp", "crm", "invoices"],
+  "website": "https://www.dolibarr.org",
+  "docs": "https://wiki.dolibarr.org",
+  "source": "https://github.com/Dolibarr/dolibarr",
+  "memory": 250,
+  "web": [{ "service": "dolibarr", "port": 80 }],
+  "values": {
+    "DB_PASSWORD": { "generate": "password" },
+    "SECRET_KEY": { "generate": "hex" },
+    "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
+    "PUBLIC_URL": { "value": "${url}" },
+    "ADMIN_USER": { "ask": "Admin user name" },
+    "TIMEZONE": { "ask": "Time zone" }
+  },
+  "login": { "user": "${ADMIN_USER}", "password": "${ADMIN_PASSWORD}" },
+  "translations": {
+    "id": {
+      "description": "Penawaran, faktur, stok, dan kontak untuk usaha kecil.",
+      "ask": { "ADMIN_USER": "Nama pengguna admin", "TIMEZONE": "Zona waktu" }
+    }
+  }
+}
