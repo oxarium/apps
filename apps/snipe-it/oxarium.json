@@ -7,7 +7,7 @@
   "website": "https://snipeitapp.com",
   "docs": "https://snipe-it.readme.io",
   "source": "https://github.com/grokability/snipe-it",
-  "memory": 200,
+  "memory": 250,
   "web": [{ "service": "snipe-it", "port": 80 }],
   "values": {
     "DB_PASSWORD": { "generate": "password" },

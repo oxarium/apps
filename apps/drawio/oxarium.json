@@ -7,7 +7,7 @@
   "website": "https://www.drawio.com",
   "docs": "https://www.drawio.com/doc/",
   "source": "https://github.com/jgraph/drawio",
-  "memory": 250,
+  "memory": 150,
   "web": [{ "service": "drawio", "port": 8080 }],
   "translations": {
     "id": {

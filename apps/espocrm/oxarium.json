@@ -7,7 +7,7 @@
   "website": "https://www.espocrm.com",
   "docs": "https://docs.espocrm.com",
   "source": "https://github.com/espocrm/espocrm",
-  "memory": 250,
+  "memory": 150,
   "web": [{ "service": "espocrm", "port": 80 }],
   "managed": { "db": "postgres" },
   "values": {

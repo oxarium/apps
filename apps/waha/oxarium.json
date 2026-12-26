@@ -7,7 +7,7 @@
   "website": "https://waha.devlike.pro",
   "docs": "https://waha.devlike.pro/docs/overview/introduction/",
   "source": "https://github.com/devlikeapro/waha",
-  "memory": 300,
+  "memory": 400,
   "web": [{ "service": "waha", "port": 3000, "path": "/dashboard" }],
   "values": {
     "API_KEY": { "generate": "hex" },

@@ -7,7 +7,7 @@
   "website": "https://triliumnotes.org",
   "docs": "https://docs.triliumnotes.org",
   "source": "https://github.com/TriliumNext/Trilium",
-  "memory": 200,
+  "memory": 150,
   "web": [{ "service": "trilium", "port": 8080 }],
   "values": {
     "TIMEZONE": { "ask": "Time zone" }

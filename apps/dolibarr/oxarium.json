@@ -7,7 +7,7 @@
   "website": "https://www.dolibarr.org",
   "docs": "https://wiki.dolibarr.org",
   "source": "https://github.com/Dolibarr/dolibarr",
-  "memory": 250,
+  "memory": 200,
   "web": [{ "service": "dolibarr", "port": 80 }],
   "values": {
     "DB_PASSWORD": { "generate": "password" },

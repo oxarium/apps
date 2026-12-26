@@ -7,7 +7,7 @@
   "website": "https://www.firefly-iii.org",
   "docs": "https://docs.firefly-iii.org",
   "source": "https://github.com/firefly-iii/firefly-iii",
-  "memory": 200,
+  "memory": 150,
   "web": [{ "service": "firefly", "port": 8080 }],
   "managed": { "db": "postgres" },
   "values": {

@@ -7,7 +7,7 @@
   "website": "https://www.odoo.com",
   "docs": "https://www.odoo.com/documentation",
   "source": "https://github.com/odoo/odoo",
-  "memory": 450,
+  "memory": 400,
   "web": [{ "service": "odoo", "port": 8069 }],
   "values": {
     "DB_PASSWORD": { "generate": "password" }
