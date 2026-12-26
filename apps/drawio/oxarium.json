@@ -1,0 +1,17 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "draw.io",
+  "description": "Diagrams and flowcharts, drawn in the browser.",
+  "category": "documents",
+  "tags": ["diagrams", "flowchart"],
+  "website": "https://www.drawio.com",
+  "docs": "https://www.drawio.com/doc/",
+  "source": "https://github.com/jgraph/drawio",
+  "memory": 250,
+  "web": [{ "service": "drawio", "port": 8080 }],
+  "translations": {
+    "id": {
+      "description": "Diagram dan bagan alur, digambar di browser."
+    }
+  }
+}
