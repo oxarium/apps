@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Docmost",
+  "description": "A wiki that a team writes together.",
+  "category": "documents",
+  "tags": ["wiki", "notes", "team"],
+  "website": "https://docmost.com",
+  "docs": "https://docmost.com/docs/",
+  "source": "https://github.com/docmost/docmost",
+  "memory": 350,
+  "web": [{ "service": "docmost", "port": 3000 }],
+  "managed": { "db": "postgres" },
+  "values": {
+    "DB_PASSWORD": { "generate": "password" },
+    "APP_SECRET": { "generate": "hex" },
+    "PUBLIC_URL": { "value": "${url}" }
+  },
+  "login": { "note": "The first visitor creates the admin account. Open the app right after the install." }
+}
