@@ -16,7 +16,7 @@
   "login": { "user": "${ADMIN_USERNAME}", "password": "${ADMIN_PASSWORD}" },
   "translations": {
     "id": {
-      "description": "Gabung, pisah, tanda tangani, dan ubah PDF di browser.",
+      "description": "Gabung, pisah, dan tanda tangani PDF di browser.",
       "ask": { "ADMIN_USERNAME": "Nama pengguna admin" }
     }
   }

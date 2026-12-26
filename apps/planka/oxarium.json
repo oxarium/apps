@@ -21,7 +21,7 @@
   "login": { "user": "${ADMIN_USER}", "password": "${ADMIN_PASSWORD}" },
   "translations": {
     "id": {
-      "description": "Papan berisi kartu untuk tim, berubah langsung di layar semua.",
+      "description": "Papan berisi kartu untuk kerja tim.",
       "ask": { "ADMIN_USER": "Nama pengguna admin", "ADMIN_EMAIL": "Alamat email admin" }
     }
   }

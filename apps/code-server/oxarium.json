@@ -15,7 +15,7 @@
   "login": { "password": "${ADMIN_PASSWORD}" },
   "translations": {
     "id": {
-      "description": "VS Code di browser, berkasnya ada di server Anda."
+      "description": "VS Code di browser, berkasnya di server Anda."
     }
   }
 }

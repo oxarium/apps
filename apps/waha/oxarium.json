@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/oxarium.schema.json",
   "name": "WAHA",
-  "description": "WhatsApp messages over an HTTP API, from a phone you link.",
+  "description": "WhatsApp messages over an API, from a linked phone.",
   "category": "chat",
   "tags": ["whatsapp", "api", "bot"],
   "website": "https://waha.devlike.pro",
@@ -22,7 +22,7 @@
   },
   "translations": {
     "id": {
-      "description": "Pesan WhatsApp lewat API HTTP, dari ponsel yang Anda tautkan.",
+      "description": "Pesan WhatsApp lewat API, dari ponsel tertaut.",
       "note": "Bukan buatan WhatsApp, yang bisa memblokir nomor pengirim pesan otomatis. Kunci API-nya adalah WAHA_API_KEY di Variabel.",
       "ask": { "ADMIN_USER": "Nama pengguna admin" }
     }

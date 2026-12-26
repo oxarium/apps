@@ -54,7 +54,7 @@ With the `$schema` line your editor completes the fields and marks mistakes.
 
 | Field | |
 | --- | --- |
-| `name`, `description` | As the makers write the name; one sentence of at most 80 characters that says what somebody does with it |
+| `name`, `description` | As the makers write the name; one sentence of at most 60 characters that says what somebody does with it, so that a card shows all of it |
 | `category` | One of `ai`, `analytics`, `automation`, `business`, `chat`, `database`, `development`, `documents`, `email`, `files`, `media`, `monitoring`, `reading`, `security`, `website`, `other` |
 | `tags` | Up to six words people search for |
 | `website`, `docs`, `source` | Links, `https://` |

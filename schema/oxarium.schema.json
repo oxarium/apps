@@ -9,7 +9,7 @@
   "properties": {
     "$schema": { "type": "string" },
     "name": { "type": "string", "minLength": 1, "maxLength": 40, "description": "The app's name as its makers write it." },
-    "description": { "type": "string", "minLength": 10, "maxLength": 80, "description": "One sentence: what somebody does with it." },
+    "description": { "type": "string", "minLength": 10, "maxLength": 60, "description": "One sentence: what somebody does with it." },
     "category": {
       "enum": ["ai", "analytics", "automation", "business", "chat", "database", "development", "documents", "email", "files", "media", "monitoring", "reading", "security", "website", "other"]
     },
@@ -80,7 +80,7 @@
       "additionalProperties": {
         "type": "object", "additionalProperties": false, "minProperties": 1,
         "properties": {
-          "description": { "type": "string", "minLength": 10, "maxLength": 80 },
+          "description": { "type": "string", "minLength": 10, "maxLength": 60 },
           "note": { "type": "string", "maxLength": 200, "description": "The `note` of `login`." },
           "ask": { "type": "object", "additionalProperties": { "type": "string", "minLength": 2, "maxLength": 80 }, "description": "The `ask` of each value, by its name." }
         }

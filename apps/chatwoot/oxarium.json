@@ -17,7 +17,7 @@
   "login": { "note": "The first visitor creates the admin account. Open the app right after the install." },
   "translations": {
     "id": {
-      "description": "Satu kotak masuk untuk chat, email, dan WhatsApp pelanggan.",
+      "description": "Chat, email, dan WhatsApp pelanggan di satu tempat.",
       "note": "Pengunjung pertama membuat akun admin. Buka aplikasinya begitu selesai dipasang."
     }
   }

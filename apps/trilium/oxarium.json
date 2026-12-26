@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/oxarium.schema.json",
   "name": "Trilium Notes",
-  "description": "A large notebook in a tree, with links between the notes.",
+  "description": "A large notebook as a tree, with linked notes.",
   "category": "documents",
   "tags": ["notes", "knowledge"],
   "website": "https://triliumnotes.org",
@@ -15,7 +15,7 @@
   "login": { "note": "The first visitor sets the password. Open the app right after the install." },
   "translations": {
     "id": {
-      "description": "Buku catatan besar bercabang, antarcatatan saling tertaut.",
+      "description": "Buku catatan bercabang, antarcatatan tertaut.",
       "note": "Pengunjung pertama menentukan kata sandi. Buka aplikasinya begitu selesai dipasang.",
       "ask": { "TIMEZONE": "Zona waktu" }
     }

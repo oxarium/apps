@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/oxarium.schema.json",
   "name": "Paperless-ngx",
-  "description": "Scans and PDFs, read by OCR, sorted and easy to find again.",
+  "description": "Scans and PDFs, read by OCR and easy to find.",
   "category": "documents",
   "tags": ["scan", "archive", "ocr"],
   "website": "https://docs.paperless-ngx.com",

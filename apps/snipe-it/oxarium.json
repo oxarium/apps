@@ -20,7 +20,7 @@
   "login": { "note": "The first visitor creates the admin account. Open the app right after the install." },
   "translations": {
     "id": {
-      "description": "Laptop, lisensi, dan alat lain, serta siapa pemegangnya.",
+      "description": "Daftar laptop, lisensi, dan alat, serta pemegangnya.",
       "note": "Pengunjung pertama membuat akun admin. Buka aplikasinya begitu selesai dipasang.",
       "ask": { "TIMEZONE": "Zona waktu", "LANGUAGE": "Bahasa, misalnya en-US atau id-ID", "MAIL_FROM": "Pengirim email" }
     }

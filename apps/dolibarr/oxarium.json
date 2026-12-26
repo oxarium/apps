@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/oxarium.schema.json",
   "name": "Dolibarr",
-  "description": "Quotes, invoices, stock and contacts for a small company.",
+  "description": "Quotes, invoices and stock for a small company.",
   "category": "business",
   "tags": ["erp", "crm", "invoices"],
   "website": "https://www.dolibarr.org",
