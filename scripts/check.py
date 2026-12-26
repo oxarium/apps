@@ -7,7 +7,7 @@ import json, re, struct, sys
 
 import jsonschema, yaml
 
-from common import APPS, ROOT, compose_of, settings_of, slugs, variables
+from common import APPS, ROOT, compose_of, placeholders, settings_of, slugs, variables
 
 # A key that would open the server, or that needs something which is not in the folder.
 REFUSED = {
@@ -206,19 +206,25 @@ def problems(slug):
         elif problem := managed_problem(name, services):
             yield f"oxarium.json: managed: `{name}` {problem}"
 
-    used = {}
-    for name, has_default in variables(services):
-        used[name] = used.get(name, True) and has_default
-    for name, has_default in variables(compose.get("configs") or {}):
-        used[name] = used.get(name, True) and has_default
-    values = settings.get("values", {})
-    for name, has_default in sorted(used.items()):
-        if name not in values and not has_default:
+    used, values, login = placeholders(compose), settings.get("values", {}), settings.get("login", {})
+    for name, usual in sorted(used.items()):
+        how = values.get(name)
+        if how is None and usual is None:
             yield f"`${{{name}}}` has no value: describe it under `values` in oxarium.json, or give it a default with `${{{name}:-…}}`"
+        elif how is None:
+            yield f"`${{{name}}}` can be changed at the install: say what it is with `\"{name}\": {{ \"ask\": \"…\" }}` under `values` in oxarium.json"
+        elif "ask" in how:
+            if usual is not None and "default" in how:
+                yield f"oxarium.json: values: `{name}` has its default in docker-compose.yml already"
+            usual = how.get("default", usual)
+            if "choices" in how and usual and usual not in how["choices"]:
+                yield f"oxarium.json: values: `{name}` is `{usual}` unless somebody changes it, and that is not one of the choices"
+        if usual and login.get("user") == usual:
+            yield f"oxarium.json: login.user: write `${{{name}}}`, so that it is right when somebody chose another"
     for name in sorted(set(values) - set(used)):
         yield f"oxarium.json: values: docker-compose.yml never uses `{name}`"
     for field in ("user", "password"):
-        for name, _ in variables(settings.get("login", {}).get(field, "")):
+        for name, _ in variables(login.get(field, "")):
             if name not in used:
                 yield f"oxarium.json: login.{field}: docker-compose.yml never uses `{name}`"
 

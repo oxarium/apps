@@ -6,7 +6,7 @@ containers on the same volumes, and its pages have to answer again. Then it is r
 """
 import argparse, json, os, pathlib, subprocess, sys, tempfile, time, urllib.error, urllib.request
 
-from common import APPS, compose_of, fill, settings_of, slugs
+from common import APPS, compose_of, fill, placeholders, settings_of, slugs
 
 PATIENCE_S = 300
 
@@ -82,7 +82,7 @@ def main():
     with tempfile.TemporaryDirectory() as folder:
         folder = pathlib.Path(folder)
         (folder / "override.json").write_text(json.dumps(override))
-        environment = {**os.environ, **fill(settings, addresses)}
+        environment = {**os.environ, **fill(settings, addresses, placeholders(compose_file))}
         compose = ["docker", "compose", "-p", f"try-{slug}", "-f", str(APPS / slug / "docker-compose.yml"), "-f", str(folder / "override.json")]
         os.environ.update(environment)
         ok = False

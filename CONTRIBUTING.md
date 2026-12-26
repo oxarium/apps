@@ -66,13 +66,14 @@ With the `$schema` line your editor completes the fields and marks mistakes.
 
 ### values
 
-People should be able to install the app without typing anything. So every `${NAME}` has a default in the compose file (`${TIMEZONE:-UTC}`) or stands here:
+People should be able to install the app without typing anything. So every `${NAME}` gets its value by itself, and stands here:
 
 | | |
 | --- | --- |
+| `{ "ask": "Time zone" }` | It has a default in the compose file (`${TIMEZONE:-UTC}`). This is what the form calls it, under "More settings" |
 | `{ "generate": "password" }` | A new one for every install. Also `hex`, `base64`, `uuid`, `username`, and `length` |
 | `{ "value": "${url}" }` | The app's address. `${host}` is the same without `https://`; `${url.api}` is the address of the service `api` |
-| `{ "ask": "Your e-mail address", "type": "email" }` | A question in the form. Only when nothing else works. Types: `text`, `email`, `url`, `number`, `secret`, `choice` with `choices`; also `default` and `optional` |
+| `{ "ask": "Your e-mail address", "type": "email" }` | Without a default it is a question that has to be answered. Only when nothing else works. Types: `text`, `email`, `url`, `number`, `secret`, `choice` with `choices`; also `default` and `optional` |
 
 ### managed
 

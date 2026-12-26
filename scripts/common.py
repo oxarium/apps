@@ -45,7 +45,7 @@ def settings_of(slug):
 
 
 def variables(value):
-    """Every ${NAME} in the compose file's values, with whether it has a default."""
+    """Every ${NAME} in the compose file's values, with its default (None: it has none)."""
     if isinstance(value, dict):
         for v in value.values():
             yield from variables(v)
@@ -55,7 +55,15 @@ def variables(value):
     elif isinstance(value, str):
         for m in VARIABLE.finditer(value):
             if not m.group(1):
-                yield m.group(2) or m.group(5), (m.group(3) or "").endswith("-")
+                yield m.group(2) or m.group(5), m.group(4) if (m.group(3) or "").endswith("-") else None
+
+
+def placeholders(compose):
+    """The names a compose file asks for: its default, or None when one place has none."""
+    out = {}
+    for name, usual in variables([compose.get("services"), compose.get("configs")]):
+        out[name] = usual if name not in out or usual is None else out[name]
+    return out
 
 
 def generate(kind, length=None):
@@ -74,8 +82,8 @@ def generate(kind, length=None):
 SAMPLES = {"email": "someone@example.com", "url": "https://example.com", "number": "1", "secret": "a-long-secret", "text": "text"}
 
 
-def fill(settings, addresses):
-    """A value for every name under `values`, as an install would choose them."""
+def fill(settings, addresses, usual):
+    """A value for every name under `values`, as an install would choose them. What has a default in the compose file keeps it."""
     out = {}
     for name, how in settings.get("values", {}).items():
         if "generate" in how:
@@ -84,6 +92,6 @@ def fill(settings, addresses):
             out[name] = re.sub(r"\$\{((?:url|host)(?:\.[^}]+)?)\}", lambda m: addresses[m.group(1)], how["value"])
         elif "default" in how:
             out[name] = how["default"]
-        elif not how.get("optional"):
+        elif not how.get("optional") and usual.get(name) is None:
             out[name] = how["choices"][0] if how.get("type") == "choice" else SAMPLES[how.get("type", "text")]
     return out
