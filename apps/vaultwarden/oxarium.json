@@ -1,0 +1,18 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Vaultwarden",
+  "description": "A password manager that works with the Bitwarden apps.",
+  "category": "security",
+  "tags": ["passwords", "bitwarden"],
+  "website": "https://github.com/dani-garcia/vaultwarden",
+  "docs": "https://github.com/dani-garcia/vaultwarden/wiki",
+  "source": "https://github.com/dani-garcia/vaultwarden",
+  "memory": 60,
+  "web": [{ "service": "vaultwarden", "port": 80 }],
+  "values": {
+    "DOMAIN": { "value": "${url}" }
+  },
+  "login": {
+    "note": "Create your account, then set SIGNUPS_ALLOWED to false so that nobody else can."
+  }
+}

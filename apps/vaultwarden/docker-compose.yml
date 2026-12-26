@@ -1,0 +1,12 @@
+services:
+  vaultwarden:
+    image: vaultwarden/server:1.38.0
+    restart: always
+    environment:
+      DOMAIN: ${DOMAIN}
+      SIGNUPS_ALLOWED: ${SIGNUPS_ALLOWED:-true}
+    volumes:
+      - data:/data
+
+volumes:
+  data:
