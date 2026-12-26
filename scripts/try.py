@@ -4,7 +4,7 @@
 Every ${NAME} gets a value the way an install fills it. The app is started, its pages have to answer, it is replaced by new
 containers on the same volumes, and its pages have to answer again. Then it is removed with its volumes, unless --keep.
 """
-import argparse, json, os, pathlib, subprocess, sys, tempfile, time, urllib.error, urllib.request
+import argparse, html, json, os, pathlib, re, subprocess, sys, tempfile, time, urllib.error, urllib.request
 
 from common import APPS, compose_of, fill, placeholders, settings_of, slugs
 
@@ -16,15 +16,20 @@ def run(*command, **kw):
 
 
 def asks(url):
-    """The status of the page after redirects, or None while nothing answers."""
+    """The status of the page after redirects and its title, or None while nothing answers."""
     try:
         with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "oxarium-apps"}), timeout=10) as answer:
-            answer.read(200_000)
-            return answer.status
+            return answer.status, title_of(answer.read(200_000))
     except urllib.error.HTTPError as e:
-        return e.code
+        return e.code, title_of(e.read(200_000))
     except (OSError, ValueError):
-        return None
+        return None, ""
+
+
+def title_of(page):
+    """What the page calls itself, so that somebody who reads the log sees that it is the app and not an empty web server."""
+    found = re.search(r"<title[^>]*>(.*?)</title>", page.decode(errors="replace"), re.S | re.I)
+    return " ".join(html.unescape(found.group(1)).split())[:80] if found else "no title"
 
 
 def wait_for(pages, compose):
@@ -32,9 +37,9 @@ def wait_for(pages, compose):
     start, waiting, last = time.monotonic(), dict(pages), {}
     while waiting:
         for service, url in list(waiting.items()):
-            last[service] = asks(url)
+            last[service], title = asks(url)
             if last[service] is not None and (last[service] < 400 or last[service] in (401, 403)):
-                print(f"  {service}: {last[service]} after {time.monotonic() - start:.0f} s")
+                print(f"  {service}: {last[service]} after {time.monotonic() - start:.0f} s, {title!r}")
                 del waiting[service]
         if waiting and time.monotonic() - start > PATIENCE_S:
             print(f"  no answer within {PATIENCE_S} s: " + ", ".join(f"{s} ({last[s] or 'nothing listens'})" for s in waiting))
