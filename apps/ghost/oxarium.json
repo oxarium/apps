@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/oxarium.schema.json",
   "name": "Ghost",
-  "description": "A site for writers, with newsletters and paid members.",
+  "description": "A site for writers, with newsletters and members.",
   "category": "website",
   "tags": ["blog", "newsletter"],
   "website": "https://ghost.org",
@@ -16,7 +16,7 @@
   "login": { "note": "Create the admin account at /ghost right after the install." },
   "translations": {
     "id": {
-      "description": "Situs untuk penulis, dengan buletin dan anggota berbayar.",
+      "description": "Situs untuk penulis, dengan buletin dan anggota.",
       "note": "Buat akun admin di /ghost begitu selesai dipasang."
     }
   }

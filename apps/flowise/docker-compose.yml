@@ -1,0 +1,41 @@
+services:
+  flowise:
+    image: flowiseai/flowise:3.1.4
+    restart: always
+    environment:
+      PORT: "3000"
+      APP_URL: ${PUBLIC_URL}
+      DATABASE_TYPE: postgres
+      DATABASE_HOST: db
+      DATABASE_PORT: "5432"
+      DATABASE_NAME: flowise
+      DATABASE_USER: flowise
+      DATABASE_PASSWORD: ${DB_PASSWORD}
+      SECRETKEY_PATH: /home/node/.flowise
+      BLOB_STORAGE_PATH: /home/node/.flowise/storage
+      NUMBER_OF_PROXIES: "1"
+      DISABLE_FLOWISE_TELEMETRY: "true"
+    volumes:
+      - home:/home/node
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:18.7-alpine
+    restart: always
+    environment:
+      POSTGRES_DB: flowise
+      POSTGRES_USER: flowise
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U flowise -d flowise"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  home:
+  db:

@@ -1,0 +1,12 @@
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.21.0
+    restart: always
+    environment:
+      QDRANT__SERVICE__API_KEY: ${API_KEY}
+      QDRANT__TELEMETRY_DISABLED: "true"
+    volumes:
+      - storage:/qdrant/storage
+
+volumes:
+  storage:

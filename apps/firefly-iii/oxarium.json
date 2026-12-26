@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Firefly III",
+  "description": "Your own money: accounts, budgets, bills and savings.",
+  "category": "business",
+  "tags": ["finance", "budget"],
+  "website": "https://www.firefly-iii.org",
+  "docs": "https://docs.firefly-iii.org",
+  "source": "https://github.com/firefly-iii/firefly-iii",
+  "memory": 150,
+  "web": [{ "service": "firefly", "port": 8080 }],
+  "managed": { "db": "postgres" },
+  "values": {
+    "DB_PASSWORD": { "generate": "password" },
+    "APP_KEY": { "generate": "hex", "length": 32 },
+    "CRON_TOKEN": { "generate": "hex", "length": 32 },
+    "PUBLIC_URL": { "value": "${url}" },
+    "TIMEZONE": { "ask": "Time zone" }
+  },
+  "login": { "note": "The first visitor creates the admin account. Open the app right after the install." },
+  "translations": {
+    "id": {
+      "description": "Keuangan pribadi: rekening, anggaran, tagihan, tabungan.",
+      "note": "Pengunjung pertama membuat akun admin. Buka aplikasinya begitu selesai dipasang.",
+      "ask": { "TIMEZONE": "Zona waktu" }
+    }
+  }
+}

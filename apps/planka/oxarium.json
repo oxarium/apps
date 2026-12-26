@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "PLANKA",
+  "description": "Boards with cards for a team, live for everybody.",
+  "category": "business",
+  "tags": ["kanban", "tasks", "projects"],
+  "website": "https://planka.app",
+  "docs": "https://docs.planka.cloud",
+  "source": "https://github.com/plankanban/planka",
+  "memory": 250,
+  "web": [{ "service": "planka", "port": 1337 }],
+  "managed": { "db": "postgres" },
+  "values": {
+    "DB_PASSWORD": { "generate": "password" },
+    "SECRET_KEY": { "generate": "hex", "length": 64 },
+    "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
+    "PUBLIC_URL": { "value": "${url}" },
+    "ADMIN_USER": { "ask": "Admin user name" },
+    "ADMIN_EMAIL": { "ask": "Admin's e-mail address", "type": "email" }
+  },
+  "login": { "user": "${ADMIN_USER}", "password": "${ADMIN_PASSWORD}" },
+  "translations": {
+    "id": {
+      "description": "Papan berisi kartu untuk kerja tim.",
+      "ask": { "ADMIN_USER": "Nama pengguna admin", "ADMIN_EMAIL": "Alamat email admin" }
+    }
+  }
+}

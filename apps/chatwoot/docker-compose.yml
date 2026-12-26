@@ -1,0 +1,75 @@
+services:
+  chatwoot:
+    image: chatwoot/chatwoot:v4.21.0
+    restart: always
+    entrypoint: ["docker/entrypoints/rails.sh"]
+    command: ["sh", "-c", "bundle exec rails db:chatwoot_prepare && exec bundle exec rails server -p 3000 -b 0.0.0.0"]
+    environment: &environment
+      NODE_ENV: production
+      RAILS_ENV: production
+      INSTALLATION_ENV: docker
+      RAILS_LOG_TO_STDOUT: "true"
+      FRONTEND_URL: ${PUBLIC_URL}
+      SECRET_KEY_BASE: ${SECRET_KEY}
+      ACTIVE_STORAGE_SERVICE: local
+      ENABLE_ACCOUNT_SIGNUP: "false"
+      REDIS_URL: redis://redis:6379
+      POSTGRES_HOST: db
+      POSTGRES_PORT: "5432"
+      POSTGRES_DATABASE: chatwoot
+      POSTGRES_USERNAME: chatwoot
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - storage:/app/storage
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:3000/api"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+
+  worker:
+    image: chatwoot/chatwoot:v4.21.0
+    restart: always
+    command: ["bundle", "exec", "sidekiq", "-C", "config/sidekiq.yml"]
+    environment: *environment
+    volumes:
+      - storage:/app/storage
+    depends_on:
+      chatwoot:
+        condition: service_healthy
+
+  db:
+    image: pgvector/pgvector:1.0.0-pg18
+    restart: always
+    environment:
+      POSTGRES_DB: chatwoot
+      POSTGRES_USER: chatwoot
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U chatwoot -d chatwoot"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:8.12.2-alpine
+    restart: always
+    volumes:
+      - redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  storage:
+  db:
+  redis:

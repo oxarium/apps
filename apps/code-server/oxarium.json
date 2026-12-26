@@ -1,0 +1,21 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "code-server",
+  "description": "VS Code in the browser, with its files on your server.",
+  "category": "development",
+  "tags": ["editor", "ide", "vs code"],
+  "website": "https://coder.com/docs/code-server",
+  "docs": "https://coder.com/docs/code-server",
+  "source": "https://github.com/coder/code-server",
+  "memory": 200,
+  "web": [{ "service": "code-server", "port": 8080 }],
+  "values": {
+    "ADMIN_PASSWORD": { "generate": "password", "length": 32 }
+  },
+  "login": { "password": "${ADMIN_PASSWORD}" },
+  "translations": {
+    "id": {
+      "description": "VS Code di browser, berkasnya di server Anda."
+    }
+  }
+}

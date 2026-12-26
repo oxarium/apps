@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/oxarium.schema.json",
   "name": "Memos",
-  "description": "Short notes in one stream, for yourself or for others to read.",
+  "description": "Short notes for yourself, or for others to read.",
   "category": "documents",
   "tags": ["notes", "markdown"],
   "website": "https://usememos.com",
@@ -12,7 +12,7 @@
   "login": { "note": "The first visitor creates the admin account. Open the app right after the install." },
   "translations": {
     "id": {
-      "description": "Catatan pendek untuk diri sendiri atau dibaca orang lain.",
+      "description": "Catatan pendek, untuk diri sendiri atau umum.",
       "note": "Pengunjung pertama membuat akun admin. Buka aplikasinya begitu selesai dipasang."
     }
   }

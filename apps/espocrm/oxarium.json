@@ -1,0 +1,29 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "EspoCRM",
+  "description": "Customers, deals, calls and follow-ups for a sales team.",
+  "category": "business",
+  "tags": ["crm", "sales"],
+  "website": "https://www.espocrm.com",
+  "docs": "https://docs.espocrm.com",
+  "source": "https://github.com/espocrm/espocrm",
+  "memory": 150,
+  "web": [{ "service": "espocrm", "port": 80 }],
+  "managed": { "db": "postgres" },
+  "values": {
+    "DB_PASSWORD": { "generate": "password" },
+    "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
+    "PUBLIC_URL": { "value": "${url}" },
+    "ADMIN_USER": { "ask": "Admin user name" },
+    "LANGUAGE": { "ask": "Language, such as en_US or id_ID" },
+    "TIMEZONE": { "ask": "Time zone" },
+    "CURRENCY": { "ask": "Currency" }
+  },
+  "login": { "user": "${ADMIN_USER}", "password": "${ADMIN_PASSWORD}" },
+  "translations": {
+    "id": {
+      "description": "Pelanggan, penawaran, dan tindak lanjut tim penjualan.",
+      "ask": { "ADMIN_USER": "Nama pengguna admin", "LANGUAGE": "Bahasa, misalnya en_US atau id_ID", "TIMEZONE": "Zona waktu", "CURRENCY": "Mata uang" }
+    }
+  }
+}

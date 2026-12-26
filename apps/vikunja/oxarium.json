@@ -19,7 +19,7 @@
   "login": { "note": "Create your account, then set ENABLE_REGISTRATION to false so that nobody else can." },
   "translations": {
     "id": {
-      "description": "Tugas dan proyek dalam daftar, papan, dan lini masa.",
+      "description": "Tugas dalam daftar, papan, dan lini masa.",
       "note": "Buat akun Anda, lalu isi ENABLE_REGISTRATION dengan false supaya orang lain tidak bisa mendaftar.",
       "ask": { "ENABLE_REGISTRATION": "Semua orang boleh mendaftar" }
     }

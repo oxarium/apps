@@ -1,0 +1,43 @@
+services:
+  dolibarr:
+    image: dolibarr/dolibarr:24.0.4
+    restart: always
+    environment:
+      DOLI_DB_HOST: db
+      DOLI_DB_NAME: dolibarr
+      DOLI_DB_USER: dolibarr
+      DOLI_DB_PASSWORD: ${DB_PASSWORD}
+      DOLI_URL_ROOT: ${PUBLIC_URL}
+      DOLI_ADMIN_LOGIN: ${ADMIN_USER:-admin}
+      DOLI_ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      DOLI_INSTANCE_UNIQUE_ID: ${SECRET_KEY}
+      PHP_INI_DATE_TIMEZONE: ${TIMEZONE:-UTC}
+      PHP_INI_UPLOAD_MAX_FILESIZE: 32M
+      PHP_INI_POST_MAX_SIZE: 40M
+    volumes:
+      - documents:/var/www/documents
+      - custom:/var/www/html/custom
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mariadb:12.3.4
+    restart: always
+    environment:
+      MARIADB_DATABASE: dolibarr
+      MARIADB_USER: dolibarr
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    volumes:
+      - db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  documents:
+  custom:
+  db:

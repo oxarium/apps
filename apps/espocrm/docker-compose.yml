@@ -1,0 +1,59 @@
+services:
+  espocrm:
+    image: espocrm/espocrm:10.1.10-apache
+    restart: always
+    environment:
+      ESPOCRM_DATABASE_PLATFORM: Postgresql
+      ESPOCRM_DATABASE_HOST: db
+      ESPOCRM_DATABASE_PORT: "5432"
+      ESPOCRM_DATABASE_NAME: espocrm
+      ESPOCRM_DATABASE_USER: espocrm
+      ESPOCRM_DATABASE_PASSWORD: ${DB_PASSWORD}
+      ESPOCRM_ADMIN_USERNAME: ${ADMIN_USER:-admin}
+      ESPOCRM_ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      ESPOCRM_SITE_URL: ${PUBLIC_URL}
+      ESPOCRM_LANGUAGE: ${LANGUAGE:-en_US}
+      ESPOCRM_TIME_ZONE: ${TIMEZONE:-UTC}
+      ESPOCRM_DEFAULT_CURRENCY: ${CURRENCY:-USD}
+    volumes: &volumes
+      - data:/var/www/html/data
+      - custom:/var/www/html/custom
+      - client:/var/www/html/client/custom
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "bin/command", "app-check"]
+      interval: 10s
+      timeout: 20s
+      retries: 30
+
+  daemon:
+    image: espocrm/espocrm:10.1.10-apache
+    restart: always
+    entrypoint: ["docker-daemon.sh"]
+    volumes: *volumes
+    depends_on:
+      espocrm:
+        condition: service_healthy
+
+  db:
+    image: postgres:18.7-alpine
+    restart: always
+    environment:
+      POSTGRES_DB: espocrm
+      POSTGRES_USER: espocrm
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U espocrm -d espocrm"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  data:
+  custom:
+  client:
+  db:

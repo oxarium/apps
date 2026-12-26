@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Chatwoot",
+  "description": "One inbox for chats, e-mail and WhatsApp from customers.",
+  "category": "chat",
+  "tags": ["support", "whatsapp", "live chat"],
+  "website": "https://www.chatwoot.com",
+  "docs": "https://developers.chatwoot.com",
+  "source": "https://github.com/chatwoot/chatwoot",
+  "memory": 1000,
+  "web": [{ "service": "chatwoot", "port": 3000 }],
+  "values": {
+    "DB_PASSWORD": { "generate": "password" },
+    "SECRET_KEY": { "generate": "hex", "length": 64 },
+    "PUBLIC_URL": { "value": "${url}" }
+  },
+  "login": { "note": "The first visitor creates the admin account. Open the app right after the install." },
+  "translations": {
+    "id": {
+      "description": "Chat, email, dan WhatsApp pelanggan di satu tempat.",
+      "note": "Pengunjung pertama membuat akun admin. Buka aplikasinya begitu selesai dipasang."
+    }
+  }
+}

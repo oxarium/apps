@@ -17,7 +17,7 @@
   "login": { "user": "${ADMIN_USER}", "password": "${ADMIN_PASSWORD}" },
   "translations": {
     "id": {
-      "description": "Bookmark dengan tag, pencarian, dan ekstensi browser.",
+      "description": "Bookmark dengan tag dan pencarian cepat.",
       "ask": { "ADMIN_USER": "Nama pengguna admin" }
     }
   }

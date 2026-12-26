@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/oxarium.schema.json",
   "name": "Vaultwarden",
-  "description": "A password manager that works with the Bitwarden apps.",
+  "description": "A password manager for the Bitwarden apps.",
   "category": "security",
   "tags": ["passwords", "bitwarden"],
   "website": "https://github.com/dani-garcia/vaultwarden",
@@ -18,7 +18,7 @@
   },
   "translations": {
     "id": {
-      "description": "Pengelola kata sandi yang cocok dengan aplikasi Bitwarden.",
+      "description": "Pengelola kata sandi untuk aplikasi Bitwarden.",
       "note": "Buat akun Anda, lalu isi SIGNUPS_ALLOWED dengan false supaya orang lain tidak bisa mendaftar.",
       "ask": { "SIGNUPS_ALLOWED": "Semua orang boleh mendaftar" }
     }

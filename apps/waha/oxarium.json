@@ -1,0 +1,30 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "WAHA",
+  "description": "WhatsApp messages over an API, from a linked phone.",
+  "category": "chat",
+  "tags": ["whatsapp", "api", "bot"],
+  "website": "https://waha.devlike.pro",
+  "docs": "https://waha.devlike.pro/docs/overview/introduction/",
+  "source": "https://github.com/devlikeapro/waha",
+  "memory": 400,
+  "web": [{ "service": "waha", "port": 3000, "path": "/dashboard" }],
+  "values": {
+    "API_KEY": { "generate": "hex" },
+    "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
+    "PUBLIC_URL": { "value": "${url}" },
+    "ADMIN_USER": { "ask": "Admin user name" }
+  },
+  "login": {
+    "user": "${ADMIN_USER}",
+    "password": "${ADMIN_PASSWORD}",
+    "note": "Not made by WhatsApp, which can block numbers that send automated messages. The API key is WAHA_API_KEY under Variables."
+  },
+  "translations": {
+    "id": {
+      "description": "Pesan WhatsApp lewat API, dari ponsel tertaut.",
+      "note": "Bukan buatan WhatsApp, yang bisa memblokir nomor pengirim pesan otomatis. Kunci API-nya adalah WAHA_API_KEY di Variabel.",
+      "ask": { "ADMIN_USER": "Nama pengguna admin" }
+    }
+  }
+}
