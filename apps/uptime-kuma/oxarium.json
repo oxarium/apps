@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Uptime Kuma",
+  "description": "Watches your sites and services and tells you when one is down.",
+  "category": "monitoring",
+  "tags": ["uptime", "status page", "alerts"],
+  "website": "https://uptime.kuma.pet",
+  "docs": "https://github.com/louislam/uptime-kuma/wiki",
+  "source": "https://github.com/louislam/uptime-kuma",
+  "memory": 200,
+  "web": [{ "service": "uptime-kuma", "port": 3001 }],
+  "login": {
+    "note": "The first visitor creates the admin account. Open the app right after the install."
+  }
+}
