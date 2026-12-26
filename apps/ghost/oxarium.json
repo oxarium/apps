@@ -1,0 +1,17 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Ghost",
+  "description": "A site for writers, with newsletters and paid members.",
+  "category": "website",
+  "tags": ["blog", "newsletter"],
+  "website": "https://ghost.org",
+  "docs": "https://ghost.org/docs/",
+  "source": "https://github.com/TryGhost/Ghost",
+  "memory": 650,
+  "web": [{ "service": "ghost", "port": 2368 }],
+  "values": {
+    "DB_PASSWORD": { "generate": "password" },
+    "PUBLIC_URL": { "value": "${url}" }
+  },
+  "login": { "note": "Create the admin account at /ghost right after the install." }
+}
