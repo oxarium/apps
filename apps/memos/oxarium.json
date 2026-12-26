@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Memos",
+  "description": "Short notes in one stream, for yourself or for others to read.",
+  "category": "documents",
+  "tags": ["notes", "markdown"],
+  "website": "https://usememos.com",
+  "docs": "https://usememos.com/docs",
+  "source": "https://github.com/usememos/memos",
+  "memory": 50,
+  "web": [{ "service": "memos", "port": 5230 }],
+  "login": { "note": "The first visitor creates the admin account. Open the app right after the install." }
+}

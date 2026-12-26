@@ -1,0 +1,9 @@
+services:
+  memos:
+    image: neosmemo/memos:26.11.3
+    restart: always
+    volumes:
+      - data:/var/opt/memos
+
+volumes:
+  data:
