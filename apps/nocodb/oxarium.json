@@ -7,7 +7,7 @@
   "website": "https://nocodb.com",
   "docs": "https://docs.nocodb.com",
   "source": "https://github.com/nocodb/nocodb",
-  "memory": 400,
+  "memory": 850,
   "web": [{ "service": "nocodb", "port": 8080 }],
   "managed": { "db": "postgres" },
   "values": {

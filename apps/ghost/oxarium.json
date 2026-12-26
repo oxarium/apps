@@ -7,7 +7,7 @@
   "website": "https://ghost.org",
   "docs": "https://ghost.org/docs/",
   "source": "https://github.com/TryGhost/Ghost",
-  "memory": 650,
+  "memory": 700,
   "web": [{ "service": "ghost", "port": 2368 }],
   "values": {
     "DB_PASSWORD": { "generate": "password" },

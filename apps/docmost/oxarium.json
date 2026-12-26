@@ -7,7 +7,7 @@
   "website": "https://docmost.com",
   "docs": "https://docmost.com/docs/",
   "source": "https://github.com/docmost/docmost",
-  "memory": 350,
+  "memory": 400,
   "web": [{ "service": "docmost", "port": 3000 }],
   "managed": { "db": "postgres" },
   "values": {

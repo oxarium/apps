@@ -7,7 +7,7 @@
   "website": "https://actualbudget.org",
   "docs": "https://actualbudget.org/docs/",
   "source": "https://github.com/actualbudget/actual",
-  "memory": 120,
+  "memory": 300,
   "web": [{ "service": "actual", "port": 5006 }],
   "login": { "note": "The first visitor sets the password. Open the app right after the install." }
 }
