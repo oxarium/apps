@@ -2,15 +2,16 @@
 """Starts one app with plain Docker Compose and opens its page: python3 scripts/try.py <app> [--keep]
 
 Every ${NAME} gets a value the way an install fills it. The app is started, its pages have to answer, it is replaced by new
-containers on the same volumes, and its pages have to answer again. It may not take clearly more memory than its oxarium.json says.
-Then it is removed with its volumes, unless --keep.
+containers on the same volumes, and its pages have to answer again. What it gives to a project has to answer too, to another
+container beside it. It may not take clearly more memory than its oxarium.json says. Then it is removed with its volumes, unless --keep.
 """
 import argparse, html, json, os, pathlib, re, subprocess, sys, tempfile, time, urllib.error, urllib.request
 
-from common import APPS, compose_of, fill, placeholders, settings_of, slugs
+from common import APPS, compose_of, fill, given, placeholders, settings_of, slugs
 
 PATIENCE_S = 300
 MEMORY_MARGIN = 1.1  # a start is never twice the same
+NEIGHBOUR = "busybox:1.37"
 
 
 def run(*command, **kw):
@@ -51,6 +52,18 @@ def wait_for(pages, compose):
         time.sleep(1)
 
 
+def beside(project, gives):
+    """Every address in what it gives has a service behind it that answers to a container next to it."""
+    for name, text in gives.items():
+        found = re.match(r"([a-z0-9+]+)://(?:[^@/]*@)?([^:/@]+):(\d+)", text)
+        if not found:
+            continue
+        host, port = found.group(2), found.group(3)
+        if run("docker", "run", "--rm", "--quiet", "--network", f"{project}_default", NEIGHBOUR, "nc", "-z", "-w", "5", host, port).returncode:
+            sys.exit(f"  {name}: nothing answers at {host}:{port}")
+        print(f"  {name}: {found.group(1)} answers at {host}:{port}")
+
+
 def memory(compose, managed):
     """MiB of the app's containers now, without the services that Oxarium provides."""
     ids = run(*compose, "ps", "-q", stdout=subprocess.PIPE).stdout.split()
@@ -78,7 +91,7 @@ def main():
     settings, (_, compose_file) = settings_of(slug), compose_of(slug)
 
     pages, override, addresses = {}, {"services": {}}, {}
-    for i, entry in enumerate(settings["web"]):
+    for i, entry in enumerate(settings.get("web", [])):
         port, service = options.port + i, entry["service"]
         base = f"http://localhost:{port}"
         pages[service] = base + entry.get("path", "/")
@@ -89,17 +102,27 @@ def main():
     with tempfile.TemporaryDirectory() as folder:
         folder = pathlib.Path(folder)
         (folder / "override.json").write_text(json.dumps(override))
-        environment = {**os.environ, **fill(settings, addresses, placeholders(compose_file))}
+        usual = placeholders(compose_file)
+        values = fill(settings, addresses, usual)
+        gives = given(settings, compose_file["services"], {**usual, **values})
+        environment = {**os.environ, **values}
         compose = ["docker", "compose", "-p", f"try-{slug}", "-f", str(APPS / slug / "docker-compose.yml"), "-f", str(folder / "override.json")]
         os.environ.update(environment)
         ok = False
         try:
-            for step, command in (("start", ["up", "-d", "--quiet-pull"]), ("again, with new containers on the same volumes", ["up", "-d", "--force-recreate"])):
-                print(f"{slug}: {step}")
+            # Without a page its `healthcheck` says that it is there.
+            up = ["up", "-d"] + ([] if pages else ["--wait", "--wait-timeout", str(PATIENCE_S)])
+            for step, command in (("start", [*up, "--quiet-pull"]), ("again, with new containers on the same volumes", [*up, "--force-recreate"])):
+                print(f"{slug}: {step}", flush=True)
+                start = time.monotonic()
                 if run(*compose, *command).returncode:
                     run(*compose, "logs", "--no-color", "--tail", "80")
                     sys.exit(1)
-                wait_for(pages, compose)
+                if pages:
+                    wait_for(pages, compose)
+                else:
+                    print(f"  healthy after {time.monotonic() - start:.0f} s")
+                beside(f"try-{slug}", gives)
             used = memory(compose, settings.get("managed", {}))
             print(f"  together {used:.0f} MiB, oxarium.json says {settings['memory']}")
             if used > settings["memory"] * MEMORY_MARGIN:
@@ -107,7 +130,7 @@ def main():
             ok = True
         finally:
             if options.keep and ok:
-                print("it stays: " + ", ".join(pages.values()) + f"\nremove it with: docker compose -p try-{slug} down -v")
+                print("it stays: " + ", ".join([*pages.values(), *gives.values()]) + f"\nremove it with: docker compose -p try-{slug} down -v")
             else:
                 run(*compose, "down", "-v", "--timeout", "5", stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 

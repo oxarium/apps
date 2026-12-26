@@ -13,7 +13,8 @@ The folder's name is the app's name in small letters, with `-` for spaces. One a
 
 ## What fits
 
-- An app with a web page that runs from finished, public images. The images come from the app's makers or are Docker's official ones, not somebody's own copy.
+- An app with a web page, or something that other people's code needs beside it, such as a cache, a queue or a database.
+- It runs from finished, public images. The images come from the app's makers or are Docker's official ones, not somebody's own copy.
 - It needs nothing but its containers and named volumes. Apps that want the Docker socket, a folder of the server, the host's network or extra
   privileges do not run on Oxarium, so they cannot be listed.
 
@@ -60,6 +61,7 @@ With the `$schema` line your editor completes the fields and marks mistakes.
 | `website`, `docs`, `source` | Links, `https://` |
 | `memory` | MiB the whole app takes in normal use, without what stands under `managed`. `scripts/try.py` prints what it took, and fails when that is more than 10 % above |
 | `web` | The services with a page: `service`, `port`, and `path` when `/` is not the right one. The first is the app's address |
+| `gives` | The variables that a project gets when this is added to it, see below |
 | `managed` | Services that Oxarium provides itself, see below |
 | `values` | Where each `${NAME}` gets its value from, see below |
 | `login` | `user`, `password` and `note`: what somebody needs to get in the first time |
@@ -75,6 +77,20 @@ People should be able to install the app without typing anything. So every `${NA
 | `{ "generate": "password" }` | A new one for every install. Also `hex`, `base64`, `uuid`, `username`, and `length` |
 | `{ "value": "${url}" }` | The app's address. `${host}` is the same without `https://`; `${url.api}` is the address of the service `api` |
 | `{ "ask": "Your e-mail address", "type": "email" }` | Without a default it is a question that has to be answered. Only when nothing else works. Types: `text`, `email`, `url`, `number`, `secret`, `choice` with `choices`; also `default` and `optional` |
+
+### gives
+
+A cache or a database is of use next to somebody's own code. An entry with `gives` can be added to a project, and the project's services then have these variables:
+
+```json
+"oxarium": "0.3.0",
+"gives": { "REDIS_URL": "redis://default:${REDIS_PASSWORD}@${name}:6379" }
+```
+
+- `${NAME}` is one of the values, `${name}` the host of the first service there, and `${name.worker}` that of the service `worker`.
+- Take the names that libraries look for by themselves. Whoever adds it can change them.
+- It needs no `web`. Without one it needs `"oxarium": "0.3.0"`, the first version that can add something to a project, and a `healthcheck` on its first service.
+- With both, `web` and `gives`, it can be installed alone or added to a project.
 
 ### managed
 
@@ -94,7 +110,8 @@ python3 scripts/check.py your-app
 python3 scripts/try.py your-app
 ```
 
-`check.py` reads the files. `try.py` starts the app with Docker Compose, opens its page, replaces its containers and opens the page again. CI does the same with your pull request.
+`check.py` reads the files. `try.py` starts the app with Docker Compose, opens its page, replaces its containers and opens the page again. What stands under `gives` has to answer another container.
+CI does the same with your pull request.
 
 ## Updating an app
 

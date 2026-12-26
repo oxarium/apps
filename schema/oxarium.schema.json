@@ -5,7 +5,8 @@
   "description": "What Oxarium needs to know about an app beyond its docker-compose.yml.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["name", "description", "category", "website", "memory", "web"],
+  "required": ["name", "description", "category", "website", "memory"],
+  "anyOf": [{ "required": ["web"] }, { "required": ["gives", "oxarium"] }],
   "properties": {
     "$schema": { "type": "string" },
     "name": { "type": "string", "minLength": 1, "maxLength": 40, "description": "The app's name as its makers write it." },
@@ -29,6 +30,12 @@
           "path": { "type": "string", "pattern": "^/[^\\s]*$", "maxLength": 200, "description": "What `Open` opens, `/` by default." }
         }
       }
+    },
+    "gives": {
+      "type": "object", "minProperties": 1, "maxProperties": 12,
+      "description": "The variables that a project gets when this is added to it. `${NAME}` is one of the values, `${name}` the host of the first service there, and `${name.<service>}` that of another one.",
+      "propertyNames": { "pattern": "^[A-Z][A-Z0-9_]{0,63}$" },
+      "additionalProperties": { "type": "string", "minLength": 1, "maxLength": 500 }
     },
     "managed": {
       "type": "object", "maxProperties": 5,
