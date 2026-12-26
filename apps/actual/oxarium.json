@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Actual Budget",
+  "description": "Your household budget, one envelope for every purpose.",
+  "category": "business",
+  "tags": ["budget", "money"],
+  "website": "https://actualbudget.org",
+  "docs": "https://actualbudget.org/docs/",
+  "source": "https://github.com/actualbudget/actual",
+  "memory": 120,
+  "web": [{ "service": "actual", "port": 5006 }],
+  "login": { "note": "The first visitor sets the password. Open the app right after the install." }
+}
