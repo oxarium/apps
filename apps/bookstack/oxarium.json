@@ -1,0 +1,22 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "BookStack",
+  "description": "Documentation in shelves, books and pages.",
+  "category": "documents",
+  "tags": ["wiki", "manual"],
+  "website": "https://www.bookstackapp.com",
+  "docs": "https://www.bookstackapp.com/docs/",
+  "source": "https://codeberg.org/bookstack/bookstack",
+  "memory": 250,
+  "web": [{ "service": "bookstack", "port": 80 }],
+  "values": {
+    "DB_PASSWORD": { "generate": "password" },
+    "APP_KEY": { "generate": "base64" },
+    "PUBLIC_URL": { "value": "${url}" }
+  },
+  "login": {
+    "user": "admin@admin.com",
+    "password": "password",
+    "note": "Everybody knows this password. Change it right after the first sign-in."
+  }
+}
