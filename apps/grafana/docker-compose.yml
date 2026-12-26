@@ -1,0 +1,13 @@
+services:
+  grafana:
+    image: grafana/grafana-oss:13.0.2
+    restart: always
+    environment:
+      GF_SECURITY_ADMIN_USER: ${ADMIN_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      GF_SERVER_ROOT_URL: ${PUBLIC_URL}
+    volumes:
+      - data:/var/lib/grafana
+
+volumes:
+  data:

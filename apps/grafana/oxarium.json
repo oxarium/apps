@@ -1,0 +1,17 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Grafana",
+  "description": "Dashboards for metrics, logs and everything with a time.",
+  "category": "monitoring",
+  "tags": ["dashboards", "metrics"],
+  "website": "https://grafana.com/oss/grafana/",
+  "docs": "https://grafana.com/docs/grafana/latest/",
+  "source": "https://github.com/grafana/grafana",
+  "memory": 250,
+  "web": [{ "service": "grafana", "port": 3000 }],
+  "values": {
+    "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
+    "PUBLIC_URL": { "value": "${url}" }
+  },
+  "login": { "user": "admin", "password": "${ADMIN_PASSWORD}" }
+}
