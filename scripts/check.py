@@ -86,17 +86,36 @@ def service_problems(name, service, named):
             yield f"`security_opt: {option}` would open the server"
 
 
-def managed_problem(service):
+def names_of(environment):
+    return set(environment) if isinstance(environment, dict) else {str(e).split("=")[0] for e in environment or []}
+
+
+def sources_of(service):
+    """The named volumes that a service mounts."""
+    for volume in service.get("volumes") or []:
+        source = volume.get("source", "") if isinstance(volume, dict) else str(volume).split(":")[0] if ":" in str(volume) else ""
+        if source:
+            yield source
+
+
+def managed_problem(name, services):
+    service = services[name]
     image = str(service.get("image", "")).split("@")[0]
-    if image.rsplit("/", 1)[-1].split(":")[0] != "postgres":
-        return f"is `{image}`; only the plain `postgres` image can be managed"
+    last = image.rsplit("/", 2)[-2:]
+    if last[-1].split(":")[0] not in ("postgres", "pgvector") or (last[-1].startswith("pgvector") and last[0] != "pgvector"):
+        return f"is `{image}`; only the images `postgres` and `pgvector/pgvector` can be managed"
     for key in ("command", "entrypoint", "configs"):
         if service.get(key):
             return f"has `{key}`; a managed Postgres cannot follow it"
-    environment = service.get("environment") or {}
-    names = environment if isinstance(environment, dict) else [str(e).split("=")[0] for e in environment]
-    if "POSTGRES_INITDB_ARGS" in names:
-        return "has `POSTGRES_INITDB_ARGS`; a managed Postgres cannot follow it"
+    names = names_of(service.get("environment"))
+    for key in sorted(names):
+        if key in ("POSTGRES_INITDB_ARGS", "POSTGRES_HOST_AUTH_METHOD") or (key.startswith("POSTGRES_") and key.endswith("_FILE")):
+            return f"has `{key}`; a managed Postgres cannot follow it"
+    if "POSTGRES_PASSWORD" not in names:
+        return "has no `POSTGRES_PASSWORD`; a managed Postgres always asks for one"
+    for other in services:
+        if other != name and set(sources_of(service)) & set(sources_of(services[other])):
+            return f"shares its data volume with `{other}`; a managed Postgres has none"
     return None
 
 
@@ -178,7 +197,7 @@ def problems(slug):
     for name in managed:
         if name not in services:
             yield f"oxarium.json: managed: there is no service `{name}`"
-        elif problem := managed_problem(services[name]):
+        elif problem := managed_problem(name, services):
             yield f"oxarium.json: managed: `{name}` {problem}"
 
     used = {}

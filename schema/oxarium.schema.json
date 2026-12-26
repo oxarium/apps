@@ -32,17 +32,9 @@
     },
     "managed": {
       "type": "object", "maxProperties": 5,
-      "description": "Services of the compose file that Oxarium provides itself instead of starting their container.",
+      "description": "Services of the compose file that Oxarium provides itself instead of starting their container: the images `postgres` and `pgvector/pgvector`.",
       "propertyNames": { "$ref": "#/$defs/service" },
-      "additionalProperties": {
-        "oneOf": [
-          { "const": "postgres" },
-          {
-            "type": "object", "additionalProperties": false, "required": ["type"],
-            "properties": { "type": { "const": "postgres" }, "extensions": { "type": "array", "uniqueItems": true, "items": { "enum": ["vector"] } } }
-          }
-        ]
-      }
+      "additionalProperties": { "const": "postgres" }
     },
     "values": {
       "type": "object", "maxProperties": 50,

@@ -79,9 +79,9 @@ People should be able to install the app without typing anything. So every `${NA
 `"managed": { "db": "postgres" }` means: the service `db` is a plain Postgres, and the app is fine with Oxarium's. It then gets a database of its own on the
 Postgres that all apps share, under the same name, user and password. Leave the service in the compose file, so that it also runs without Oxarium.
 
-- It works for the official `postgres` image without `command`, start scripts or a configuration of its own.
-- The app is the owner of its database, not a superuser. It can create the usual extensions (`pgcrypto`, `uuid-ossp`, `pg_trgm`, `citext`, `hstore`, `unaccent`). For pgvector
-  write `{ "type": "postgres", "extensions": ["vector"] }`.
+- It works for the images `postgres` and `pgvector/pgvector` with a password, and without `command`, start scripts or a configuration of their own.
+- The app is the owner of its database, not a superuser. It can create the usual extensions (`pgcrypto`, `uuid-ossp`, `pg_trgm`, `citext`, `hstore`, `unaccent`), and
+  `vector` when the compose file uses `pgvector/pgvector`.
 - When the app needs more than that, leave `managed` out. Its own container runs then.
 
 ## Check it yourself
