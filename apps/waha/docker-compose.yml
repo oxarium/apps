@@ -1,0 +1,19 @@
+services:
+  waha:
+    image: devlikeapro/waha:gows-2026.3.1
+    restart: always
+    environment:
+      WAHA_API_KEY: ${API_KEY}
+      WAHA_DASHBOARD_USERNAME: ${ADMIN_USER:-admin}
+      WAHA_DASHBOARD_PASSWORD: ${ADMIN_PASSWORD}
+      WHATSAPP_SWAGGER_USERNAME: ${ADMIN_USER:-admin}
+      WHATSAPP_SWAGGER_PASSWORD: ${ADMIN_PASSWORD}
+      WAHA_BASE_URL: ${PUBLIC_URL}
+      WAHA_PRINT_QR: "False"
+    volumes:
+      - sessions:/app/.sessions
+      - media:/app/.media
+
+volumes:
+  sessions:
+  media:
