@@ -1,0 +1,215 @@
+#!/usr/bin/env python3
+"""Checks apps against the rules of the catalogue: python3 scripts/check.py [app …]   (all of them without a name)
+
+The rules are in CONTRIBUTING.md. Nothing is started and nothing is downloaded.
+"""
+import json, re, struct, sys
+
+import jsonschema, yaml
+
+from common import APPS, ROOT, compose_of, settings_of, slugs, variables
+
+# A key that would open the server, or that needs something which is not in the folder.
+REFUSED = {
+    "build": "the catalogue takes finished images only",
+    "privileged": "it would open the server",
+    "devices": "it would open the server",
+    "gpus": "Oxarium has no GPUs yet",
+    "network_mode": "it would leave the app's own network",
+    "pid": "it would open the server",
+    "ipc": "it would open the server",
+    "userns_mode": "it would open the server",
+    "cgroup": "it would open the server",
+    "cgroup_parent": "it would open the server",
+    "runtime": "Oxarium chooses it",
+    "sysctls": "it would change the server",
+    "volumes_from": "name the volume in both services",
+    "env_file": "the file is not there; write the variables under `environment`",
+    "extends": "write the service out",
+    "container_name": "two copies of the app could not run on one machine",
+    "ports": "write the port into `web` of oxarium.json; no port of the server is opened",
+}
+# What every container may do anyway.
+CAPABILITIES = {"AUDIT_WRITE", "CHOWN", "DAC_OVERRIDE", "FOWNER", "FSETID", "KILL", "MKNOD", "NET_BIND_SERVICE", "SETFCAP", "SETGID", "SETPCAP", "SETUID", "SYS_CHROOT"}
+ACTIVE_SVG = re.compile(r"<\s*(script|foreignObject|iframe|image|use)\b|\son[a-z]+\s*=|javascript:|(?:href|src)\s*=\s*[\"'](?!#)|@import|url\(\s*[\"']?(?!#)", re.I)
+SCHEMA = jsonschema.Draft202012Validator(json.loads((ROOT / "schema" / "oxarium.schema.json").read_text(encoding="utf-8")))
+
+
+def image_problem(image):
+    if not isinstance(image, str) or not image:
+        return "`image` is missing"
+    if "$" in image:
+        return "`image` must not come from a variable"
+    name, _, digest = image.partition("@")
+    tag = name.rsplit("/", 1)[-1].partition(":")[2]
+    if digest:
+        return None if re.fullmatch(r"sha256:[0-9a-f]{64}", digest) else "the digest of `image` is not a sha256"
+    if not re.search(r"\d", tag) or tag in ("latest", "stable", "main"):
+        return f"`image: {image}` needs a fixed version, such as `:1.4.2`"
+    return None
+
+
+def volume_problem(volume, named):
+    if isinstance(volume, dict):
+        kind, source = volume.get("type", "volume"), str(volume.get("source", ""))
+        if kind == "tmpfs":
+            return None
+        if kind != "volume":
+            return f"a volume of type `{kind}`: only named volumes"
+    else:
+        parts = str(volume).split(":")
+        source = parts[0] if len(parts) > 1 else ""
+    if source.startswith(("/", ".", "~", "$")):
+        return f"`{source}` is a path of the server: only named volumes. A small file can stand under `configs` with `content`"
+    if source and source not in named:
+        return f"the volume `{source}` is not listed under `volumes`"
+    return None
+
+
+def service_problems(name, service, named):
+    if not isinstance(service, dict):
+        yield "is not a service"
+        return
+    if problem := image_problem(service.get("image")):
+        yield problem
+    for key in service:
+        if key in REFUSED and service[key] not in (None, False, [], {}):
+            yield f"`{key}`: {REFUSED[key]}"
+    for volume in service.get("volumes") or []:
+        if problem := volume_problem(volume, named):
+            yield problem
+    extra = {str(c).removeprefix("CAP_") for c in service.get("cap_add") or []} - CAPABILITIES
+    if extra:
+        yield f"`cap_add`: {', '.join(sorted(extra))} would open the server"
+    for option in service.get("security_opt") or []:
+        if not str(option).startswith("no-new-privileges"):
+            yield f"`security_opt: {option}` would open the server"
+
+
+def managed_problem(service):
+    image = str(service.get("image", "")).split("@")[0]
+    if image.rsplit("/", 1)[-1].split(":")[0] != "postgres":
+        return f"is `{image}`; only the plain `postgres` image can be managed"
+    for key in ("command", "entrypoint", "configs"):
+        if service.get(key):
+            return f"has `{key}`; a managed Postgres cannot follow it"
+    environment = service.get("environment") or {}
+    names = environment if isinstance(environment, dict) else [str(e).split("=")[0] for e in environment]
+    if "POSTGRES_INITDB_ARGS" in names:
+        return "has `POSTGRES_INITDB_ARGS`; a managed Postgres cannot follow it"
+    return None
+
+
+def logo_problems(folder):
+    logos = [folder / n for n in ("logo.svg", "logo.png") if (folder / n).exists()]
+    if len(logos) != 1:
+        yield "needs one logo: logo.svg or logo.png"
+        return
+    data = logos[0].read_bytes()
+    if len(data) > 64 * 1024:
+        yield f"{logos[0].name} is larger than 64 KiB"
+    if logos[0].suffix == ".svg":
+        text = data.decode("utf-8", "replace")
+        if "<svg" not in text[:2000]:
+            yield "logo.svg is not an SVG"
+        if found := ACTIVE_SVG.search(text):
+            yield f"logo.svg may only draw: `{found.group(0).strip()}` has to go"
+    elif data[:8] != b"\x89PNG\r\n\x1a\n":
+        yield "logo.png is not a PNG"
+    else:
+        width, height = struct.unpack(">II", data[16:24])
+        if width != height or not 64 <= width <= 512:
+            yield f"logo.png is {width} × {height}: it has to be a square of 64 to 512"
+
+
+def problems(slug):
+    folder = APPS / slug
+    if not re.fullmatch(r"[a-z0-9][a-z0-9-]{1,39}", slug):
+        yield "the folder's name may have small letters, digits and `-`"
+    files = {p.name for p in folder.iterdir()}
+    for missing in {"docker-compose.yml", "oxarium.json"} - files:
+        yield f"{missing} is missing"
+    for extra in files - {"docker-compose.yml", "oxarium.json", "logo.svg", "logo.png"}:
+        yield f"{extra}: only docker-compose.yml, oxarium.json and the logo belong here"
+    yield from logo_problems(folder)
+    if not {"docker-compose.yml", "oxarium.json"} <= files:
+        return
+
+    try:
+        settings = settings_of(slug)
+    except ValueError as e:
+        yield f"oxarium.json: {e}"
+        return
+    wrong = sorted(SCHEMA.iter_errors(settings), key=lambda e: list(map(str, e.absolute_path)))
+    for e in wrong:
+        yield f"oxarium.json: {'.'.join(map(str, e.absolute_path)) or 'the file'}: {e.message[:200]}"
+    try:
+        text, compose = compose_of(slug)
+    except yaml.YAMLError as e:
+        yield f"docker-compose.yml: {e}"
+        return
+    if wrong or not isinstance(compose, dict) or not isinstance(compose.get("services"), dict):
+        if not wrong:
+            yield "docker-compose.yml has no `services`"
+        return
+    if len(text) > 64 * 1024:
+        yield "docker-compose.yml is larger than 64 KiB"
+
+    services, named = compose["services"], compose.get("volumes") or {}
+    for key in ("include", "secrets"):
+        if compose.get(key):
+            yield f"docker-compose.yml: `{key}` cannot be used in the catalogue"
+    for name, volume in named.items():
+        if volume and set(volume) - {"name", "labels"}:
+            yield f"volume {name}: only a plain volume, without a driver"
+    for name, config in (compose.get("configs") or {}).items():
+        if not isinstance(config, dict) or "content" not in config:
+            yield f"config {name}: write its text under `content`"
+    for name, service in services.items():
+        for problem in service_problems(name, service, named):
+            yield f"{name}: {problem}"
+
+    managed = settings.get("managed", {})
+    for entry in settings["web"]:
+        if entry["service"] not in services:
+            yield f"oxarium.json: web: there is no service `{entry['service']}`"
+        elif entry["service"] in managed:
+            yield f"oxarium.json: `{entry['service']}` cannot be under `web` and under `managed`"
+    for name in managed:
+        if name not in services:
+            yield f"oxarium.json: managed: there is no service `{name}`"
+        elif problem := managed_problem(services[name]):
+            yield f"oxarium.json: managed: `{name}` {problem}"
+
+    used = {}
+    for name, has_default in variables(services):
+        used[name] = used.get(name, True) and has_default
+    for name, has_default in variables(compose.get("configs") or {}):
+        used[name] = used.get(name, True) and has_default
+    values = settings.get("values", {})
+    for name, has_default in sorted(used.items()):
+        if name not in values and not has_default:
+            yield f"`${{{name}}}` has no value: describe it under `values` in oxarium.json, or give it a default with `${{{name}:-…}}`"
+    for name in sorted(set(values) - set(used)):
+        yield f"oxarium.json: values: docker-compose.yml never uses `{name}`"
+    for field in ("user", "password"):
+        for name, _ in variables(settings.get("login", {}).get(field, "")):
+            if name not in used:
+                yield f"oxarium.json: login.{field}: docker-compose.yml never uses `{name}`"
+
+
+def main():
+    failed = 0
+    names = slugs(sys.argv[1:])
+    for slug in names:
+        found = list(problems(slug))
+        failed += bool(found)
+        print(f"{'✗' if found else '✓'} {slug}")
+        for problem in found:
+            print(f"    {problem}")
+    print(f"{len(names) - failed} of {len(names)} apps follow the rules")
+    sys.exit(1 if failed else 0)
+
+
+if __name__ == "__main__":
+    main()
