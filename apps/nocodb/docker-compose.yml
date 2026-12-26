@@ -1,0 +1,32 @@
+services:
+  nocodb:
+    image: nocodb/nocodb:2026.12.0
+    restart: always
+    environment:
+      NC_DB: pg://db:5432?u=nocodb&p=${DB_PASSWORD}&d=nocodb
+      NC_AUTH_JWT_SECRET: ${JWT_SECRET}
+      NC_PUBLIC_URL: ${PUBLIC_URL}
+    volumes:
+      - data:/usr/app/data
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:18.7-alpine
+    restart: always
+    environment:
+      POSTGRES_DB: nocodb
+      POSTGRES_USER: nocodb
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nocodb -d nocodb"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  data:
+  db:

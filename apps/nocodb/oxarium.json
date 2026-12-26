@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "NocoDB",
+  "description": "Tables like a spreadsheet, on a real database.",
+  "category": "database",
+  "tags": ["spreadsheet", "no-code"],
+  "website": "https://nocodb.com",
+  "docs": "https://docs.nocodb.com",
+  "source": "https://github.com/nocodb/nocodb",
+  "memory": 400,
+  "web": [{ "service": "nocodb", "port": 8080 }],
+  "managed": { "db": "postgres" },
+  "values": {
+    "DB_PASSWORD": { "generate": "password" },
+    "JWT_SECRET": { "generate": "hex" },
+    "PUBLIC_URL": { "value": "${url}" }
+  },
+  "login": { "note": "The first visitor creates the admin account. Open the app right after the install." }
+}
