@@ -1,0 +1,21 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "n8n",
+  "description": "Connects your apps and automates work between them.",
+  "category": "automation",
+  "tags": ["workflows", "integrations", "ai"],
+  "website": "https://n8n.io",
+  "docs": "https://docs.n8n.io",
+  "source": "https://github.com/n8n-io/n8n",
+  "memory": 400,
+  "web": [{ "service": "n8n", "port": 5678 }],
+  "managed": { "db": "postgres" },
+  "values": {
+    "DB_PASSWORD": { "generate": "password" },
+    "ENCRYPTION_KEY": { "generate": "hex" },
+    "PUBLIC_URL": { "value": "${url}" }
+  },
+  "login": {
+    "note": "The first visitor creates the owner's account. Open the app right after the install."
+  }
+}
