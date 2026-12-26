@@ -7,7 +7,7 @@
   "website": "https://www.metabase.com",
   "docs": "https://www.metabase.com/docs/latest/",
   "source": "https://github.com/metabase/metabase",
-  "memory": 1400,
+  "memory": 1700,
   "web": [{ "service": "metabase", "port": 3000 }],
   "managed": { "db": "postgres" },
   "values": {

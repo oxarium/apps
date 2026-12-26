@@ -7,7 +7,7 @@
   "website": "https://flowiseai.com",
   "docs": "https://docs.flowiseai.com",
   "source": "https://github.com/FlowiseAI/Flowise",
-  "memory": 500,
+  "memory": 800,
   "web": [{ "service": "flowise", "port": 3000 }],
   "managed": { "db": "postgres" },
   "values": {
