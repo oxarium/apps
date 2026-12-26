@@ -1,0 +1,11 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "IT Tools",
+  "description": "Small helpers for developers: hashes, tokens, converters.",
+  "category": "development",
+  "tags": ["tools", "converter"],
+  "website": "https://it-tools.tech",
+  "source": "https://github.com/CorentinTh/it-tools",
+  "memory": 20,
+  "web": [{ "service": "it-tools", "port": 80 }]
+}
