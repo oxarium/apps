@@ -1,0 +1,18 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "ntfy",
+  "description": "Push messages to your phone from any script.",
+  "category": "chat",
+  "tags": ["push", "notifications"],
+  "website": "https://ntfy.sh",
+  "docs": "https://docs.ntfy.sh",
+  "source": "https://github.com/binwiederhier/ntfy",
+  "memory": 40,
+  "web": [{ "service": "ntfy", "port": 80 }],
+  "values": {
+    "PUBLIC_URL": { "value": "${url}" }
+  },
+  "login": {
+    "note": "Everybody who knows a topic's name can read and write it. Choose names that nobody guesses, or set DEFAULT_ACCESS to deny-all."
+  }
+}

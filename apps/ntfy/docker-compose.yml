@@ -1,0 +1,16 @@
+services:
+  ntfy:
+    image: binwiederhier/ntfy:v2.39.0
+    restart: always
+    command: ["serve"]
+    environment:
+      NTFY_BASE_URL: ${PUBLIC_URL}
+      NTFY_BEHIND_PROXY: "true"
+      NTFY_CACHE_FILE: /var/lib/ntfy/cache.db
+      NTFY_AUTH_FILE: /var/lib/ntfy/user.db
+      NTFY_AUTH_DEFAULT_ACCESS: ${DEFAULT_ACCESS:-read-write}
+    volumes:
+      - data:/var/lib/ntfy
+
+volumes:
+  data:
