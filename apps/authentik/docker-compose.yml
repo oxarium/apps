@@ -5,6 +5,7 @@ services:
     command: ["server"]
     environment: &environment
       AUTHENTIK_SECRET_KEY: ${SECRET_KEY}
+      AUTHENTIK_WEB__BASE_URL: ${PUBLIC_URL}
       AUTHENTIK_POSTGRESQL__HOST: db
       AUTHENTIK_POSTGRESQL__NAME: authentik
       AUTHENTIK_POSTGRESQL__USER: authentik
@@ -14,6 +15,8 @@ services:
       AUTHENTIK_ERROR_REPORTING__ENABLED: "false"
     volumes: &files
       - data:/data
+      # Uploads: a new disk begins with what the image has in /data, and there /data/media is a link to /media.
+      - media:/media
       - templates:/templates
     shm_size: 512mb
     depends_on:
@@ -51,5 +54,6 @@ services:
 
 volumes:
   data:
+  media:
   templates:
   db:

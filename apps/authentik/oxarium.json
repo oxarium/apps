@@ -12,6 +12,7 @@
   "managed": { "db": "postgres" },
   "values": {
     "DB_PASSWORD": { "generate": "password" },
+    "PUBLIC_URL": { "value": "${url}" },
     "SECRET_KEY": { "generate": "password", "length": 60 },
     "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
     "ADMIN_EMAIL": { "ask": "Admin e-mail address", "type": "email" }
