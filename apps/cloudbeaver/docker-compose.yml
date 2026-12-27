@@ -1,0 +1,20 @@
+services:
+  cloudbeaver:
+    image: dbeaver/cloudbeaver:26.3.1
+    restart: always
+    environment:
+      CB_SERVER_NAME: CloudBeaver
+      CB_SERVER_URL: ${PUBLIC_URL}
+      CB_ADMIN_NAME: ${ADMIN_USER:-cbadmin}
+      CB_ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      # Nothing is shown without an account.
+      CLOUDBEAVER_APP_ANONYMOUS_ACCESS_ENABLED: "false"
+      CLOUDBEAVER_APP_SUPPORTS_CUSTOM_CONNECTIONS: "true"
+      # A generated password is long, but does not always have a digit and both kinds of letters.
+      CLOUDBEAVER_POLICY_REQUIRE_MIXED_CASE: "false"
+      CLOUDBEAVER_POLICY_MIN_NUMBER_COUNT: "0"
+    volumes:
+      - workspace:/opt/cloudbeaver/workspace
+
+volumes:
+  workspace:
