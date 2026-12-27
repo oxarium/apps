@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "OpenObserve",
+  "description": "Search the logs, metrics and traces of your services.",
+  "category": "monitoring",
+  "tags": ["logs", "metrics", "traces"],
+  "website": "https://openobserve.ai",
+  "docs": "https://openobserve.ai/docs/",
+  "source": "https://github.com/openobserve/openobserve",
+  "memory": 300,
+  "web": [{ "service": "openobserve", "port": 5080 }],
+  "values": {
+    "PUBLIC_URL": { "value": "${url}" },
+    "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
+    "ADMIN_EMAIL": { "ask": "Admin e-mail address", "type": "email" }
+  },
+  "login": { "user": "${ADMIN_EMAIL}", "password": "${ADMIN_PASSWORD}-Aa1" },
+  "translations": {
+    "id": {
+      "description": "Cari log, metrik, dan trace dari layanan Anda.",
+      "ask": { "ADMIN_EMAIL": "Alamat email admin" }
+    }
+  }
+}
