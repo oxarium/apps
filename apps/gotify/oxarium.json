@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Gotify",
+  "description": "Sends push messages from your scripts to your phone.",
+  "category": "chat",
+  "tags": ["push", "notifications"],
+  "website": "https://gotify.net",
+  "docs": "https://gotify.net/docs/",
+  "source": "https://github.com/gotify/server",
+  "memory": 50,
+  "web": [{ "service": "gotify", "port": 80 }],
+  "values": {
+    "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
+    "ADMIN_USER": { "ask": "Admin user name" }
+  },
+  "login": { "user": "${ADMIN_USER}", "password": "${ADMIN_PASSWORD}" },
+  "translations": {
+    "id": {
+      "description": "Mengirim notifikasi dari skrip Anda ke ponsel.",
+      "ask": { "ADMIN_USER": "Nama pengguna admin" }
+    }
+  }
+}
