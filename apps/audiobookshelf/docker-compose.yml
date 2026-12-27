@@ -1,0 +1,17 @@
+services:
+  audiobookshelf:
+    image: ghcr.io/advplyr/audiobookshelf:3.0.1
+    restart: always
+    environment:
+      TZ: ${TIMEZONE:-UTC}
+    volumes:
+      - config:/config
+      - metadata:/metadata
+      - audiobooks:/audiobooks
+      - podcasts:/podcasts
+
+volumes:
+  config:
+  metadata:
+  audiobooks:
+  podcasts:
