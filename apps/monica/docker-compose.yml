@@ -44,7 +44,10 @@ services:
     environment: *environment
     volumes:
       - storage:/var/www/html/storage
+    # After the app: both begin with what the image has there, and only one can fill a new disk.
     depends_on:
+      monica:
+        condition: service_started
       db:
         condition: service_healthy
 
