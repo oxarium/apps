@@ -7,15 +7,22 @@
   "website": "https://librespeed.org",
   "docs": "https://github.com/librespeed/speedtest/blob/master/doc_docker.md",
   "source": "https://github.com/librespeed/speedtest",
-  "memory": 60,
-  "web": [{ "service": "librespeed", "port": 8080 }],
+  "memory": 100,
+  "web": [{ "service": "gate", "port": 8080 }],
+  "values": {
+    "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
+    "ADMIN_USER": { "ask": "Admin user name" }
+  },
   "login": {
-    "note": "There is no account: everybody with the address can run a test, and every test uses the server's traffic."
+    "user": "${ADMIN_USER}",
+    "password": "${ADMIN_PASSWORD}",
+    "note": "Your browser asks for this sign-in before the page opens, because every test uses the server's traffic."
   },
   "translations": {
     "id": {
       "description": "Ukur kecepatan koneksi Anda ke server ini.",
-      "note": "Tidak ada akun: siapa pun yang tahu alamatnya bisa menjalankan tes, dan tiap tes memakai kuota trafik server."
+      "note": "Browser Anda meminta login ini sebelum halamannya terbuka, karena tiap tes memakai kuota trafik server.",
+      "ask": { "ADMIN_USER": "Nama pengguna admin" }
     }
   }
 }
