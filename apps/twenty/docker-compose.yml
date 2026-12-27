@@ -1,0 +1,74 @@
+services:
+  twenty:
+    image: twentycrm/twenty:v2.75.2
+    restart: always
+    environment:
+      NODE_PORT: "3000"
+      SERVER_URL: ${PUBLIC_URL}
+      PG_DATABASE_URL: postgres://twenty:${DB_PASSWORD}@db:5432/twenty
+      REDIS_URL: redis://redis:6379
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY}
+      STORAGE_TYPE: local
+      TELEMETRY_ENABLED: "false"
+    volumes:
+      - data:/app/packages/twenty-server/.local-storage
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1:3000/healthz"]
+      interval: 10s
+      timeout: 5s
+      retries: 40
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  worker:
+    image: twentycrm/twenty:v2.75.2
+    restart: always
+    command: ["yarn", "worker:prod"]
+    environment:
+      SERVER_URL: ${PUBLIC_URL}
+      PG_DATABASE_URL: postgres://twenty:${DB_PASSWORD}@db:5432/twenty
+      REDIS_URL: redis://redis:6379
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY}
+      STORAGE_TYPE: local
+      TELEMETRY_ENABLED: "false"
+      DISABLE_DB_MIGRATIONS: "true"
+      DISABLE_CRON_JOBS_REGISTRATION: "true"
+    volumes:
+      - data:/app/packages/twenty-server/.local-storage
+    depends_on:
+      twenty:
+        condition: service_healthy
+
+  db:
+    image: postgres:18.7-alpine
+    restart: always
+    environment:
+      POSTGRES_DB: twenty
+      POSTGRES_USER: twenty
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U twenty -d twenty"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:8.12.2-alpine
+    restart: always
+    volumes:
+      - redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  data:
+  db:
+  redis:
