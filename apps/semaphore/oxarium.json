@@ -5,7 +5,7 @@
   "category": "automation",
   "tags": ["ansible", "terraform", "devops"],
   "website": "https://semaphoreui.com",
-  "docs": "https://docs.semaphoreui.com",
+  "docs": "https://semaphoreui.com/docs",
   "source": "https://github.com/semaphoreui/semaphore",
   "memory": 150,
   "web": [{ "service": "semaphore", "port": 3000 }],

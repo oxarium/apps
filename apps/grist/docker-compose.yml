@@ -10,7 +10,8 @@ services:
       GRIST_FORWARD_AUTH_HEADER: X-Forwarded-User
       GRIST_FORWARD_AUTH_LOGIN_PATH: /auth/login
       GRIST_FORWARD_AUTH_LOGOUT_PATH: /signed-out
-      GRIST_FORCE_LOGIN: "true"
+      # Strangers see only what somebody shares with everybody.
+      GRIST_ANON_PLAYGROUND: "false"
       GRIST_IN_SERVICE: "true"
       # Keeps the formulas of a document away from the server.
       GRIST_SANDBOX_FLAVOR: pyodide
@@ -50,14 +51,16 @@ configs:
       :8080 {
         handle /auth/login {
           basic_auth {
-            {$$GATE_USER} {$$GATE_HASH}
+            "{$$GATE_USER}" "{$$GATE_HASH}"
           }
           reverse_proxy {$$APP} {
             header_up -Authorization
-            header_up X-Forwarded-User {$$GATE_USER}
+            header_up X-Forwarded-User "{$$GATE_USER}"
           }
         }
         handle {
+          @asked header Authorization Basic*
+          request_header @asked -Authorization
           reverse_proxy {$$APP} {
             header_up -X-Forwarded-User
           }

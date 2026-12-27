@@ -7,7 +7,7 @@
   "website": "https://www.getgrist.com",
   "docs": "https://support.getgrist.com",
   "source": "https://github.com/gristlabs/grist-core",
-  "memory": 300,
+  "memory": 450,
   "web": [{ "service": "gate", "port": 8080 }],
   "values": {
     "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
