@@ -7,7 +7,7 @@
   "website": "https://hedgedoc.org",
   "docs": "https://docs.hedgedoc.org",
   "source": "https://github.com/hedgedoc/hedgedoc",
-  "memory": 200,
+  "memory": 250,
   "web": [{ "service": "hedgedoc", "port": 3000 }],
   "managed": { "db": "postgres" },
   "values": {
