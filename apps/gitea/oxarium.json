@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Gitea",
+  "description": "Host your code with issues, reviews and packages.",
+  "category": "development",
+  "tags": ["git", "code", "ci"],
+  "website": "https://about.gitea.com",
+  "docs": "https://docs.gitea.com",
+  "source": "https://github.com/go-gitea/gitea",
+  "memory": 200,
+  "web": [{ "service": "gitea", "port": 3000 }],
+  "managed": { "db": "postgres" },
+  "values": {
+    "DB_PASSWORD": { "generate": "password" },
+    "SECRET_KEY": { "generate": "hex" },
+    "PUBLIC_URL": { "value": "${url}" }
+  },
+  "login": { "note": "Whoever registers first is the admin. Repositories are cloned over HTTPS." },
+  "translations": {
+    "id": {
+      "description": "Simpan kode Anda, lengkap dengan issue, review, dan paket.",
+      "note": "Yang mendaftar pertama menjadi admin. Repositori di-clone lewat HTTPS."
+    }
+  }
+}
