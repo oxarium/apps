@@ -17,12 +17,12 @@
   },
   "login": {
     "password": "${ADMIN_PASSWORD}",
-    "note": "The page is made of the files in /app/config. Change them in the app's Terminal, for example with: vi config/services.yaml"
+    "note": "The page is made of a few files. Change them in the app's Terminal, for example with: vi /app/config/services.yaml"
   },
   "translations": {
     "id": {
       "description": "Halaman awal untuk layanan dan bookmark Anda.",
-      "note": "Isi halamannya diatur lewat berkas di /app/config. Ubah lewat Terminal aplikasi, misalnya dengan: vi config/services.yaml"
+      "note": "Isi halamannya diatur lewat beberapa berkas. Ubah lewat Terminal aplikasi, misalnya dengan: vi /app/config/services.yaml"
     }
   }
 }
