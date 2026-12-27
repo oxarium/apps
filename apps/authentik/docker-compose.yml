@@ -27,7 +27,10 @@ services:
     environment: *environment
     volumes: *files
     shm_size: 512mb
+    # After the server: both begin with what the image has in /data, and only one can fill a new disk.
     depends_on:
+      authentik:
+        condition: service_started
       db:
         condition: service_healthy
 
