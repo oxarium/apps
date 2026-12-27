@@ -86,6 +86,11 @@ def service_problems(name, service, named):
     for option in service.get("security_opt") or []:
         if not str(option).startswith("no-new-privileges"):
             yield f"`security_opt: {option}` would open the server"
+    for key in sorted(names_of(service.get("environment"))):
+        if key.endswith("_RANDOM_ROOT_PASSWORD"):
+            root = key.replace("RANDOM_", "")
+            instead = f"`{root}` with a name from `values`, and `{root.replace('PASSWORD', 'HOST')}: localhost`"
+            yield f"`{key}`: the image writes that password into its log. Use {instead}"
 
 
 def names_of(environment):

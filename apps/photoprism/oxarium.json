@@ -11,6 +11,7 @@
   "web": [{ "service": "photoprism", "port": 2342 }],
   "values": {
     "DB_PASSWORD": { "generate": "password" },
+    "DB_ROOT_PASSWORD": { "generate": "password" },
     "PUBLIC_URL": { "value": "${url}" },
     "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
     "ADMIN_USER": { "ask": "Admin user name" }

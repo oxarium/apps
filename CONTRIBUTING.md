@@ -26,7 +26,7 @@ Take the file that the app's makers publish and change as little as possible. It
 | Images | A fixed version, `:1.4.2`, never `latest` |
 | Data | Named volumes, also listed under `volumes` |
 | Ports | None. The port goes into `web` of `oxarium.json` |
-| Passwords and keys | `${NAME}`, never a value in the file |
+| Passwords and keys | `${NAME}`, never a value in the file, and none that the image makes up: that one ends up in its log |
 | A small configuration file | Under `configs`, with `content` |
 | A service that others wait for | `healthcheck`, and `depends_on` with `condition: service_healthy` |
 | Not allowed | `build`, `container_name`, `privileged`, `devices`, `network_mode`, `env_file` and everything else that opens the server or needs a file which is not here |

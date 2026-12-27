@@ -11,6 +11,7 @@
   "web": [{ "service": "yourls", "port": 8080, "path": "/admin/" }],
   "values": {
     "DB_PASSWORD": { "generate": "password" },
+    "DB_ROOT_PASSWORD": { "generate": "password" },
     "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
     "PUBLIC_URL": { "value": "${url}" },
     "ADMIN_USER": { "ask": "Admin user name" }

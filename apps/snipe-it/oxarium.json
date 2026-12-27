@@ -11,6 +11,7 @@
   "web": [{ "service": "snipe-it", "port": 80 }],
   "values": {
     "DB_PASSWORD": { "generate": "password" },
+    "DB_ROOT_PASSWORD": { "generate": "password" },
     "APP_KEY": { "generate": "base64", "length": 32 },
     "PUBLIC_URL": { "value": "${url}" },
     "TIMEZONE": { "ask": "Time zone" },

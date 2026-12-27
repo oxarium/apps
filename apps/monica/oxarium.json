@@ -11,6 +11,7 @@
   "web": [{ "service": "monica", "port": 80 }],
   "values": {
     "DB_PASSWORD": { "generate": "password" },
+    "DB_ROOT_PASSWORD": { "generate": "password" },
     "APP_KEY": { "generate": "base64" },
     "HASH_SALT": { "generate": "password" },
     "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
