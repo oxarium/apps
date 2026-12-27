@@ -7,7 +7,7 @@
   "website": "https://docs.searxng.org",
   "docs": "https://docs.searxng.org",
   "source": "https://github.com/searxng/searxng",
-  "memory": 250,
+  "memory": 100,
   "web": [{ "service": "gate", "port": 8080 }],
   "values": {
     "SECRET_KEY": { "generate": "hex" },

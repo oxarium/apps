@@ -7,7 +7,7 @@
   "website": "https://www.verdaccio.org",
   "docs": "https://www.verdaccio.org/docs/what-is-verdaccio",
   "source": "https://github.com/verdaccio/verdaccio",
-  "memory": 150,
+  "memory": 100,
   "web": [{ "service": "verdaccio", "port": 4873 }],
   "values": {
     "PUBLIC_URL": { "value": "${url}" },

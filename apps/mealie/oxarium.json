@@ -11,17 +11,13 @@
   "web": [{ "service": "mealie", "port": 9000 }],
   "values": {
     "PUBLIC_URL": { "value": "${url}" },
+    "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
     "TIMEZONE": { "ask": "Time zone" }
   },
-  "login": {
-    "user": "changeme@example.com",
-    "password": "MyPassword",
-    "note": "Everybody knows this password. Change it right after the first sign-in."
-  },
+  "login": { "user": "admin", "password": "${ADMIN_PASSWORD}" },
   "translations": {
     "id": {
       "description": "Simpan resep, rencanakan menu, dan buat daftar belanja.",
-      "note": "Semua orang tahu kata sandi ini. Ganti begitu Anda masuk pertama kali.",
       "ask": { "TIMEZONE": "Zona waktu" }
     }
   }

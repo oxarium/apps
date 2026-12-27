@@ -7,7 +7,7 @@
   "website": "https://dashy.to",
   "docs": "https://dashy.to/docs/",
   "source": "https://github.com/Lissy93/dashy",
-  "memory": 150,
+  "memory": 50,
   "web": [{ "service": "gate", "port": 8080 }],
   "values": {
     "ADMIN_PASSWORD": { "generate": "password", "length": 24 },

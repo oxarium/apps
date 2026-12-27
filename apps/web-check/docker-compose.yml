@@ -3,9 +3,9 @@ services:
     image: lissy93/web-check:2.4.10
     restart: always
     healthcheck:
-      test: ["CMD", "node", "healthcheck.js"]
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/3000"]
       interval: 5s
-      timeout: 10s
+      timeout: 5s
       retries: 30
 
   gate:
@@ -35,7 +35,7 @@ configs:
       }
       :8080 {
         basic_auth {
-          {$$GATE_USER} {$$GATE_HASH}
+          "{$$GATE_USER}" "{$$GATE_HASH}"
         }
         reverse_proxy {$$APP} {
           header_up -Authorization

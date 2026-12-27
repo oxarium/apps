@@ -7,7 +7,7 @@
   "website": "https://www.audiobookshelf.org",
   "docs": "https://www.audiobookshelf.org/docs",
   "source": "https://github.com/advplyr/audiobookshelf",
-  "memory": 200,
+  "memory": 150,
   "web": [{ "service": "audiobookshelf", "port": 80 }],
   "values": {
     "TIMEZONE": { "ask": "Time zone" }
