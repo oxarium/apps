@@ -15,10 +15,15 @@
     "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
     "ADMIN_USER": { "ask": "Admin user name" }
   },
-  "login": { "user": "${ADMIN_USER}", "password": "${ADMIN_PASSWORD}" },
+  "login": {
+    "user": "${ADMIN_USER}",
+    "password": "${ADMIN_PASSWORD}",
+    "note": "The makers advise a server with at least 3 GB of memory: sorting new photos takes far more than the app at rest."
+  },
   "translations": {
     "id": {
       "description": "Menata dan mencari foto menurut tempat, wajah, dan isi.",
+      "note": "Pembuatnya menyarankan server dengan RAM minimal 3 GB: menata foto baru butuh jauh lebih banyak daripada saat diam.",
       "ask": { "ADMIN_USER": "Nama pengguna admin" }
     }
   }
