@@ -20,12 +20,12 @@
   "login": {
     "user": "${ADMIN_USER}",
     "password": "${ADMIN_PASSWORD}",
-    "note": "Sign in at /user/login."
+    "note": "Sign in at /user/login. Visitors are refused until you set a front page under Configuration, Basic site settings."
   },
   "translations": {
     "id": {
       "description": "Buat situs web besar dengan jenis konten Anda sendiri.",
-      "note": "Masuk di /user/login.",
+      "note": "Masuk di /user/login. Pengunjung ditolak sampai Anda memilih halaman depan di Configuration, Basic site settings.",
       "ask": { "ADMIN_USER": "Nama pengguna admin", "ADMIN_EMAIL": "Alamat email admin", "SITE_NAME": "Nama situs" }
     }
   }
