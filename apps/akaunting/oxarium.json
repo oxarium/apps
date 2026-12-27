@@ -7,9 +7,8 @@
   "website": "https://akaunting.com",
   "docs": "https://akaunting.com/hc/docs",
   "source": "https://github.com/akaunting/akaunting",
-  "memory": 250,
+  "memory": 300,
   "web": [{ "service": "akaunting", "port": 80 }],
-  "managed": { "db": "postgres" },
   "values": {
     "DB_PASSWORD": { "generate": "password" },
     "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
