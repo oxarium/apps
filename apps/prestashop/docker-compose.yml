@@ -2,13 +2,15 @@ services:
   prestashop:
     image: prestashop/prestashop:9.2.2
     restart: always
-    # A first start that was interrupted leaves its lock behind and would never end.
+    # The lock: a first start that was interrupted leaves it behind and would never end.
+    # The country: PrestaShop finds its currency and taxes only in small letters.
     command:
       - sh
       - -c
       - |
         rm -f install.lock
         case "$$PUBLIC_URL" in https:*) export PS_ENABLE_SSL=1 ;; esac
+        export PS_COUNTRY="$$(echo "$$PS_COUNTRY" | tr A-Z a-z)"
         exec /tmp/docker_run.sh
     environment:
       PUBLIC_URL: ${PUBLIC_URL}

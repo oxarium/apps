@@ -11,7 +11,7 @@ services:
       - |
         php bin/leantime db:migrate --no-interaction \
           --email="$$ADMIN_EMAIL" --password="$$ADMIN_PASSWORD" \
-          --company-name="$$LEAN_SITENAME" --first-name=Admin --last-name=Admin
+          --company-name="$$LEAN_SITENAME" --first-name=Admin --last-name=Admin || exit 1
         exec /start.sh
     environment:
       LEAN_APP_URL: ${PUBLIC_URL}

@@ -15,13 +15,13 @@
     "SECRET": { "generate": "hex" },
     "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
     "PUBLIC_URL": { "value": "${url}" },
-    "LANGUAGE": { "ask": "Language, for example en or fr" }
+    "LANGUAGE": { "ask": "Language, for example en or id" }
   },
   "login": { "user": "wallabag", "password": "${ADMIN_PASSWORD}" },
   "translations": {
     "id": {
       "description": "Simpan artikel dari web dan baca nanti dengan tenang.",
-      "ask": { "LANGUAGE": "Bahasa, misalnya en atau fr" }
+      "ask": { "LANGUAGE": "Bahasa, misalnya en atau id" }
     }
   }
 }

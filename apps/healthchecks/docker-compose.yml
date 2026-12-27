@@ -7,9 +7,11 @@ services:
       - sh
       - -c
       - |
+        set -e
         ./manage.py migrate --noinput
-        ./manage.py shell -c 'import sys; from django.contrib.auth.models import User; sys.exit(User.objects.exists())' \
-          && ./manage.py createsuperuser --email "$$ADMIN_EMAIL" --password "$$ADMIN_PASSWORD"
+        if ./manage.py shell -c 'import sys; from django.contrib.auth.models import User; sys.exit(User.objects.exists())'; then
+          ./manage.py createsuperuser --email "$$ADMIN_EMAIL" --password "$$ADMIN_PASSWORD"
+        fi
         exec /opt/healthchecks/run.sh
     environment:
       SITE_NAME: ${SITE_NAME:-Healthchecks}
