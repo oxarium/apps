@@ -7,6 +7,8 @@ services:
       NODEBB_INIT_VERB: setup
       NODEBB_URL: ${PUBLIC_URL}
       NODEBB_PORT: "4567"
+      # Without it NodeBB does not see that a visitor came over https, and nobody can sign in.
+      trust_proxy: "true"
       NODEBB_ADMIN_USERNAME: ${ADMIN_USER:-admin}
       NODEBB_ADMIN_PASSWORD: ${ADMIN_PASSWORD}
       NODEBB_ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@example.com}
