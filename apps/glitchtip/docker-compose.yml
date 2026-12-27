@@ -1,0 +1,53 @@
+services:
+  glitchtip:
+    image: glitchtip/glitchtip:7.0.3
+    restart: always
+    environment:
+      SERVER_ROLE: all_in_one
+      DATABASE_URL: postgres://glitchtip:${DB_PASSWORD}@db:5432/glitchtip
+      VALKEY_URL: redis://valkey:6379
+      SECRET_KEY: ${SECRET_KEY}
+      PORT: "8000"
+      GLITCHTIP_DOMAIN: ${PUBLIC_URL}
+      EMAIL_URL: consolemail://
+      DEFAULT_FROM_EMAIL: ${MAIL_FROM:-glitchtip@example.com}
+      ENABLE_USER_REGISTRATION: ${ENABLE_REGISTRATION:-False}
+    volumes:
+      - uploads:/code/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+      valkey:
+        condition: service_healthy
+
+  db:
+    image: postgres:18.7-alpine
+    restart: always
+    command: ["postgres", "-c", "max_locks_per_transaction=512"]
+    environment:
+      POSTGRES_DB: glitchtip
+      POSTGRES_USER: glitchtip
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U glitchtip -d glitchtip"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  valkey:
+    image: valkey/valkey:9.2.2-alpine
+    restart: always
+    volumes:
+      - valkey:/data
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  uploads:
+  db:
+  valkey:
