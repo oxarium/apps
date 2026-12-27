@@ -1,0 +1,35 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Shlink",
+  "description": "Short links with QR codes, statistics and an API.",
+  "category": "website",
+  "tags": ["short links", "url shortener", "qr code", "api"],
+  "website": "https://shlink.io",
+  "docs": "https://shlink.io/documentation/",
+  "source": "https://github.com/shlinkio/shlink",
+  "memory": 200,
+  "web": [
+    { "service": "shlink", "port": 8080 },
+    { "service": "web", "port": 8080 }
+  ],
+  "managed": { "db": "postgres" },
+  "values": {
+    "DB_PASSWORD": { "generate": "password" },
+    "API_KEY": { "generate": "uuid" },
+    "DOMAIN": { "value": "${host}" },
+    "WEB_URL": { "value": "${url.web}" },
+    "TIMEZONE": { "ask": "Time zone" }
+  },
+  "login": {
+    "user": "${DOMAIN}",
+    "password": "${API_KEY}",
+    "note": "The page asks for a server: enter this address, with https://, and the password as the API key."
+  },
+  "translations": {
+    "id": {
+      "description": "Tautan pendek dengan kode QR, statistik, dan API.",
+      "note": "Halamannya meminta server: isi alamat ini, dengan https://, dan kata sandinya sebagai API key.",
+      "ask": { "TIMEZONE": "Zona waktu" }
+    }
+  }
+}
