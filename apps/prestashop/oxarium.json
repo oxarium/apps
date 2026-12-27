@@ -21,12 +21,12 @@
   "login": {
     "user": "${ADMIN_EMAIL}",
     "password": "${ADMIN_PASSWORD}",
-    "note": "The shop is managed at /backoffice. The first start takes a few minutes."
+    "note": "The shop is managed at /admin-dev. The first start takes a few minutes."
   },
   "translations": {
     "id": {
       "description": "Toko online dengan produk, stok, pesanan, dan faktur.",
-      "note": "Tokonya dikelola di /backoffice. Pemasangan pertama butuh beberapa menit.",
+      "note": "Tokonya dikelola di /admin-dev. Pemasangan pertama butuh beberapa menit.",
       "ask": { "ADMIN_EMAIL": "Alamat email admin", "LANGUAGE": "Bahasa, misalnya en atau id", "COUNTRY": "Negara, misalnya US atau ID" }
     }
   }

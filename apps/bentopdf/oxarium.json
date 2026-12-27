@@ -7,7 +7,7 @@
   "website": "https://www.bentopdf.com",
   "docs": "https://github.com/alam00000/bentopdf#readme",
   "source": "https://github.com/alam00000/bentopdf",
-  "memory": 40,
+  "memory": 50,
   "web": [{ "service": "bentopdf", "port": 8080 }],
   "translations": {
     "id": {

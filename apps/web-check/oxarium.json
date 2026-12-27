@@ -7,7 +7,7 @@
   "website": "https://web-check.xyz",
   "docs": "https://github.com/Lissy93/web-check#readme",
   "source": "https://github.com/Lissy93/web-check",
-  "memory": 100,
+  "memory": 240,
   "web": [{ "service": "gate", "port": 8080 }],
   "values": {
     "ADMIN_PASSWORD": { "generate": "password", "length": 24 },

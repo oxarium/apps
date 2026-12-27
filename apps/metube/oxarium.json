@@ -6,7 +6,7 @@
   "tags": ["youtube", "video", "downloads"],
   "website": "https://github.com/alexta69/metube",
   "source": "https://github.com/alexta69/metube",
-  "memory": 100,
+  "memory": 170,
   "web": [{ "service": "gate", "port": 8080 }],
   "values": {
     "ADMIN_PASSWORD": { "generate": "password", "length": 24 },

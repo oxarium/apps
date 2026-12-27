@@ -58,7 +58,7 @@ With the `$schema` line your editor completes the fields and marks mistakes.
 | `category` | One of `ai`, `analytics`, `automation`, `business`, `chat`, `database`, `development`, `documents`, `email`, `files`, `media`, `monitoring`, `reading`, `security`, `website`, `other` |
 | `tags` | Up to six words people search for |
 | `website`, `docs`, `source` | Links, `https://` |
-| `memory` | MiB the whole app takes in normal use, without what stands under `managed`. `scripts/try.py` prints what it took, and fails when that is more than 10 % above |
+| `memory` | MiB the whole app takes in normal use, without what stands under `managed`. `scripts/try.py` prints what it took, and fails when that is more than 10 % above. No two starts take the same: write a fifth more than the most you saw, rounded up to 10 |
 | `web` | The services with a page: `service`, `port`, and `path` when `/` is not the right one. The first is the app's address |
 | `managed` | Services that Oxarium provides itself, see below |
 | `values` | Where each `${NAME}` gets its value from, see below |
@@ -85,6 +85,8 @@ Postgres that all apps share, under the same name, user and password. Leave the 
 - The app is the owner of its database, not a superuser. It can create the usual extensions (`pgcrypto`, `uuid-ossp`, `pg_trgm`, `citext`, `hstore`, `unaccent`), and
   `vector` when the compose file uses `pgvector/pgvector`.
 - When the app needs more than that, leave `managed` out. Its own container runs then.
+- The same when the app asks Postgres for its database or its user by name: there they are called something else than in the compose file. Laravel 10
+  (Akaunting) then never finds its own tables, and Drupal's installer cannot change a setting of its database.
 
 ## Check it yourself
 

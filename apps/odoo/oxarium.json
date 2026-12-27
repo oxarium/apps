@@ -10,15 +10,17 @@
   "memory": 400,
   "web": [{ "service": "odoo", "port": 8069 }],
   "values": {
-    "DB_PASSWORD": { "generate": "password" }
+    "DB_PASSWORD": { "generate": "password" },
+    "MASTER_PASSWORD": { "generate": "password" }
   },
   "login": {
-    "note": "The first page makes your database and its admin account. Open it right after the install."
+    "password": "${MASTER_PASSWORD}",
+    "note": "The first page makes your database and its admin account. It asks for this master password."
   },
   "translations": {
     "id": {
       "description": "Penjualan, stok, faktur, dan toko online di satu tempat.",
-      "note": "Halaman pertama membuat database dan akun adminnya. Buka begitu selesai dipasang."
+      "note": "Halaman pertama membuat database dan akun adminnya. Kata sandi utama ini diminta di sana."
     }
   }
 }

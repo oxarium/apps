@@ -7,7 +7,7 @@
   "website": "https://www.dokuwiki.org",
   "docs": "https://www.dokuwiki.org/manual",
   "source": "https://github.com/dokuwiki/dokuwiki",
-  "memory": 60,
+  "memory": 80,
   "web": [{ "service": "dokuwiki", "port": 8080 }],
   "values": {
     "TIMEZONE": { "ask": "Time zone" }

@@ -12,11 +12,12 @@ services:
       first-config:
         condition: service_completed_successfully
 
-  # Puts an example on the disk once. After that the file there counts.
+  # Puts an example on the disk once. After that the file there counts. The second at the end is there because the exit code of a
+  # container that ends at once may be lost.
   first-config:
     image: caddy:2.11.9-alpine
     restart: "no"
-    command: ["sh", "-c", "[ -s /gatus/config.yaml ] || cat /example.yaml > /gatus/config.yaml"]
+    command: ["sh", "-c", "[ -s /gatus/config.yaml ] || cat /example.yaml > /gatus/config.yaml && sleep 1"]
     configs:
       - source: example
         target: /example.yaml

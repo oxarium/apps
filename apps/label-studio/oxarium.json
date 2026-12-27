@@ -7,7 +7,7 @@
   "website": "https://labelstud.io",
   "docs": "https://labelstud.io/guide/",
   "source": "https://github.com/HumanSignal/label-studio",
-  "memory": 400,
+  "memory": 290,
   "web": [{ "service": "label-studio", "port": 8080 }],
   "managed": { "db": "postgres" },
   "values": {

@@ -7,7 +7,7 @@
   "website": "https://www.kimai.org",
   "docs": "https://www.kimai.org/documentation/",
   "source": "https://github.com/kimai/kimai",
-  "memory": 240,
+  "memory": 280,
   "web": [{ "service": "kimai", "port": 8001 }],
   "values": {
     "DB_PASSWORD": { "generate": "password" },

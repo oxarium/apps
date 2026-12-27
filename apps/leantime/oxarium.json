@@ -7,7 +7,7 @@
   "website": "https://leantime.io",
   "docs": "https://docs.leantime.io",
   "source": "https://github.com/Leantime/leantime",
-  "memory": 350,
+  "memory": 380,
   "web": [{ "service": "leantime", "port": 8080 }],
   "values": {
     "DB_PASSWORD": { "generate": "password" },

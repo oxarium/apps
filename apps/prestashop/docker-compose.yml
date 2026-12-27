@@ -2,12 +2,13 @@ services:
   prestashop:
     image: prestashop/prestashop:9.2.2
     restart: always
-    # The lock: a first start that was interrupted leaves it behind and would never end.
+    # install-dev is there until the set-up has ended: one that was interrupted begins again.
     # The country: PrestaShop finds its currency and taxes only in small letters.
     command:
       - sh
       - -c
       - |
+        [ ! -d install-dev ] || rm -rf app/config/parameters.php admin-dev install-dev
         rm -f install.lock
         case "$$PUBLIC_URL" in https:*) export PS_ENABLE_SSL=1 ;; esac
         export PS_COUNTRY="$$(echo "$$PS_COUNTRY" | tr A-Z a-z)"
@@ -16,7 +17,9 @@ services:
       PUBLIC_URL: ${PUBLIC_URL}
       PS_DOMAIN: ${DOMAIN}
       PS_INSTALL_AUTO: "1"
-      PS_FOLDER_ADMIN: backoffice
+      # The names in PrestaShop's own compose file. With others the last step of the set-up fails.
+      PS_FOLDER_ADMIN: admin-dev
+      PS_FOLDER_INSTALL: install-dev
       PS_LANGUAGE: ${LANGUAGE:-en}
       PS_COUNTRY: ${COUNTRY:-US}
       ADMIN_MAIL: ${ADMIN_EMAIL:-admin@example.com}

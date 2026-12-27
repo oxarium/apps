@@ -7,7 +7,7 @@
   "website": "https://openobserve.ai",
   "docs": "https://openobserve.ai/docs/",
   "source": "https://github.com/openobserve/openobserve",
-  "memory": 350,
+  "memory": 370,
   "web": [{ "service": "openobserve", "port": 5080 }],
   "values": {
     "PUBLIC_URL": { "value": "${url}" },

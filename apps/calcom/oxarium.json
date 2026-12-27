@@ -7,7 +7,7 @@
   "website": "https://cal.com",
   "docs": "https://cal.com/docs",
   "source": "https://github.com/calcom/cal.com",
-  "memory": 2150,
+  "memory": 2550,
   "web": [{ "service": "calcom", "port": 3000 }],
   "managed": { "db": "postgres" },
   "values": {

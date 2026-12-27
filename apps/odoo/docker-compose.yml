@@ -7,6 +7,10 @@ services:
       HOST: db
       USER: odoo
       PASSWORD: ${DB_PASSWORD}
+    # The database manager asks for the master password in this file.
+    configs:
+      - source: settings
+        target: /etc/odoo/odoo.conf
     volumes:
       - data:/var/lib/odoo
       - addons:/mnt/extra-addons
@@ -33,3 +37,12 @@ volumes:
   data:
   addons:
   db:
+
+configs:
+  settings:
+    content: |
+      [options]
+      addons_path = /mnt/extra-addons
+      data_dir = /var/lib/odoo
+      http_interface = 0.0.0.0
+      admin_passwd = ${MASTER_PASSWORD}
