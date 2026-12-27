@@ -1,0 +1,30 @@
+services:
+  mysql:
+    image: mysql:8.4.13
+    restart: always
+    # For a small server: no tables that watch MySQL itself, and no log for copies of it on other servers.
+    command:
+      - --performance-schema=OFF
+      - --skip-log-bin
+      - --mysqlx=OFF
+      - --innodb-buffer-pool-size=${BUFFER_POOL:-128M}
+      - --table-definition-cache=400
+      - --table-open-cache=400
+      - --max-connections=100
+    environment:
+      MYSQL_DATABASE: app
+      MYSQL_USER: app
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      # Only its very first start reads it. Root signs in from inside the container alone.
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_ROOT_HOST: localhost
+    volumes:
+      - data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysql -h 127.0.0.1 -u app -p$$MYSQL_PASSWORD -e 'SELECT 1' app"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  data:

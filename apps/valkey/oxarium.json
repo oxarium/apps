@@ -1,0 +1,31 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Valkey",
+  "description": "The free successor of Redis, for the same clients.",
+  "category": "database",
+  "tags": ["cache", "queue", "sessions", "redis"],
+  "website": "https://valkey.io",
+  "docs": "https://valkey.io/docs/",
+  "source": "https://github.com/valkey-io/valkey",
+  "memory": 20,
+  "oxarium": "0.2.0",
+  "gives": { "REDIS_URL": "redis://default:${VALKEY_PASSWORD}@${name}:6379" },
+  "values": {
+    "VALKEY_PASSWORD": { "generate": "password" },
+    "MEMORY": { "ask": "Memory for the data, at most", "type": "choice", "choices": ["64mb", "256mb", "1gb", "4gb"] },
+    "WHEN_FULL": {
+      "ask": "When it is full: refuse (noeviction) or forget the least used (allkeys-lru)",
+      "type": "choice",
+      "choices": ["noeviction", "allkeys-lru"]
+    }
+  },
+  "translations": {
+    "id": {
+      "description": "Penerus Redis yang bebas, untuk klien yang sama.",
+      "ask": {
+        "MEMORY": "Memori untuk datanya, paling banyak",
+        "WHEN_FULL": "Kalau penuh: tolak (noeviction) atau lupakan yang jarang dipakai (allkeys-lru)"
+      }
+    }
+  }
+}

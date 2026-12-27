@@ -1,0 +1,19 @@
+services:
+  mongodb:
+    image: mongo:8.0.40-noble
+    restart: always
+    command: ["--wiredTigerCacheSizeGB", "${CACHE_GB:-0.25}"]
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: app
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGODB_PASSWORD}
+    volumes:
+      - data:/data/db
+    healthcheck:
+      # At the first start it makes its user, and listens on 127.0.0.1 only until that is done.
+      test: ["CMD", "bash", "-c", "</dev/tcp/$$HOSTNAME/27017"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  data:

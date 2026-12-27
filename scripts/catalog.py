@@ -91,7 +91,9 @@ def git(*command):
 def revision(compose, settings):
     """What an install does: the compose file, and what oxarium.json adds to it, without the words that people read."""
     values = {name: {k: v for k, v in value.items() if k != "ask"} | {"asked": "ask" in value} for name, value in settings.get("values", {}).items()}
-    does = json.dumps([compose, settings["web"], settings.get("managed", {}), values], sort_keys=True)
+    # What it gives is no part of an app that runs alone.
+    shows = settings["web"] if "web" in settings else settings["gives"]
+    does = json.dumps([compose, shows, settings.get("managed", {}), values], sort_keys=True)
     return hashlib.sha256(does.encode()).hexdigest()[:12]
 
 

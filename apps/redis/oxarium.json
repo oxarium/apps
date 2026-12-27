@@ -1,0 +1,31 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Redis",
+  "description": "A fast store in memory: cache, queues and sessions.",
+  "category": "database",
+  "tags": ["cache", "queue", "sessions"],
+  "website": "https://redis.io",
+  "docs": "https://redis.io/docs/latest/",
+  "source": "https://github.com/redis/redis",
+  "memory": 30,
+  "oxarium": "0.2.0",
+  "gives": { "REDIS_URL": "redis://default:${REDIS_PASSWORD}@${name}:6379" },
+  "values": {
+    "REDIS_PASSWORD": { "generate": "password" },
+    "MEMORY": { "ask": "Memory for the data, at most", "type": "choice", "choices": ["64mb", "256mb", "1gb", "4gb"] },
+    "WHEN_FULL": {
+      "ask": "When it is full: refuse (noeviction) or forget the least used (allkeys-lru)",
+      "type": "choice",
+      "choices": ["noeviction", "allkeys-lru"]
+    }
+  },
+  "translations": {
+    "id": {
+      "description": "Penyimpanan cepat di memori: cache, antrean, dan sesi.",
+      "ask": {
+        "MEMORY": "Memori untuk datanya, paling banyak",
+        "WHEN_FULL": "Kalau penuh: tolak (noeviction) atau lupakan yang jarang dipakai (allkeys-lru)"
+      }
+    }
+  }
+}

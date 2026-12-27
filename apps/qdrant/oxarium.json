@@ -7,8 +7,9 @@
   "website": "https://qdrant.tech",
   "docs": "https://qdrant.tech/documentation/",
   "source": "https://github.com/qdrant/qdrant",
-  "memory": 30,
+  "memory": 70,
   "web": [{ "service": "qdrant", "port": 6333, "path": "/dashboard" }],
+  "gives": { "QDRANT_URL": "http://${name}:6333", "QDRANT_API_KEY": "${API_KEY}" },
   "values": {
     "API_KEY": { "generate": "hex", "length": 48 }
   },

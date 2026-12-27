@@ -7,7 +7,7 @@ import json, re, struct, sys
 
 import jsonschema, yaml
 
-from common import APPS, ROOT, compose_of, placeholders, settings_of, slugs, variables
+from common import APPS, GIVEN, ROOT, compose_of, placeholders, settings_of, slugs, variables
 
 # A key that would open the server, or that needs something which is not in the folder.
 REFUSED = {
@@ -31,6 +31,8 @@ REFUSED = {
 }
 # The dashboard shows an app under its folder's name, beside these pages of its own.
 RESERVED = {"compose", "database"}
+# The first version that can add something to a project, and so the first that knows an entry without a page.
+ADDS = (0, 2, 0)
 # What every container may do anyway.
 CAPABILITIES = {"AUDIT_WRITE", "CHOWN", "DAC_OVERRIDE", "FOWNER", "FSETID", "KILL", "MKNOD", "NET_BIND_SERVICE", "SETFCAP", "SETGID", "SETPCAP", "SETUID", "SYS_CHROOT"}
 ACTIVE_SVG = re.compile(r"<\s*(script|foreignObject|iframe|image|use)\b|\son[a-z]+\s*=|javascript:|(?:href|src)\s*=\s*[\"'](?!#)|@import|url\(\s*[\"']?(?!#)", re.I)
@@ -128,6 +130,24 @@ def managed_problem(name, services):
     return None
 
 
+def gives_problems(settings, services, used):
+    for name, text in settings.get("gives", {}).items():
+        for m in GIVEN.finditer(text):
+            if m.group(2) and m.group(2) not in services:
+                yield f"gives: `{name}` names the service `{m.group(2)}`, and there is none"
+            if m.group(3) and m.group(3) not in used:
+                yield f"gives: `{name}` has `${{{m.group(3)}}}`, which docker-compose.yml never uses"
+        if "$" in GIVEN.sub("", text):
+            yield f"gives: `{name}` has a `$` that is none of `${{NAME}}`, `${{name}}` and `${{name.service}}`"
+    if "web" in settings:
+        return
+    if tuple(map(int, settings["oxarium"].split("."))) < ADDS:
+        yield f"oxarium: something without a web page needs at least `{'.'.join(map(str, ADDS))}`"
+    first = next(iter(services))
+    if not services[first].get("healthcheck"):
+        yield f"without a web page the service `{first}` needs a `healthcheck` in docker-compose.yml: it says when others can use it"
+
+
 def logo_problems(folder):
     logos = [folder / n for n in ("logo.svg", "logo.png") if (folder / n).exists()]
     if len(logos) != 1:
@@ -202,7 +222,7 @@ def problems(slug):
             yield f"{name}: {problem}"
 
     managed = settings.get("managed", {})
-    for entry in settings["web"]:
+    for entry in settings.get("web", []):
         if entry["service"] not in services:
             yield f"oxarium.json: web: there is no service `{entry['service']}`"
         elif entry["service"] in managed:
@@ -214,6 +234,8 @@ def problems(slug):
             yield f"oxarium.json: managed: `{name}` {problem}"
 
     used, values, login = placeholders(compose), settings.get("values", {}), settings.get("login", {})
+    for problem in gives_problems(settings, services, used):
+        yield f"oxarium.json: {problem}"
     for name, usual in sorted(used.items()):
         how = values.get(name)
         if how is None and usual is None:

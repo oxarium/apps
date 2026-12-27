@@ -1,0 +1,29 @@
+services:
+  valkey:
+    image: valkey/valkey:9.2.2-alpine
+    restart: always
+    command: ["valkey-server", "/etc/valkey.conf"]
+    environment:
+      REDISCLI_AUTH: ${VALKEY_PASSWORD}
+    configs:
+      - source: valkey
+        target: /etc/valkey.conf
+    volumes:
+      - data:/data
+    healthcheck:
+      test: ["CMD", "valkey-cli", "-e", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+
+configs:
+  valkey:
+    content: |
+      requirepass ${VALKEY_PASSWORD}
+      maxmemory ${MEMORY:-256mb}
+      maxmemory-policy ${WHEN_FULL:-noeviction}
+      appendonly yes
+      dir /data
+
+volumes:
+  data:

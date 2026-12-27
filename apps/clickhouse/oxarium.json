@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "ClickHouse",
+  "description": "Sums over billions of rows, for reports and events.",
+  "category": "database",
+  "tags": ["analytics", "sql", "columns"],
+  "website": "https://clickhouse.com",
+  "docs": "https://clickhouse.com/docs",
+  "source": "https://github.com/ClickHouse/ClickHouse",
+  "memory": 400,
+  "oxarium": "0.2.0",
+  "gives": { "CLICKHOUSE_URL": "http://app:${CLICKHOUSE_PASSWORD}@${name}:8123/app" },
+  "values": { "CLICKHOUSE_PASSWORD": { "generate": "password" } },
+  "translations": { "id": { "description": "Hitungan atas miliaran baris, untuk laporan dan event." } }
+}

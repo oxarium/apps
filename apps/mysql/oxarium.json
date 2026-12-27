@@ -1,0 +1,35 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "MySQL",
+  "description": "The database that PHP and many other apps ask for.",
+  "category": "database",
+  "tags": ["sql", "laravel", "php"],
+  "website": "https://www.mysql.com",
+  "docs": "https://dev.mysql.com/doc/refman/8.4/en/",
+  "source": "https://github.com/mysql/mysql-server",
+  "memory": 250,
+  "oxarium": "0.2.0",
+  "gives": {
+    "MYSQL_URL": "mysql://app:${MYSQL_PASSWORD}@${name}:3306/app",
+    "MYSQL_HOST": "${name}",
+    "MYSQL_PORT": "3306",
+    "MYSQL_DATABASE": "app",
+    "MYSQL_USER": "app",
+    "MYSQL_PASSWORD": "${MYSQL_PASSWORD}"
+  },
+  "values": {
+    "MYSQL_PASSWORD": { "generate": "password" },
+    "MYSQL_ROOT_PASSWORD": { "generate": "password" },
+    "BUFFER_POOL": {
+      "ask": "Memory for tables that are read often",
+      "type": "choice",
+      "choices": ["64M", "128M", "512M", "2G"]
+    }
+  },
+  "translations": {
+    "id": {
+      "description": "Database yang diminta PHP dan banyak aplikasi lain.",
+      "ask": { "BUFFER_POOL": "Memori untuk tabel yang sering dibaca" }
+    }
+  }
+}

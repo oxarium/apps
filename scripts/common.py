@@ -66,6 +66,16 @@ def placeholders(compose):
     return out
 
 
+# ${name} | ${name.service} | ${NAME}
+GIVEN = re.compile(r"\$\{(?:(name)(?:\.([A-Za-z0-9._-]+))?|([A-Za-z_][A-Za-z0-9_]*))\}")
+
+
+def given(settings, services, values):
+    """What a project gets from `gives`. Beside plain Docker Compose the services keep the names of their file."""
+    first = next(iter(services))
+    return {name: GIVEN.sub(lambda m: m.group(2) or first if m.group(1) else values[m.group(3)], text) for name, text in settings.get("gives", {}).items()}
+
+
 def generate(kind, length=None):
     letters = string.ascii_letters + string.digits
     if kind == "password":

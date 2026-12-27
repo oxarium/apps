@@ -1,0 +1,48 @@
+services:
+  clickhouse:
+    image: clickhouse/clickhouse-server:26.8.77.10-alpine
+    restart: always
+    environment:
+      CLICKHOUSE_DB: app
+      CLICKHOUSE_USER: app
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD}
+      CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: "1"
+    configs:
+      - source: small
+        target: /etc/clickhouse-server/config.d/small.xml
+    volumes:
+      - data:/var/lib/clickhouse
+    healthcheck:
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:8123/ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+
+configs:
+  # For a small server: smaller caches, half of its memory at most, and no tables that watch ClickHouse itself.
+  small:
+    content: |
+      <clickhouse>
+        <!-- It compares its program in memory with a checksum. Inside gVisor the two differ, and it would stop. -->
+        <skip_binary_checksum_checks>1</skip_binary_checksum_checks>
+        <logger><level>warning</level><console>1</console></logger>
+        <max_server_memory_usage_to_ram_ratio>0.5</max_server_memory_usage_to_ram_ratio>
+        <mark_cache_size>67108864</mark_cache_size>
+        <mysql_port remove="1"/>
+        <postgresql_port remove="1"/>
+        <asynchronous_metric_log remove="1"/>
+        <error_log remove="1"/>
+        <latency_log remove="1"/>
+        <metric_log remove="1"/>
+        <part_log remove="1"/>
+        <processors_profile_log remove="1"/>
+        <query_log remove="1"/>
+        <query_metric_log remove="1"/>
+        <query_thread_log remove="1"/>
+        <query_views_log remove="1"/>
+        <text_log remove="1"/>
+        <trace_log remove="1"/>
+      </clickhouse>
+
+volumes:
+  data:
