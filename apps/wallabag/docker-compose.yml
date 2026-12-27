@@ -1,0 +1,66 @@
+services:
+  wallabag:
+    image: wallabag/wallabag:2.6.19
+    restart: always
+    entrypoint: ["sh", "/start.sh"]
+    environment:
+      POPULATE_DATABASE: "False"
+      SYMFONY__ENV__DATABASE_DRIVER: pdo_pgsql
+      SYMFONY__ENV__DATABASE_HOST: db
+      SYMFONY__ENV__DATABASE_PORT: "5432"
+      SYMFONY__ENV__DATABASE_NAME: wallabag
+      SYMFONY__ENV__DATABASE_USER: wallabag
+      SYMFONY__ENV__DATABASE_PASSWORD: ${DB_PASSWORD}
+      SYMFONY__ENV__DATABASE_CHARSET: utf8
+      SYMFONY__ENV__SECRET: ${SECRET}
+      SYMFONY__ENV__DOMAIN_NAME: ${PUBLIC_URL}
+      SYMFONY__ENV__SERVER_NAME: wallabag
+      SYMFONY__ENV__LOCALE: ${LANGUAGE:-en}
+      SYMFONY__ENV__FOSUSER_REGISTRATION: "false"
+      SYMFONY__ENV__FOSUSER_CONFIRMATION: "false"
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+    configs:
+      - source: start
+        target: /start.sh
+    volumes:
+      - data:/var/www/wallabag/data
+      - images:/var/www/wallabag/web/assets/images
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:18.7-alpine
+    restart: always
+    environment:
+      POSTGRES_DB: wallabag
+      POSTGRES_USER: wallabag
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U wallabag -d wallabag"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+configs:
+  # The image makes the tables only in a database that it created itself, and its first account
+  # has a password that everybody knows. This does both once, before the page is open.
+  start:
+    content: |
+      set -e
+      cd /var/www/wallabag
+      users() { PGPASSWORD="$$SYMFONY__ENV__DATABASE_PASSWORD" psql -qAt -h db -U wallabag -d wallabag -c 'SELECT 1 FROM wallabag_user LIMIT 1' 2>/dev/null; }
+      console() { su -s /bin/sh nobody -c "php bin/console $$* --env=prod"; }
+      if [ "$$(users)" != 1 ]; then
+        envsubst < /etc/wallabag/parameters.template.yml > app/config/parameters.yml
+        console wallabag:install -n
+        console fos:user:change-password wallabag "$$ADMIN_PASSWORD"
+      fi
+      exec /entrypoint.sh wallabag
+
+volumes:
+  data:
+  images:
+  db:
