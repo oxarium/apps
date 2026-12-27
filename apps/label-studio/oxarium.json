@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Label Studio",
+  "description": "Label text, images, audio and video for machine learning.",
+  "category": "ai",
+  "tags": ["labeling", "annotation", "machine learning"],
+  "website": "https://labelstud.io",
+  "docs": "https://labelstud.io/guide/",
+  "source": "https://github.com/HumanSignal/label-studio",
+  "memory": 700,
+  "web": [{ "service": "label-studio", "port": 8080 }],
+  "managed": { "db": "postgres" },
+  "values": {
+    "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
+    "DB_PASSWORD": { "generate": "password" },
+    "PUBLIC_URL": { "value": "${url}" },
+    "ADMIN_EMAIL": { "ask": "Admin e-mail address", "type": "email" }
+  },
+  "login": { "user": "${ADMIN_EMAIL}", "password": "${ADMIN_PASSWORD}" },
+  "translations": {
+    "id": {
+      "description": "Beri label pada teks, gambar, audio, dan video untuk AI.",
+      "ask": { "ADMIN_EMAIL": "Alamat email admin" }
+    }
+  }
+}

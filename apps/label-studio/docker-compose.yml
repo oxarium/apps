@@ -1,0 +1,42 @@
+services:
+  label-studio:
+    image: heartexlabs/label-studio:1.23.2
+    restart: always
+    environment:
+      DJANGO_DB: default
+      POSTGRE_HOST: db
+      POSTGRE_PORT: "5432"
+      POSTGRE_NAME: labelstudio
+      POSTGRE_USER: labelstudio
+      POSTGRE_PASSWORD: ${DB_PASSWORD}
+      LABEL_STUDIO_HOST: ${PUBLIC_URL}
+      CSRF_TRUSTED_ORIGINS: ${PUBLIC_URL}
+      LABEL_STUDIO_USERNAME: ${ADMIN_EMAIL:-admin@example.com}
+      LABEL_STUDIO_PASSWORD: ${ADMIN_PASSWORD}
+      # Others join with an invitation link.
+      LABEL_STUDIO_DISABLE_SIGNUP_WITHOUT_LINK: "true"
+      SSRF_PROTECTION_ENABLED: "true"
+    volumes:
+      - data:/label-studio/data
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:18.7-alpine
+    restart: always
+    environment:
+      POSTGRES_DB: labelstudio
+      POSTGRES_USER: labelstudio
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U labelstudio -d labelstudio"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  data:
+  db:
