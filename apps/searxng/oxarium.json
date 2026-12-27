@@ -13,7 +13,7 @@
     "SECRET_KEY": { "generate": "hex" },
     "PUBLIC_URL": { "value": "${url}" },
     "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
-    "ADMIN_USER": { "ask": "User name" }
+    "ADMIN_USER": { "ask": "Admin user name" }
   },
   "login": {
     "user": "${ADMIN_USER}",
@@ -24,7 +24,7 @@
     "id": {
       "description": "Mencari di banyak mesin pencari tanpa melacak Anda.",
       "note": "Browser Anda meminta login ini sebelum halamannya terbuka.",
-      "ask": { "ADMIN_USER": "Nama pengguna" }
+      "ask": { "ADMIN_USER": "Nama pengguna admin" }
     }
   }
 }

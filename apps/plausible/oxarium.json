@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/oxarium.schema.json",
   "name": "Plausible",
-  "description": "Simple web statistics without cookies.",
+  "description": "Web statistics on one simple page, without cookies.",
   "category": "analytics",
   "tags": ["statistics", "privacy"],
   "website": "https://plausible.io",
@@ -20,7 +20,7 @@
   "login": { "note": "The first visitor creates the admin account. Open the app right after the install." },
   "translations": {
     "id": {
-      "description": "Statistik web sederhana tanpa cookie.",
+      "description": "Statistik web di satu halaman sederhana, tanpa cookie.",
       "note": "Pengunjung pertama membuat akun admin. Buka aplikasinya begitu selesai dipasang."
     }
   }

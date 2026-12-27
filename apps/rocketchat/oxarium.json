@@ -19,7 +19,7 @@
   "login": { "user": "${ADMIN_USER}", "password": "${ADMIN_PASSWORD}" },
   "translations": {
     "id": {
-      "description": "Obrolan tim dengan kanal, file, dan tamu.",
+      "description": "Chat tim dengan kanal, berkas, dan tamu.",
       "ask": { "ADMIN_USER": "Nama pengguna admin", "ADMIN_EMAIL": "Alamat email admin", "REGISTRATION": "Pendaftaran orang baru" }
     }
   }

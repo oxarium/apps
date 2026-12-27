@@ -2,7 +2,7 @@
   "$schema": "../../schema/oxarium.schema.json",
   "name": "listmonk",
   "description": "Newsletters and mailing lists over your SMTP server.",
-  "category": "email",
+  "category": "website",
   "tags": ["newsletter", "mailing list"],
   "website": "https://listmonk.app",
   "docs": "https://listmonk.app/docs/",

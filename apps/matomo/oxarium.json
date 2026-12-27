@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/oxarium.schema.json",
   "name": "Matomo",
-  "description": "Web statistics that stay on your own server.",
+  "description": "Detailed web statistics: visitors, goals and campaigns.",
   "category": "analytics",
   "tags": ["statistics", "privacy"],
   "website": "https://matomo.org",
@@ -15,7 +15,7 @@
   "login": { "note": "The first visitor creates the admin account. Open the app right after the install." },
   "translations": {
     "id": {
-      "description": "Statistik web yang tetap di server Anda sendiri.",
+      "description": "Statistik web terperinci: pengunjung, target, kampanye.",
       "note": "Pengunjung pertama membuat akun admin. Buka aplikasinya begitu selesai dipasang."
     }
   }

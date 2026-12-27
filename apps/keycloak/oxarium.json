@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/oxarium.schema.json",
   "name": "Keycloak",
-  "description": "One sign-in for all your apps.",
+  "description": "User accounts and sign-in for many apps: OpenID and SAML.",
   "category": "security",
   "tags": ["sso", "oidc", "saml"],
   "website": "https://www.keycloak.org",
@@ -23,7 +23,7 @@
   },
   "translations": {
     "id": {
-      "description": "Satu kali masuk untuk semua aplikasi Anda.",
+      "description": "Akun dan login untuk banyak aplikasi: OpenID dan SAML.",
       "note": "Admin ini hanya untuk awal. Buat admin Anda sendiri di Users, lalu hapus yang ini.",
       "ask": { "ADMIN_USER": "Nama pengguna admin" }
     }

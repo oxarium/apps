@@ -12,7 +12,7 @@
   "values": {
     "PUBLIC_URL": { "value": "${url}" },
     "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
-    "ADMIN_USER": { "ask": "User name" }
+    "ADMIN_USER": { "ask": "Admin user name" }
   },
   "login": {
     "user": "${ADMIN_USER}",
@@ -23,7 +23,7 @@
     "id": {
       "description": "Registry npm pribadi untuk paket Anda sendiri.",
       "note": "Pakai login yang sama untuk npm login --registry dengan alamat aplikasi ini. Paket dari npmjs.org juga lewat sini.",
-      "ask": { "ADMIN_USER": "Nama pengguna" }
+      "ask": { "ADMIN_USER": "Nama pengguna admin" }
     }
   }
 }

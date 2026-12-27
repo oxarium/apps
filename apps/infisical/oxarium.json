@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/oxarium.schema.json",
   "name": "Infisical",
-  "description": "Keeps the secrets of your apps and teams.",
+  "description": "Keeps the keys and passwords of your apps and teams.",
   "category": "security",
   "tags": ["secrets", "keys", "certificates"],
   "website": "https://infisical.com",
@@ -23,7 +23,7 @@
   },
   "translations": {
     "id": {
-      "description": "Menyimpan rahasia aplikasi dan tim Anda.",
+      "description": "Menyimpan kunci dan kata sandi aplikasi dan tim Anda.",
       "note": "Halaman pertama meminta token ini dan membuat akun admin. Tanpa token ini tidak ada yang bisa."
     }
   }

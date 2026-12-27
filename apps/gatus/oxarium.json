@@ -11,7 +11,7 @@
   "web": [{ "service": "gate", "port": 8080 }],
   "values": {
     "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
-    "ADMIN_USER": { "ask": "User name" }
+    "ADMIN_USER": { "ask": "Admin user name" }
   },
   "login": {
     "user": "${ADMIN_USER}",
@@ -22,7 +22,7 @@
     "id": {
       "description": "Memeriksa situs dan layanan Anda, lalu menampilkan hasilnya.",
       "note": "Yang diperiksa diatur di satu berkas. Ubah lewat Terminal layanan gate dengan: vi /gatus/config.yaml",
-      "ask": { "ADMIN_USER": "Nama pengguna" }
+      "ask": { "ADMIN_USER": "Nama pengguna admin" }
     }
   }
 }

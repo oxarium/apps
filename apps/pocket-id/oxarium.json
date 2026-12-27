@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/oxarium.schema.json",
   "name": "Pocket ID",
-  "description": "One sign-in for all your apps, with passkeys.",
+  "description": "Sign in to all your apps with a passkey, not a password.",
   "category": "security",
   "tags": ["sso", "oidc", "passkey", "login"],
   "website": "https://pocket-id.org",
@@ -18,7 +18,7 @@
   },
   "translations": {
     "id": {
-      "description": "Satu akun untuk semua aplikasi Anda, dengan passkey.",
+      "description": "Masuk ke semua aplikasi dengan passkey, tanpa kata sandi.",
       "note": "Pengunjung pertama membuat akun admin. Buka aplikasinya begitu selesai dipasang. Passkey butuh HTTPS dan hanya berlaku di alamat ini."
     }
   }

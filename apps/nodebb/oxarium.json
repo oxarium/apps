@@ -20,7 +20,7 @@
   "login": { "user": "${ADMIN_USER}", "password": "${ADMIN_PASSWORD}" },
   "translations": {
     "id": {
-      "description": "Forum dengan balasan langsung dan obrolan.",
+      "description": "Forum dengan balasan langsung dan chat.",
       "ask": { "ADMIN_USER": "Nama pengguna admin", "ADMIN_EMAIL": "Alamat email admin" }
     }
   }

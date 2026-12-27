@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/oxarium.schema.json",
   "name": "WeKan",
-  "description": "Kanban boards for tasks and projects.",
+  "description": "Kanban boards with swimlanes, checklists and rules.",
   "category": "business",
   "tags": ["kanban", "tasks", "projects"],
   "website": "https://wekan.fi",
@@ -15,7 +15,7 @@
   "login": { "note": "Whoever registers first is the admin. Then close sign-up under Admin Panel, Settings." },
   "translations": {
     "id": {
-      "description": "Papan kanban untuk tugas dan proyek.",
+      "description": "Papan Kanban dengan swimlane, daftar periksa, dan aturan.",
       "note": "Yang mendaftar pertama menjadi admin. Setelah itu tutup pendaftaran di Admin Panel, Settings."
     }
   }

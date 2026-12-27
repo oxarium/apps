@@ -21,7 +21,7 @@
   "login": { "note": "Create your account, then set ALLOW_REGISTRATION to false so that nobody else can." },
   "translations": {
     "id": {
-      "description": "Satu obrolan untuk OpenAI, Claude, Gemini, dan lainnya.",
+      "description": "Satu chat untuk OpenAI, Claude, Gemini, dan lainnya.",
       "note": "Buat akun Anda, lalu isi ALLOW_REGISTRATION dengan false supaya orang lain tidak bisa mendaftar.",
       "ask": { "ALLOW_REGISTRATION": "Semua orang boleh mendaftar" }
     }

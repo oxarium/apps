@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/oxarium.schema.json",
   "name": "authentik",
-  "description": "Sign-in, rules and user accounts for all your apps.",
+  "description": "Sign-in for your apps, with flows and rules of your own.",
   "category": "security",
   "tags": ["sso", "oidc", "ldap"],
   "website": "https://goauthentik.io",
@@ -19,7 +19,7 @@
   "login": { "user": "akadmin", "password": "${ADMIN_PASSWORD}" },
   "translations": {
     "id": {
-      "description": "Login, aturan, dan akun pengguna untuk semua aplikasi Anda.",
+      "description": "Login untuk aplikasi Anda, dengan alur dan aturan sendiri.",
       "ask": { "ADMIN_EMAIL": "Alamat email admin" }
     }
   }

@@ -2,7 +2,7 @@
   "$schema": "../../schema/oxarium.schema.json",
   "name": "Glance",
   "description": "Feeds, news and links on one page of your own.",
-  "category": "reading",
+  "category": "other",
   "tags": ["dashboard", "start page", "rss", "news"],
   "website": "https://github.com/glanceapp/glance",
   "docs": "https://github.com/glanceapp/glance/blob/main/docs/configuration.md",

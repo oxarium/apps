@@ -18,12 +18,12 @@
   },
   "login": {
     "password": "${API_KEY}",
-    "note": "The password is the API key, your apps send it as `apikey`. Not made by WhatsApp, which can block numbers that send automated messages."
+    "note": "The password is the API key: your apps send it in the header apikey. Not made by WhatsApp, which can block numbers that send automated messages."
   },
   "translations": {
     "id": {
       "description": "Kirim dan terima pesan WhatsApp lewat API.",
-      "note": "Kata sandinya adalah kunci API, aplikasi Anda mengirimnya sebagai `apikey`. Bukan buatan WhatsApp, yang bisa memblokir nomor pengirim pesan otomatis.",
+      "note": "Kata sandinya adalah kunci API: aplikasi Anda mengirimnya di header apikey. Bukan buatan WhatsApp, yang bisa memblokir nomor pengirim pesan otomatis.",
       "ask": { "TIMEZONE": "Zona waktu" }
     }
   }

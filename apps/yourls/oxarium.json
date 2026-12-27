@@ -18,12 +18,12 @@
   "login": {
     "user": "${ADMIN_USER}",
     "password": "${ADMIN_PASSWORD}",
-    "note": "Press `Install YOURLS` on the first page, then sign in."
+    "note": "Press Install YOURLS on the first page, then sign in."
   },
   "translations": {
     "id": {
       "description": "Tautan pendek di domain Anda sendiri, dengan statistik klik.",
-      "note": "Tekan `Install YOURLS` di halaman pertama, lalu masuk.",
+      "note": "Tekan Install YOURLS di halaman pertama, lalu masuk.",
       "ask": { "ADMIN_USER": "Nama pengguna admin" }
     }
   }
