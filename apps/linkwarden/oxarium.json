@@ -7,7 +7,7 @@
   "website": "https://linkwarden.app",
   "docs": "https://docs.linkwarden.app",
   "source": "https://github.com/linkwarden/linkwarden",
-  "memory": 900,
+  "memory": 500,
   "web": [{ "service": "linkwarden", "port": 3000 }],
   "managed": { "db": "postgres" },
   "values": {

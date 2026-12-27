@@ -6,7 +6,7 @@
   "tags": ["convert", "video", "images"],
   "website": "https://github.com/C4illin/ConvertX",
   "source": "https://github.com/C4illin/ConvertX",
-  "memory": 30,
+  "memory": 50,
   "web": [{ "service": "convertx", "port": 3000 }],
   "values": {
     "JWT_SECRET": { "generate": "hex" }

@@ -7,7 +7,7 @@
   "website": "https://www.docuseal.com",
   "docs": "https://www.docuseal.com/docs",
   "source": "https://github.com/docusealco/docuseal",
-  "memory": 500,
+  "memory": 230,
   "web": [{ "service": "docuseal", "port": 3000 }],
   "managed": { "db": "postgres" },
   "values": {

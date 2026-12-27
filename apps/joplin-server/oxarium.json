@@ -7,7 +7,7 @@
   "website": "https://joplinapp.org",
   "docs": "https://joplinapp.org/help/",
   "source": "https://github.com/laurent22/joplin",
-  "memory": 300,
+  "memory": 650,
   "web": [{ "service": "joplin", "port": 22300 }],
   "managed": { "db": "postgres" },
   "values": {

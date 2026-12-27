@@ -7,7 +7,7 @@
   "website": "https://excalidraw.com",
   "docs": "https://docs.excalidraw.com",
   "source": "https://github.com/excalidraw/excalidraw",
-  "memory": 10,
+  "memory": 60,
   "web": [{ "service": "excalidraw", "port": 80 }],
   "translations": {
     "id": {

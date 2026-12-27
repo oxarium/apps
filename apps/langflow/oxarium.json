@@ -7,7 +7,7 @@
   "website": "https://www.langflow.org",
   "docs": "https://docs.langflow.org",
   "source": "https://github.com/langflow-ai/langflow",
-  "memory": 1200,
+  "memory": 1350,
   "web": [{ "service": "langflow", "port": 7860 }],
   "managed": { "db": "postgres" },
   "values": {

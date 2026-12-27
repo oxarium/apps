@@ -7,7 +7,7 @@
   "website": "https://affine.pro",
   "docs": "https://docs.affine.pro",
   "source": "https://github.com/toeverything/AFFiNE",
-  "memory": 700,
+  "memory": 230,
   "web": [{ "service": "affine", "port": 3010 }],
   "managed": { "db": "postgres" },
   "values": {
