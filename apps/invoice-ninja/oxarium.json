@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Invoice Ninja",
+  "description": "Invoices, quotes and payments for your business.",
+  "category": "business",
+  "tags": ["invoices", "payments", "quotes"],
+  "website": "https://invoiceninja.com",
+  "docs": "https://invoiceninja.github.io",
+  "source": "https://github.com/invoiceninja/invoiceninja",
+  "memory": 900,
+  "web": [{ "service": "web", "port": 80 }],
+  "values": {
+    "DB_PASSWORD": { "generate": "password" },
+    "APP_KEY": { "generate": "base64" },
+    "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
+    "PUBLIC_URL": { "value": "${url}" },
+    "ADMIN_EMAIL": { "ask": "Admin e-mail address", "type": "email" }
+  },
+  "login": { "user": "${ADMIN_EMAIL}", "password": "${ADMIN_PASSWORD}" },
+  "translations": {
+    "id": {
+      "description": "Faktur, penawaran, dan pembayaran untuk usaha Anda.",
+      "ask": { "ADMIN_EMAIL": "Alamat email admin" }
+    }
+  }
+}
