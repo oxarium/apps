@@ -2,15 +2,19 @@
 """Starts one app with plain Docker Compose and opens its page: python3 scripts/try.py <app> [--keep]
 
 Every ${NAME} gets a value the way an install fills it. The app is started, its pages have to answer, it is replaced by new
-containers on the same volumes, and its pages have to answer again. It may not take clearly more memory than its oxarium.json says.
-Then it is removed with its volumes, unless --keep.
+containers on the same volumes, and its pages have to answer again. No password that was made for it may stand in a log. Then every
+container has to stay up for a while, and the app may not take clearly more memory than its oxarium.json says. What it wrote outside
+its volumes is listed: that is gone with every new container. At the end it is removed with its volumes, unless --keep.
 """
-import argparse, html, json, os, pathlib, re, subprocess, sys, tempfile, time, urllib.error, urllib.request
+import argparse, collections, html, json, os, pathlib, re, subprocess, sys, tempfile, time, urllib.error, urllib.request
 
 from common import APPS, compose_of, fill, placeholders, settings_of, slugs
 
 PATIENCE_S = 300
+WATCHED_S = 30  # after its pages answer
 MEMORY_MARGIN = 1.1  # a start is never twice the same
+# What a program may lose with its container.
+FLEETING = re.compile(r"^/(tmp|run|var/(run|tmp|cache|log|lock)|dev|proc|sys|etc/(hosts|hostname|resolv\.conf|mtab))(/|$)|/(\.cache|\.npm|__pycache__)(/|$)")
 
 
 def run(*command, **kw):
@@ -51,6 +55,62 @@ def wait_for(pages, compose):
         time.sleep(1)
 
 
+def secrets_of(settings, values):
+    """What was made for this install and is for nobody else to read."""
+    hidden = lambda how: how.get("generate") in ("password", "hex", "base64") or how.get("type") == "secret"
+    return {name: values[name] for name, how in settings.get("values", {}).items() if name in values and hidden(how)}
+
+
+def told(compose, hidden):
+    """The passwords that stand in a log: whoever may read the logs could sign in with them."""
+    for service in run(*compose, "ps", "--all", "--services", stdout=subprocess.PIPE).stdout.split():
+        kept = {"stdout": subprocess.PIPE, "stderr": subprocess.STDOUT, "errors": "replace"}
+        log = run(*compose, "logs", "--no-color", "--no-log-prefix", service, **kept).stdout
+        yield from (f"the log of `{service}` shows the value of `{name}`" for name, value in hidden.items() if value in log)
+
+
+def containers(compose):
+    """Name → restarts, status, exit code and health of every container of the app."""
+    ids = run(*compose, "ps", "--all", "--quiet", stdout=subprocess.PIPE).stdout.split()
+    form = "{{.Name}} {{.RestartCount}} {{.State.Status}} {{.State.ExitCode}} {{if .State.Health}}{{.State.Health.Status}}{{else}}-{{end}}"
+    lines = run("docker", "inspect", "--format", form, *ids, stdout=subprocess.PIPE).stdout.splitlines()
+    return {name.lstrip("/"): (int(restarts), status, int(code), health) for name, restarts, status, code, health in map(str.split, lines)}
+
+
+def fallen(compose):
+    """The containers that do not stay up while nobody does anything. The page may answer all the same: another one has it."""
+    before = containers(compose)
+    time.sleep(WATCHED_S)
+    for name, (restarts, status, code, health) in containers(compose).items():
+        if restarts > before.get(name, (restarts,))[0] or status == "restarting":
+            problem = f"`{name}` does not stay up ({restarts} restarts)"
+        elif status == "exited" and code:
+            problem = f"`{name}` ended with {code}"
+        elif health == "unhealthy":
+            problem = f"`{name}` is unhealthy by its own check"
+        else:
+            if restarts:
+                print(f"  {name}: {restarts} restarts until it stayed up")
+            continue
+        run("docker", "logs", "--tail", "60", name)
+        yield problem
+
+
+def outside(compose):
+    """Prints where a container wrote outside its volumes, so that whoever adds the app looks at it once."""
+    for name in containers(compose):
+        changes = run("docker", "diff", name, stdout=subprocess.PIPE, errors="replace").stdout.splitlines()
+        paths = [c[2:] for c in changes if c[:1] in "AC"]
+        # A folder stands there beside what changed in it.
+        folders = {p.rpartition("/")[0] for p in paths}
+        places = collections.defaultdict(list)
+        for p in paths:
+            if p not in folders and not FLEETING.search(p):
+                places["/".join(p.split("/")[:-1][:4]) or "/"].append(p)
+        for place, files in sorted(places.items(), key=lambda x: -len(x[1]))[:12]:
+            print(f"  {name} wrote outside its volumes: {place}: {len(files)}, such as {files[0]}")
+
+
 def memory(compose, managed):
     """MiB of the app's containers now, without the services that Oxarium provides."""
     ids = run(*compose, "ps", "-q", stdout=subprocess.PIPE).stdout.split()
@@ -89,10 +149,11 @@ def main():
     with tempfile.TemporaryDirectory() as folder:
         folder = pathlib.Path(folder)
         (folder / "override.json").write_text(json.dumps(override))
-        environment = {**os.environ, **fill(settings, addresses, placeholders(compose_file))}
+        values = fill(settings, addresses, placeholders(compose_file))
+        environment = {**os.environ, **values}
         compose = ["docker", "compose", "-p", f"try-{slug}", "-f", str(APPS / slug / "docker-compose.yml"), "-f", str(folder / "override.json")]
         os.environ.update(environment)
-        ok = False
+        hidden, problems, ok = secrets_of(settings, values), [], False
         try:
             for wait in (10, 40, 0):  # a registry stumbles at times
                 if not run(*compose, "pull", "--quiet").returncode:
@@ -106,10 +167,16 @@ def main():
                     run(*compose, "logs", "--no-color", "--tail", "80")
                     sys.exit(1)
                 wait_for(pages, compose)
+                problems += told(compose, hidden)
+            problems += fallen(compose)
+            problems += told(compose, hidden)
+            outside(compose)
             used = memory(compose, settings.get("managed", {}))
             print(f"  together {used:.0f} MiB, oxarium.json says {settings['memory']}")
             if used > settings["memory"] * MEMORY_MARGIN:
-                sys.exit(f"{slug}: it takes {used:.0f} MiB right after its start; write at least that as `memory`")
+                problems.append(f"it takes {used:.0f} MiB right after its start; write at least that as `memory`")
+            if problems:
+                sys.exit(f"{slug}: " + "; ".join(dict.fromkeys(problems)))
             ok = True
         finally:
             if options.keep and ok:

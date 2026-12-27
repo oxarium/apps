@@ -96,7 +96,8 @@ python3 scripts/check.py your-app
 python3 scripts/try.py your-app
 ```
 
-`check.py` reads the files. `try.py` starts the app with Docker Compose, opens its page, replaces its containers and opens the page again. CI does the same with your pull request.
+`check.py` reads the files. `try.py` starts the app with Docker Compose, opens its page, replaces its containers and opens the page again. Then it looks whether every container stays up and whether a password stands in a log, and it lists what was
+written outside the volumes: all of that is gone at the next update. CI does the same with your pull request.
 
 ## What is different on a server
 
