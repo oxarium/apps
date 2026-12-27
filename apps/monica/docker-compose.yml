@@ -17,7 +17,6 @@ services:
       # The first account can still be made.
       APP_DISABLE_SIGNUP: "true"
       APP_SIGNUP_DOUBLE_OPTIN: "false"
-      APP_DEFAULT_TIMEZONE: ${TIMEZONE:-UTC}
       DB_HOST: db
       DB_DATABASE: monica
       DB_USERNAME: monica
