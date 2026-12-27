@@ -11,9 +11,11 @@ Apps for [Oxarium](https://github.com/oxarium/oxarium), installed with one click
 | <img src="apps/actual/logo.svg" width="24" height="24" alt=""> | [Actual Budget](apps/actual) | Your household budget, one envelope for every purpose. |
 | <img src="apps/adminer/logo.svg" width="24" height="24" alt=""> | [Adminer](apps/adminer) | One small page to manage MySQL, PostgreSQL and others. |
 | <img src="apps/affine/logo.svg" width="24" height="24" alt=""> | [AFFiNE](apps/affine) | Notes, whiteboards and tables in one workspace. |
+| <img src="apps/akaunting/logo.svg" width="24" height="24" alt=""> | [Akaunting](apps/akaunting) | Bookkeeping for small companies, with invoices and bills. |
 | <img src="apps/answer/logo.svg" width="24" height="24" alt=""> | [Apache Answer](apps/answer) | Questions and answers for your team or your community. |
 | <img src="apps/anythingllm/logo.png" width="24" height="24" alt=""> | [AnythingLLM](apps/anythingllm) | Chat with your documents, using the AI model you choose. |
 | <img src="apps/audiobookshelf/logo.svg" width="24" height="24" alt=""> | [Audiobookshelf](apps/audiobookshelf) | Listen to your own audiobooks and podcasts anywhere. |
+| <img src="apps/authentik/logo.svg" width="24" height="24" alt=""> | [authentik](apps/authentik) | Sign-in for your apps, with flows and rules of your own. |
 | <img src="apps/bentopdf/logo.svg" width="24" height="24" alt=""> | [BentoPDF](apps/bentopdf) | Merge, split and edit PDFs without uploading them. |
 | <img src="apps/beszel/logo.svg" width="24" height="24" alt=""> | [Beszel](apps/beszel) | Watches the load, memory and disks of your servers. |
 | <img src="apps/bookstack/logo.svg" width="24" height="24" alt=""> | [BookStack](apps/bookstack) | Documentation in shelves, books and pages. |
@@ -31,6 +33,7 @@ Apps for [Oxarium](https://github.com/oxarium/oxarium), installed with one click
 | <img src="apps/dokuwiki/logo.svg" width="24" height="24" alt=""> | [DokuWiki](apps/dokuwiki) | A wiki in plain text files, without a database. |
 | <img src="apps/dolibarr/logo.png" width="24" height="24" alt=""> | [Dolibarr](apps/dolibarr) | Quotes, invoices and stock for a small company. |
 | <img src="apps/drawio/logo.svg" width="24" height="24" alt=""> | [draw.io](apps/drawio) | Diagrams and flowcharts, drawn in the browser. |
+| <img src="apps/drupal/logo.svg" width="24" height="24" alt=""> | [Drupal](apps/drupal) | Build large websites with your own kinds of content. |
 | <img src="apps/easyappointments/logo.png" width="24" height="24" alt=""> | [Easy!Appointments](apps/easyappointments) | Customers book an appointment with you on a page. |
 | <img src="apps/espocrm/logo.png" width="24" height="24" alt=""> | [EspoCRM](apps/espocrm) | Customers, deals, calls and follow-ups for a sales team. |
 | <img src="apps/etherpad/logo.png" width="24" height="24" alt=""> | [Etherpad](apps/etherpad) | Write a text together, at the same time, in the browser. |
@@ -41,6 +44,7 @@ Apps for [Oxarium](https://github.com/oxarium/oxarium), installed with one click
 | <img src="apps/flowise/logo.svg" width="24" height="24" alt=""> | [Flowise](apps/flowise) | AI agents and chatbots, built by joining blocks. |
 | <img src="apps/forgejo/logo.svg" width="24" height="24" alt=""> | [Forgejo](apps/forgejo) | Git repositories, issues and pull requests of your own. |
 | <img src="apps/freshrss/logo.svg" width="24" height="24" alt=""> | [FreshRSS](apps/freshrss) | A feed reader for one person or for many. |
+| <img src="apps/gatus/logo.svg" width="24" height="24" alt=""> | [Gatus](apps/gatus) | Checks your sites and services and shows how they do. |
 | <img src="apps/ghost/logo.png" width="24" height="24" alt=""> | [Ghost](apps/ghost) | A site for writers, with newsletters and members. |
 | <img src="apps/ghostfolio/logo.svg" width="24" height="24" alt=""> | [Ghostfolio](apps/ghostfolio) | Follow your stocks, funds and crypto in one portfolio. |
 | <img src="apps/gitea/logo.svg" width="24" height="24" alt=""> | [Gitea](apps/gitea) | Host your code with issues, reviews and packages. |
@@ -94,6 +98,7 @@ Apps for [Oxarium](https://github.com/oxarium/oxarium), installed with one click
 | <img src="apps/omni-tools/logo.png" width="24" height="24" alt=""> | [OmniTools](apps/omni-tools) | Tools for images, PDFs, video and text, in the browser. |
 | <img src="apps/open-webui/logo.svg" width="24" height="24" alt=""> | [Open WebUI](apps/open-webui) | A chat page for the AI models you choose. |
 | <img src="apps/opengist/logo.svg" width="24" height="24" alt=""> | [Opengist](apps/opengist) | Share pieces of code and keep each one's history in Git. |
+| <img src="apps/openobserve/logo.svg" width="24" height="24" alt=""> | [OpenObserve](apps/openobserve) | Search the logs, metrics and traces of your services. |
 | <img src="apps/paperless-ngx/logo.svg" width="24" height="24" alt=""> | [Paperless-ngx](apps/paperless-ngx) | Scans and PDFs, read by OCR and easy to find. |
 | <img src="apps/penpot/logo.svg" width="24" height="24" alt=""> | [Penpot](apps/penpot) | Design and prototype together in the browser. |
 | <img src="apps/pgadmin/logo.svg" width="24" height="24" alt=""> | [pgAdmin](apps/pgadmin) | Manage PostgreSQL databases in the browser. |
