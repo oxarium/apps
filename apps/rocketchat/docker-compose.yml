@@ -1,0 +1,43 @@
+services:
+  rocketchat:
+    image: rocket.chat:9.1.0
+    restart: always
+    environment:
+      ROOT_URL: ${PUBLIC_URL}
+      PORT: "3000"
+      MONGO_URL: mongodb://db:27017/rocketchat?replicaSet=rs0
+      DEPLOY_METHOD: docker
+      ADMIN_NAME: Admin
+      ADMIN_USERNAME: ${ADMIN_USER:-admin}
+      ADMIN_PASS: ${ADMIN_PASSWORD}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@example.com}
+      ADMIN_EMAIL_VERIFIED: "true"
+      OVERWRITE_SETTING_Show_Setup_Wizard: completed
+      OVERWRITE_SETTING_Accounts_RegistrationForm: ${REGISTRATION:-Disabled}
+      OVERWRITE_SETTING_Accounts_TwoFactorAuthentication_By_Email_Enabled: "false"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mongo:8.0.40-noble
+    restart: always
+    command: ["mongod", "--replSet", "rs0", "--bind_ip_all"]
+    volumes:
+      - db:/data/db
+    healthcheck:
+      # Rocket.Chat needs a replica set: the first check makes one of this single server.
+      test:
+        - CMD
+        - mongosh
+        - --quiet
+        - --eval
+        - >-
+          try { rs.status() } catch (e) { rs.initiate({ _id: "rs0", members: [{ _id: 0, host: "db:27017" }] }) }
+          quit(db.hello().isWritablePrimary ? 0 : 1)
+      interval: 10s
+      timeout: 10s
+      retries: 30
+
+volumes:
+  db:
