@@ -93,11 +93,21 @@ def containers(compose):
 
 
 def fallen(compose):
-    """The containers that do not stay up while nobody does anything. The page may answer all the same: another one has it."""
+    """The containers that do not stay up while nobody does anything. The page may answer all the same: another one has it.
+
+    Some end themselves once, right after they have written their settings (Hoppscotch). Those get a second, longer look."""
+    def fell(name):
+        return now[name][0] > before.get(name, now[name])[0]
+
     before = containers(compose)
     time.sleep(WATCHED_S)
-    for name, (restarts, status, code, health) in containers(compose).items():
-        if restarts > before.get(name, (restarts,))[0] or status == "restarting":
+    now = containers(compose)
+    if any(fell(name) and status == "running" for name, (_, status, _, _) in now.items()):
+        before = now
+        time.sleep(2 * WATCHED_S)
+        now = containers(compose)
+    for name, (restarts, status, code, health) in now.items():
+        if fell(name) or status == "restarting":
             problem = f"`{name}` does not stay up ({restarts} restarts)"
         elif status == "exited" and code:
             problem = f"`{name}` ended with {code}"
