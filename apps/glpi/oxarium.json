@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "GLPI",
+  "description": "Computers, licences and support tickets of a company.",
+  "category": "business",
+  "tags": ["itsm", "helpdesk", "tickets", "assets", "inventory"],
+  "website": "https://glpi-project.org",
+  "docs": "https://help.glpi-project.org",
+  "source": "https://github.com/glpi-project/glpi",
+  "memory": 400,
+  "web": [{ "service": "glpi", "port": 80 }],
+  "values": {
+    "DB_PASSWORD": { "generate": "password" },
+    "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
+    "PUBLIC_URL": { "value": "${url}" },
+    "TIMEZONE": { "ask": "Time zone" }
+  },
+  "login": { "user": "glpi", "password": "${ADMIN_PASSWORD}" },
+  "translations": {
+    "id": {
+      "description": "Komputer, lisensi, dan tiket bantuan sebuah perusahaan.",
+      "ask": { "TIMEZONE": "Zona waktu" }
+    }
+  }
+}
