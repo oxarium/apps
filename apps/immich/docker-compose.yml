@@ -33,6 +33,8 @@ services:
       POSTGRES_USER: immich
       POSTGRES_PASSWORD: ${DB_PASSWORD}
       POSTGRES_INITDB_ARGS: --data-checksums
+      # The disk is a local one. Inside gVisor it has another name, which this image takes for a network share.
+      IGNORE_DATABASE_FSTYPE: "true"
     volumes:
       - db:/var/lib/postgresql/data
     shm_size: 128mb

@@ -19,18 +19,14 @@ services:
       OPENAI_API_KEY: user_provided
       ANTHROPIC_API_KEY: user_provided
       GOOGLE_KEY: user_provided
-      SEARCH: "true"
-      MEILI_HOST: http://search:7700
-      MEILI_MASTER_KEY: ${SEARCH_KEY}
-      MEILI_NO_ANALYTICS: "true"
+      # A search in old chats would need Meilisearch beside it.
+      SEARCH: "false"
     volumes:
       - images:/app/client/public/images
       - uploads:/app/uploads
     depends_on:
       db:
         condition: service_healthy
-      search:
-        condition: service_started
 
   db:
     image: mongo:8.0.40-noble
@@ -43,18 +39,7 @@ services:
       timeout: 10s
       retries: 20
 
-  search:
-    image: getmeili/meilisearch:v1.60.2
-    restart: always
-    environment:
-      MEILI_ENV: production
-      MEILI_MASTER_KEY: ${SEARCH_KEY}
-      MEILI_NO_ANALYTICS: "true"
-    volumes:
-      - search:/meili_data
-
 volumes:
   images:
   uploads:
   db:
-  search:

@@ -7,13 +7,12 @@
   "website": "https://linkwarden.app",
   "docs": "https://docs.linkwarden.app",
   "source": "https://github.com/linkwarden/linkwarden",
-  "memory": 500,
+  "memory": 400,
   "web": [{ "service": "linkwarden", "port": 3000 }],
   "managed": { "db": "postgres" },
   "values": {
     "DB_PASSWORD": { "generate": "password" },
     "SECRET_KEY": { "generate": "hex" },
-    "SEARCH_KEY": { "generate": "hex" },
     "PUBLIC_URL": { "value": "${url}" },
     "DISABLE_REGISTRATION": { "ask": "Nobody else may sign up", "type": "choice", "choices": ["false", "true"] }
   },
