@@ -7,7 +7,7 @@
   "website": "https://answer.apache.org",
   "docs": "https://answer.apache.org/docs",
   "source": "https://github.com/apache/answer",
-  "memory": 100,
+  "memory": 200,
   "web": [{ "service": "answer", "port": 80 }],
   "managed": { "db": "postgres" },
   "values": {

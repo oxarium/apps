@@ -7,7 +7,7 @@
   "website": "https://etherpad.org",
   "docs": "https://docs.etherpad.org",
   "source": "https://github.com/ether/etherpad",
-  "memory": 250,
+  "memory": 400,
   "web": [{ "service": "etherpad", "port": 9001 }],
   "managed": { "db": "postgres" },
   "values": {
