@@ -1,0 +1,4 @@
+services:
+  omni-tools:
+    image: iib0011/omni-tools:0.7.0
+    restart: always
