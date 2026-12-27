@@ -7,7 +7,7 @@
   "website": "https://penpot.app",
   "docs": "https://help.penpot.app",
   "source": "https://github.com/penpot/penpot",
-  "memory": 1800,
+  "memory": 1900,
   "web": [{ "service": "frontend", "port": 8080 }],
   "managed": { "db": "postgres" },
   "values": {
