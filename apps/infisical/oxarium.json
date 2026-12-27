@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Infisical",
+  "description": "Keeps the secrets of your apps and teams.",
+  "category": "security",
+  "tags": ["secrets", "keys", "certificates"],
+  "website": "https://infisical.com",
+  "docs": "https://infisical.com/docs",
+  "source": "https://github.com/Infisical/infisical",
+  "memory": 900,
+  "web": [{ "service": "infisical", "port": 8080 }],
+  "managed": { "db": "postgres" },
+  "values": {
+    "DB_PASSWORD": { "generate": "password" },
+    "ENCRYPTION_KEY": { "generate": "hex", "length": 32 },
+    "AUTH_SECRET": { "generate": "base64" },
+    "PUBLIC_URL": { "value": "${url}" }
+  },
+  "login": { "note": "The first visitor creates the admin account. Open the app right after the install." },
+  "translations": {
+    "id": {
+      "description": "Menyimpan rahasia aplikasi dan tim Anda.",
+      "note": "Pengunjung pertama membuat akun admin. Buka aplikasinya begitu selesai dipasang."
+    }
+  }
+}
