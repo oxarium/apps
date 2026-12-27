@@ -1,0 +1,13 @@
+services:
+  mealie:
+    image: ghcr.io/mealie-recipes/mealie:v3.33.0
+    restart: always
+    environment:
+      BASE_URL: ${PUBLIC_URL}
+      ALLOW_SIGNUP: "false"
+      TZ: ${TIMEZONE:-UTC}
+    volumes:
+      - data:/app/data
+
+volumes:
+  data:

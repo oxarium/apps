@@ -1,0 +1,30 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Node-RED",
+  "description": "Wire devices, APIs and services together in flows.",
+  "category": "automation",
+  "tags": ["flows", "iot", "low-code"],
+  "website": "https://nodered.org",
+  "docs": "https://nodered.org/docs/",
+  "source": "https://github.com/node-red/node-red",
+  "memory": 150,
+  "web": [{ "service": "node-red", "port": 1880 }],
+  "values": {
+    "CREDENTIAL_SECRET": { "generate": "hex" },
+    "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
+    "ADMIN_USER": { "ask": "Admin user name" },
+    "TIMEZONE": { "ask": "Time zone" }
+  },
+  "login": {
+    "user": "${ADMIN_USER}",
+    "password": "${ADMIN_PASSWORD}",
+    "note": "Only the editor asks for a sign-in. Pages and webhooks that you build in a flow are open to everybody."
+  },
+  "translations": {
+    "id": {
+      "description": "Rangkai perangkat, API, dan layanan dalam satu alur.",
+      "note": "Hanya editornya yang meminta login. Halaman dan webhook yang Anda buat dalam alur terbuka untuk semua orang.",
+      "ask": { "ADMIN_USER": "Nama pengguna admin", "TIMEZONE": "Zona waktu" }
+    }
+  }
+}

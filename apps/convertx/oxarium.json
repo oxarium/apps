@@ -1,0 +1,21 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "ConvertX",
+  "description": "Converts pictures, videos, documents and e-books.",
+  "category": "files",
+  "tags": ["convert", "video", "images"],
+  "website": "https://github.com/C4illin/ConvertX",
+  "source": "https://github.com/C4illin/ConvertX",
+  "memory": 100,
+  "web": [{ "service": "convertx", "port": 3000 }],
+  "values": {
+    "JWT_SECRET": { "generate": "hex" }
+  },
+  "login": { "note": "The first visitor creates the admin account. Open the app right after the install." },
+  "translations": {
+    "id": {
+      "description": "Mengonversi gambar, video, dokumen, dan e-book.",
+      "note": "Pengunjung pertama membuat akun admin. Buka aplikasinya begitu selesai dipasang."
+    }
+  }
+}

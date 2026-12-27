@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "SiYuan",
+  "description": "Notes made of blocks that link to each other.",
+  "category": "documents",
+  "tags": ["notes", "knowledge", "markdown"],
+  "website": "https://b3log.org/siyuan/en/",
+  "docs": "https://github.com/siyuan-note/siyuan#readme",
+  "source": "https://github.com/siyuan-note/siyuan",
+  "memory": 200,
+  "web": [{ "service": "siyuan", "port": 6806 }],
+  "values": {
+    "ACCESS_CODE": { "generate": "password", "length": 24 },
+    "TIMEZONE": { "ask": "Time zone" }
+  },
+  "login": { "password": "${ACCESS_CODE}" },
+  "translations": {
+    "id": {
+      "description": "Catatan dari blok-blok yang saling tertaut.",
+      "ask": { "TIMEZONE": "Zona waktu" }
+    }
+  }
+}

@@ -1,0 +1,48 @@
+services:
+  dashy:
+    image: lissy93/dashy:4.10.10
+    restart: always
+    volumes:
+      - data:/app/user-data
+    healthcheck:
+      test: ["CMD", "node", "services/healthcheck.js"]
+      interval: 5s
+      timeout: 10s
+      retries: 30
+
+  gate:
+    image: caddy:2.11.9-alpine
+    restart: always
+    command: ["sh", "-c", "export GATE_HASH=\"$$(echo \"$$GATE_PASSWORD\" | caddy hash-password --bcrypt-cost 10)\"; exec caddy run --config /etc/caddy/Caddyfile"]
+    environment:
+      APP: dashy:8080
+      GATE_USER: ${ADMIN_USER:-admin}
+      GATE_PASSWORD: ${ADMIN_PASSWORD}
+    configs:
+      - source: gate
+        target: /etc/caddy/Caddyfile
+    depends_on:
+      dashy:
+        condition: service_healthy
+
+configs:
+  gate:
+    content: |
+      {
+        admin off
+        persist_config off
+        servers {
+          trusted_proxies static private_ranges
+        }
+      }
+      :8080 {
+        basic_auth {
+          {$$GATE_USER} {$$GATE_HASH}
+        }
+        reverse_proxy {$$APP} {
+          header_up -Authorization
+        }
+      }
+
+volumes:
+  data:

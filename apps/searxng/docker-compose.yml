@@ -1,0 +1,53 @@
+services:
+  searxng:
+    image: searxng/searxng:2026.12.26-34c191342
+    restart: always
+    environment:
+      SEARXNG_SECRET: ${SECRET_KEY}
+      SEARXNG_BASE_URL: ${PUBLIC_URL}
+    volumes:
+      - config:/etc/searxng
+      - cache:/var/cache/searxng
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:8080/healthz"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  gate:
+    image: caddy:2.11.9-alpine
+    restart: always
+    command: ["sh", "-c", "export GATE_HASH=\"$$(echo \"$$GATE_PASSWORD\" | caddy hash-password --bcrypt-cost 10)\"; exec caddy run --config /etc/caddy/Caddyfile"]
+    environment:
+      APP: searxng:8080
+      GATE_USER: ${ADMIN_USER:-admin}
+      GATE_PASSWORD: ${ADMIN_PASSWORD}
+    configs:
+      - source: gate
+        target: /etc/caddy/Caddyfile
+    depends_on:
+      searxng:
+        condition: service_healthy
+
+configs:
+  gate:
+    content: |
+      {
+        admin off
+        persist_config off
+        servers {
+          trusted_proxies static private_ranges
+        }
+      }
+      :8080 {
+        basic_auth {
+          {$$GATE_USER} {$$GATE_HASH}
+        }
+        reverse_proxy {$$APP} {
+          header_up -Authorization
+        }
+      }
+
+volumes:
+  config:
+  cache:

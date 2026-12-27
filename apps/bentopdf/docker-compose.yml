@@ -1,0 +1,4 @@
+services:
+  bentopdf:
+    image: ghcr.io/alam00000/bentopdf-simple:v2.8.12
+    restart: always
