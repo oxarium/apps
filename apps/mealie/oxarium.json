@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Mealie",
+  "description": "Keep recipes, plan meals and write shopping lists.",
+  "category": "other",
+  "tags": ["recipes", "meal planning", "shopping list"],
+  "website": "https://mealie.io",
+  "docs": "https://docs.mealie.io",
+  "source": "https://github.com/mealie-recipes/mealie",
+  "memory": 300,
+  "web": [{ "service": "mealie", "port": 9000 }],
+  "values": {
+    "PUBLIC_URL": { "value": "${url}" },
+    "TIMEZONE": { "ask": "Time zone" }
+  },
+  "login": {
+    "user": "changeme@example.com",
+    "password": "MyPassword",
+    "note": "Everybody knows this password. Change it right after the first sign-in."
+  },
+  "translations": {
+    "id": {
+      "description": "Simpan resep, rencanakan menu, dan buat daftar belanja.",
+      "note": "Semua orang tahu kata sandi ini. Ganti begitu Anda masuk pertama kali.",
+      "ask": { "TIMEZONE": "Zona waktu" }
+    }
+  }
+}
