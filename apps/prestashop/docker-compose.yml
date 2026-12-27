@@ -26,6 +26,9 @@ services:
       DB_NAME: prestashop
       DB_USER: prestashop
       DB_PASSWD: ${DB_PASSWORD}
+    configs:
+      - source: https
+        target: /etc/apache2/conf-enabled/https.conf
     volumes:
       - html:/var/www/html
     depends_on:
@@ -47,6 +50,12 @@ services:
       interval: 5s
       timeout: 5s
       retries: 30
+
+configs:
+  # HTTPS ends at the proxy. PrestaShop refuses every sign-in when it does not know that.
+  https:
+    content: |
+      SetEnvIf X-Forwarded-Proto https HTTPS=on
 
 volumes:
   html:
