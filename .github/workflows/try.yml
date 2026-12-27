@@ -1,0 +1,54 @@
+name: Try
+
+# For work on many apps at once. A push to add/… starts the apps that this push changed, and no others.
+on:
+  push:
+    branches: ["add/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  rules:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      apps: ${{ steps.changed.outputs.apps }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: python3 -m pip install --quiet --break-system-packages -r requirements.txt
+      - run: python3 scripts/check.py
+      - name: Docker Compose reads every file
+        run: |
+          for app in apps/*/; do docker compose -f "$app/docker-compose.yml" config --quiet --no-interpolate || exit 1; done
+      - id: changed
+        name: Which apps to start
+        env:
+          BASE: ${{ github.event.before }}
+        run: |
+          case "$BASE" in 0000000*) BASE=origin/main ;; esac
+          git diff --name-only "$BASE" HEAD -- apps | cut -d/ -f2 | sort -u | while read -r app; do [ ! -d "apps/$app" ] || echo "$app"; done > names
+          echo "apps=$(jq -Rnc '[inputs]' names)" | tee -a "$GITHUB_OUTPUT"
+
+  start:
+    needs: rules
+    if: needs.rules.outputs.apps != '[]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        app: ${{ fromJSON(needs.rules.outputs.apps) }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install --quiet --break-system-packages -r requirements.txt
+      - name: Start it, open its page, replace it, open it again
+        env:
+          APP: ${{ matrix.app }}
+        run: python3 scripts/try.py "$APP"
