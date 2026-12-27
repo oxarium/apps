@@ -24,7 +24,9 @@ services:
       MYSQL_DATABASE: ghost
       MYSQL_USER: ghost
       MYSQL_PASSWORD: ${DB_PASSWORD}
-      MYSQL_RANDOM_ROOT_PASSWORD: "1"
+      # Only its very first start reads it: a database that is older keeps the one it has.
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MYSQL_ROOT_HOST: localhost
     volumes:
       - db:/var/lib/mysql
     healthcheck:

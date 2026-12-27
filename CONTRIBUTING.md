@@ -26,7 +26,7 @@ Take the file that the app's makers publish and change as little as possible. It
 | Images | A fixed version, `:1.4.2`, never `latest` |
 | Data | Named volumes, also listed under `volumes` |
 | Ports | None. The port goes into `web` of `oxarium.json` |
-| Passwords and keys | `${NAME}`, never a value in the file |
+| Passwords and keys | `${NAME}`, never a value in the file, and none that the image makes up: that one ends up in its log |
 | A small configuration file | Under `configs`, with `content` |
 | A service that others wait for | `healthcheck`, and `depends_on` with `condition: service_healthy` |
 | Not allowed | `build`, `container_name`, `privileged`, `devices`, `network_mode`, `env_file` and everything else that opens the server or needs a file which is not here |
@@ -58,7 +58,7 @@ With the `$schema` line your editor completes the fields and marks mistakes.
 | `category` | One of `ai`, `analytics`, `automation`, `business`, `chat`, `database`, `development`, `documents`, `email`, `files`, `media`, `monitoring`, `reading`, `security`, `website`, `other` |
 | `tags` | Up to six words people search for |
 | `website`, `docs`, `source` | Links, `https://` |
-| `memory` | MiB the whole app takes in normal use, without what stands under `managed`. `scripts/try.py` prints what it took, and fails when that is more than 10 % above. No two starts take the same: write a fifth more than the most you saw, rounded up to 10 |
+| `memory` | MiB the whole app takes in normal use, without what stands under `managed`. `scripts/try.py` lets each container see 4 GB, prints what the app took, and fails when that is more than 10 % above. No two starts take the same: write a fifth more than the most you saw, rounded up to 10 |
 | `web` | The services with a page: `service`, `port`, and `path` when `/` is not the right one. The first is the app's address |
 | `managed` | Services that Oxarium provides itself, see below |
 | `values` | Where each `${NAME}` gets its value from, see below |
@@ -96,7 +96,8 @@ python3 scripts/check.py your-app
 python3 scripts/try.py your-app
 ```
 
-`check.py` reads the files. `try.py` starts the app with Docker Compose, opens its page, replaces its containers and opens the page again. CI does the same with your pull request.
+`check.py` reads the files. `try.py` starts the app with Docker Compose, opens its page, replaces its containers and opens the page again. Then it looks whether every container stays up and whether a password stands in a log, and it lists what was
+written outside the volumes: all of that is gone at the next update. CI does the same with your pull request.
 
 ## What is different on a server
 

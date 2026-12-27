@@ -44,7 +44,9 @@ services:
       MARIADB_DATABASE: easyappointments
       MARIADB_USER: easyappointments
       MARIADB_PASSWORD: ${DB_PASSWORD}
-      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+      # Only its very first start reads it: a database that is older keeps the one it has.
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MARIADB_ROOT_HOST: localhost
     volumes:
       - db:/var/lib/mysql
     healthcheck:

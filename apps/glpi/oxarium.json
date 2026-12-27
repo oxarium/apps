@@ -11,6 +11,7 @@
   "web": [{ "service": "glpi", "port": 80 }],
   "values": {
     "DB_PASSWORD": { "generate": "password" },
+    "DB_ROOT_PASSWORD": { "generate": "password" },
     "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
     "PUBLIC_URL": { "value": "${url}" },
     "TIMEZONE": { "ask": "Time zone" }

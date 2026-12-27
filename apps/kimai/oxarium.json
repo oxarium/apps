@@ -11,6 +11,7 @@
   "web": [{ "service": "kimai", "port": 8001 }],
   "values": {
     "DB_PASSWORD": { "generate": "password" },
+    "DB_ROOT_PASSWORD": { "generate": "password" },
     "APP_SECRET": { "generate": "hex" },
     "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
     "PUBLIC_URL": { "value": "${url}" },

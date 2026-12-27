@@ -11,6 +11,7 @@
   "web": [{ "service": "joomla", "port": 80 }],
   "values": {
     "DB_PASSWORD": { "generate": "password" },
+    "DB_ROOT_PASSWORD": { "generate": "password" },
     "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
     "ADMIN_USER": { "ask": "Admin user name" },
     "ADMIN_EMAIL": { "ask": "Admin e-mail address", "type": "email" },

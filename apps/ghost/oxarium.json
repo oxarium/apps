@@ -11,6 +11,7 @@
   "web": [{ "service": "ghost", "port": 2368 }],
   "values": {
     "DB_PASSWORD": { "generate": "password" },
+    "DB_ROOT_PASSWORD": { "generate": "password" },
     "PUBLIC_URL": { "value": "${url}" }
   },
   "login": { "note": "Create the admin account at /ghost right after the install." },

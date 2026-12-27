@@ -10,7 +10,8 @@
   "memory": 230,
   "web": [{ "service": "matomo", "port": 80 }],
   "values": {
-    "DB_PASSWORD": { "generate": "password" }
+    "DB_PASSWORD": { "generate": "password" },
+    "DB_ROOT_PASSWORD": { "generate": "password" }
   },
   "login": { "note": "The first visitor creates the admin account. Open the app right after the install." },
   "translations": {

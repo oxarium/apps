@@ -10,7 +10,8 @@
   "memory": 400,
   "web": [{ "service": "wordpress", "port": 80 }],
   "values": {
-    "DB_PASSWORD": { "generate": "password" }
+    "DB_PASSWORD": { "generate": "password" },
+    "DB_ROOT_PASSWORD": { "generate": "password" }
   },
   "login": {
     "note": "The first visitor creates the admin account. Open the app right after the install."
