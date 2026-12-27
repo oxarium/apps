@@ -9,8 +9,6 @@ services:
       SECRET_KEY: ${SECRET_KEY}
       PORT: "8000"
       GLITCHTIP_DOMAIN: ${PUBLIC_URL}
-      EMAIL_URL: consolemail://
-      DEFAULT_FROM_EMAIL: ${MAIL_FROM:-glitchtip@example.com}
       ENABLE_USER_REGISTRATION: ${ENABLE_REGISTRATION:-False}
     volumes:
       - uploads:/code/uploads
