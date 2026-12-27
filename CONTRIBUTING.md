@@ -86,7 +86,7 @@ Postgres that all apps share, under the same name, user and password. Leave the 
   `vector` when the compose file uses `pgvector/pgvector`.
 - When the app needs more than that, leave `managed` out. Its own container runs then.
 - The same when the app asks Postgres for its database or its user by name: there they are called something else than in the compose file. Laravel 10
-  (Akaunting) then never finds its own tables, and Drupal's installer cannot change a setting of its database.
+  (Akaunting) then never finds its own tables, Drupal's installer cannot change a setting of its database, and NocoDB tries to make one at every start.
 
 ## Check it yourself
 
