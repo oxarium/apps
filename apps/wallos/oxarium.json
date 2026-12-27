@@ -7,7 +7,7 @@
   "website": "https://wallosapp.com",
   "docs": "https://github.com/ellite/Wallos#readme",
   "source": "https://github.com/ellite/Wallos",
-  "memory": 60,
+  "memory": 80,
   "web": [{ "service": "wallos", "port": 80 }],
   "values": {
     "TIMEZONE": { "ask": "Time zone" }
