@@ -4,10 +4,10 @@
   "description": "Open and edit many kinds of databases in the browser.",
   "category": "database",
   "tags": ["sql", "postgres", "mysql", "dbeaver"],
-  "website": "https://dbeaver.com/cloudbeaver/",
+  "website": "https://github.com/dbeaver/cloudbeaver",
   "docs": "https://github.com/dbeaver/cloudbeaver/wiki",
   "source": "https://github.com/dbeaver/cloudbeaver",
-  "memory": 500,
+  "memory": 400,
   "web": [{ "service": "cloudbeaver", "port": 8978 }],
   "values": {
     "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
