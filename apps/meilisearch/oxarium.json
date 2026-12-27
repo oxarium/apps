@@ -7,7 +7,7 @@
   "website": "https://www.meilisearch.com",
   "docs": "https://www.meilisearch.com/docs",
   "source": "https://github.com/meilisearch/meilisearch",
-  "memory": 60,
+  "memory": 100,
   "web": [{ "service": "meilisearch", "port": 7700 }],
   "values": {
     "MASTER_KEY": { "generate": "password", "length": 48 }
