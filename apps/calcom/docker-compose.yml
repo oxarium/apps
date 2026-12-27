@@ -13,7 +13,7 @@ services:
       DATABASE_DIRECT_URL: postgresql://calcom:${DB_PASSWORD}@db:5432/calcom
       NEXT_PUBLIC_LICENSE_CONSENT: agree
       CALCOM_TELEMETRY_DISABLED: "1"
-      EMAIL_FROM: ${MAIL_FROM:-calendar@example.com}
+      EMAIL_FROM: calendar@example.com
     depends_on:
       db:
         condition: service_healthy
