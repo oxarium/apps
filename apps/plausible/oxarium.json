@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Plausible",
+  "description": "Simple web statistics without cookies.",
+  "category": "analytics",
+  "tags": ["statistics", "privacy"],
+  "website": "https://plausible.io",
+  "docs": "https://github.com/plausible/community-edition/wiki",
+  "source": "https://github.com/plausible/analytics",
+  "memory": 1000,
+  "web": [{ "service": "plausible", "port": 8000 }],
+  "managed": { "db": "postgres" },
+  "values": {
+    "DB_PASSWORD": { "generate": "password" },
+    "EVENTS_PASSWORD": { "generate": "password" },
+    "SECRET_KEY": { "generate": "hex", "length": 128 },
+    "TOTP_KEY": { "generate": "base64" },
+    "PUBLIC_URL": { "value": "${url}" }
+  },
+  "login": { "note": "The first visitor creates the admin account. Open the app right after the install." },
+  "translations": {
+    "id": {
+      "description": "Statistik web sederhana tanpa cookie.",
+      "note": "Pengunjung pertama membuat akun admin. Buka aplikasinya begitu selesai dipasang."
+    }
+  }
+}
