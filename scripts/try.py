@@ -94,7 +94,13 @@ def main():
         os.environ.update(environment)
         ok = False
         try:
-            for step, command in (("start", ["up", "-d", "--quiet-pull"]), ("again, with new containers on the same volumes", ["up", "-d", "--force-recreate"])):
+            for wait in (10, 40, 0):  # a registry stumbles at times
+                if not run(*compose, "pull", "--quiet").returncode:
+                    break
+                if not wait:
+                    sys.exit(f"{slug}: its images could not be loaded")
+                time.sleep(wait)
+            for step, command in (("start", ["up", "-d"]), ("again, with new containers on the same volumes", ["up", "-d", "--force-recreate"])):
                 print(f"{slug}: {step}")
                 if run(*compose, *command).returncode:
                     run(*compose, "logs", "--no-color", "--tail", "80")
