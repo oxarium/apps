@@ -17,13 +17,13 @@
     "ADMIN_EMAIL": { "ask": "Admin e-mail address", "type": "email" },
     "ADMIN_USER": { "ask": "Admin user name" },
     "SITE_NAME": { "ask": "Name of the site" },
-    "LANGUAGE": { "ask": "Language, for example en_US or id_ID" }
+    "LANGUAGE": { "ask": "Language, for example en_US or de_DE" }
   },
   "login": { "user": "${ADMIN_EMAIL}", "password": "${ADMIN_PASSWORD}" },
   "translations": {
     "id": {
       "description": "Tempat tanya jawab untuk tim atau komunitas.",
-      "ask": { "ADMIN_EMAIL": "Alamat email admin", "ADMIN_USER": "Nama pengguna admin", "SITE_NAME": "Nama situs", "LANGUAGE": "Bahasa, misalnya en_US atau id_ID" }
+      "ask": { "ADMIN_EMAIL": "Alamat email admin", "ADMIN_USER": "Nama pengguna admin", "SITE_NAME": "Nama situs", "LANGUAGE": "Bahasa, misalnya en_US atau de_DE" }
     }
   }
 }
