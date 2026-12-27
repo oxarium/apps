@@ -7,7 +7,7 @@
   "website": "https://www.adminer.org",
   "docs": "https://www.adminer.org/en/",
   "source": "https://github.com/vrana/adminer",
-  "memory": 50,
+  "memory": 100,
   "web": [{ "service": "gate", "port": 8080 }],
   "values": {
     "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
