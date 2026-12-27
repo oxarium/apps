@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Adminer",
+  "description": "One small page to manage MySQL, PostgreSQL and others.",
+  "category": "database",
+  "tags": ["sql", "mysql", "postgres", "sqlite"],
+  "website": "https://www.adminer.org",
+  "docs": "https://www.adminer.org/en/",
+  "source": "https://github.com/vrana/adminer",
+  "memory": 50,
+  "web": [{ "service": "gate", "port": 8080 }],
+  "values": {
+    "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
+    "ADMIN_USER": { "ask": "User name" }
+  },
+  "login": {
+    "user": "${ADMIN_USER}",
+    "password": "${ADMIN_PASSWORD}",
+    "note": "The browser asks for this password first. After that, sign in to your database."
+  },
+  "translations": {
+    "id": {
+      "description": "Satu halaman kecil untuk mengelola MySQL, PostgreSQL, dll.",
+      "note": "Browser meminta kata sandi ini dulu. Setelah itu, masuk ke database Anda.",
+      "ask": { "ADMIN_USER": "Nama pengguna" }
+    }
+  }
+}
