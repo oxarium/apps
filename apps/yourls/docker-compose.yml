@@ -10,6 +10,9 @@ services:
       YOURLS_DB_NAME: yourls
       YOURLS_DB_USER: yourls
       YOURLS_DB_PASS: ${DB_PASSWORD}
+    configs:
+      - source: tables
+        target: /docker-entrypoint-init.d/tables.php
     volumes:
       # Plugins, themes and config.php. The program itself comes from the image.
       - user:/var/www/html/user
@@ -32,6 +35,23 @@ services:
       interval: 5s
       timeout: 5s
       retries: 30
+
+configs:
+  # What the button on the setup page does.
+  tables:
+    content: |
+      <?php
+      define('YOURLS_ADMIN', true);
+      define('YOURLS_INSTALLING', true);
+      require '/var/www/html/includes/load-yourls.php';
+      yourls_create_htaccess();
+      if (!yourls_is_installed()) {
+        $$done = yourls_create_sql_tables();
+        if ($$done['error']) {
+          fwrite(STDERR, implode("\n", $$done['error']) . "\n");
+          exit(1);
+        }
+      }
 
 volumes:
   user:
