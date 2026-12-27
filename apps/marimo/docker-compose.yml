@@ -1,0 +1,19 @@
+services:
+  marimo:
+    image: ghcr.io/marimo-team/marimo:0.26.1-sql
+    restart: always
+    command:
+      - marimo
+      - edit
+      - --headless
+      - --host=0.0.0.0
+      - --port=8080
+      - --token-password=${ADMIN_PASSWORD}
+      - --allow-origins=${PUBLIC_URL}
+    volumes:
+      - notebooks:/app
+      - home:/home/appuser
+
+volumes:
+  notebooks:
+  home:

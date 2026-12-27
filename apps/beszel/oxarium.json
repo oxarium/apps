@@ -1,0 +1,29 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Beszel",
+  "description": "Watches the load, memory and disks of your servers.",
+  "category": "monitoring",
+  "tags": ["servers", "docker", "alerts"],
+  "website": "https://beszel.dev",
+  "docs": "https://beszel.dev/guide/getting-started",
+  "source": "https://github.com/henrygd/beszel",
+  "memory": 40,
+  "web": [{ "service": "beszel", "port": 8090 }],
+  "values": {
+    "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
+    "PUBLIC_URL": { "value": "${url}" },
+    "ADMIN_EMAIL": { "ask": "Admin e-mail address", "type": "email" }
+  },
+  "login": {
+    "user": "${ADMIN_EMAIL}",
+    "password": "${ADMIN_PASSWORD}",
+    "note": "For each server that it should watch, choose Add System: it shows how to start the agent there."
+  },
+  "translations": {
+    "id": {
+      "description": "Memantau beban, memori, dan disk server Anda.",
+      "note": "Untuk tiap server yang mau dipantau, pilih Add System: di sana ada cara menjalankan agennya.",
+      "ask": { "ADMIN_EMAIL": "Alamat email admin" }
+    }
+  }
+}

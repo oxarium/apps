@@ -1,0 +1,21 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "LibreSpeed",
+  "description": "Measures how fast your connection to this server is.",
+  "category": "monitoring",
+  "tags": ["speed test", "network", "bandwidth"],
+  "website": "https://librespeed.org",
+  "docs": "https://github.com/librespeed/speedtest/blob/master/doc_docker.md",
+  "source": "https://github.com/librespeed/speedtest",
+  "memory": 100,
+  "web": [{ "service": "librespeed", "port": 8080 }],
+  "login": {
+    "note": "There is no account: everybody with the address can run a test, and every test uses the server's traffic."
+  },
+  "translations": {
+    "id": {
+      "description": "Ukur kecepatan koneksi Anda ke server ini.",
+      "note": "Tidak ada akun: siapa pun yang tahu alamatnya bisa menjalankan tes, dan tiap tes memakai kuota trafik server."
+    }
+  }
+}

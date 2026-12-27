@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "DokuWiki",
+  "description": "A wiki in plain text files, without a database.",
+  "category": "documents",
+  "tags": ["wiki", "documentation", "notes"],
+  "website": "https://www.dokuwiki.org",
+  "docs": "https://www.dokuwiki.org/manual",
+  "source": "https://github.com/dokuwiki/dokuwiki",
+  "memory": 100,
+  "web": [{ "service": "dokuwiki", "port": 8080 }],
+  "values": {
+    "TIMEZONE": { "ask": "Time zone" }
+  },
+  "login": {
+    "note": "Create the admin account at /install.php right after the install. Until then everybody can write in the wiki."
+  },
+  "translations": {
+    "id": {
+      "description": "Wiki berisi berkas teks biasa, tanpa database.",
+      "note": "Buat akun admin di /install.php begitu selesai dipasang. Sebelum itu, siapa pun bisa menulis di wiki.",
+      "ask": { "TIMEZONE": "Zona waktu" }
+    }
+  }
+}

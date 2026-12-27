@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Meilisearch",
+  "description": "Fast search for your own apps and sites.",
+  "category": "database",
+  "tags": ["search", "full text", "api"],
+  "website": "https://www.meilisearch.com",
+  "docs": "https://www.meilisearch.com/docs",
+  "source": "https://github.com/meilisearch/meilisearch",
+  "memory": 60,
+  "web": [{ "service": "meilisearch", "port": 7700 }],
+  "values": {
+    "MASTER_KEY": { "generate": "password", "length": 48 }
+  },
+  "login": {
+    "password": "${MASTER_KEY}",
+    "note": "The password is the master key: the page asks for it, and with it you make a key for each of your apps."
+  },
+  "translations": {
+    "id": {
+      "description": "Pencarian cepat untuk aplikasi dan situs Anda sendiri.",
+      "note": "Kata sandinya adalah master key: diminta oleh halamannya, dan dipakai untuk membuat kunci bagi tiap aplikasi Anda."
+    }
+  }
+}

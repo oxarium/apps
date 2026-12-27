@@ -1,0 +1,20 @@
+services:
+  semaphore:
+    image: semaphoreui/semaphore:v2.20.26
+    restart: always
+    environment:
+      SEMAPHORE_DB_DIALECT: sqlite
+      SEMAPHORE_ADMIN: ${ADMIN_USER:-admin}
+      SEMAPHORE_ADMIN_NAME: Admin
+      SEMAPHORE_ADMIN_EMAIL: admin@localhost
+      SEMAPHORE_ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      SEMAPHORE_ACCESS_KEY_ENCRYPTION: ${ENCRYPTION_KEY}
+      SEMAPHORE_COOKIE_HASH: ${COOKIE_HASH}
+      SEMAPHORE_COOKIE_ENCRYPTION: ${COOKIE_ENCRYPTION}
+      SEMAPHORE_WEB_ROOT: ${PUBLIC_URL}
+      SEMAPHORE_SCHEDULE_TIMEZONE: ${TIMEZONE:-UTC}
+    volumes:
+      - data:/var/lib/semaphore
+
+volumes:
+  data:

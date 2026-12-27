@@ -1,0 +1,14 @@
+services:
+  meilisearch:
+    image: getmeili/meilisearch:v1.60.2
+    restart: always
+    environment:
+      MEILI_MASTER_KEY: ${MASTER_KEY}
+      # Has a page to search in, which asks for the key. The API wants the key as well.
+      MEILI_ENV: development
+      MEILI_NO_ANALYTICS: "true"
+    volumes:
+      - data:/meili_data
+
+volumes:
+  data:

@@ -1,0 +1,13 @@
+services:
+  beszel:
+    image: henrygd/beszel:0.21.2
+    restart: always
+    environment:
+      APP_URL: ${PUBLIC_URL}
+      USER_EMAIL: ${ADMIN_EMAIL:-admin@example.com}
+      USER_PASSWORD: ${ADMIN_PASSWORD}
+    volumes:
+      - data:/beszel_data
+
+volumes:
+  data:

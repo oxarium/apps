@@ -1,0 +1,9 @@
+services:
+  librespeed:
+    image: ghcr.io/librespeed/speedtest:6.3.3
+    restart: always
+    environment:
+      MODE: standalone
+      WEBPORT: "8080"
+      # Results are not kept.
+      TELEMETRY: "false"

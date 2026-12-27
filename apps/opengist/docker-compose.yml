@@ -1,0 +1,13 @@
+services:
+  opengist:
+    image: ghcr.io/thomiceli/opengist:1.16.0
+    restart: always
+    environment:
+      OG_EXTERNAL_URL: ${PUBLIC_URL}
+      OG_LOG_OUTPUT: stdout
+      OG_SSH_GIT_ENABLED: disabled
+    volumes:
+      - data:/opengist
+
+volumes:
+  data:
