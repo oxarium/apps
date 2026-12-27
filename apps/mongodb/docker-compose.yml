@@ -9,7 +9,8 @@ services:
     volumes:
       - data:/data/db
     healthcheck:
-      test: ["CMD", "bash", "-c", "</dev/tcp/127.0.0.1/27017"]
+      # At the first start it makes its user, and listens on 127.0.0.1 only until that is done.
+      test: ["CMD", "bash", "-c", "</dev/tcp/$$HOSTNAME/27017"]
       interval: 10s
       timeout: 5s
       retries: 30

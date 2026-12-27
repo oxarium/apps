@@ -9,7 +9,9 @@ services:
       MARIADB_DATABASE: app
       MARIADB_USER: app
       MARIADB_PASSWORD: ${MARIADB_PASSWORD}
+      # Only its very first start reads it. Root signs in from inside the container alone.
       MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD}
+      MARIADB_ROOT_HOST: localhost
       MARIADB_AUTO_UPGRADE: "1"
     volumes:
       - data:/var/lib/mysql

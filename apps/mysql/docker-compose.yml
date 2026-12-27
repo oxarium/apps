@@ -15,7 +15,9 @@ services:
       MYSQL_DATABASE: app
       MYSQL_USER: app
       MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      # Only its very first start reads it. Root signs in from inside the container alone.
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_ROOT_HOST: localhost
     volumes:
       - data:/var/lib/mysql
     healthcheck:
