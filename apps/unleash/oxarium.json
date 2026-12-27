@@ -7,7 +7,7 @@
   "website": "https://www.getunleash.io",
   "docs": "https://docs.getunleash.io",
   "source": "https://github.com/Unleash/unleash",
-  "memory": 250,
+  "memory": 290,
   "web": [{ "service": "unleash", "port": 4242 }],
   "managed": { "db": "postgres" },
   "values": {

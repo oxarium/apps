@@ -7,7 +7,7 @@
   "website": "https://gethomepage.dev",
   "docs": "https://gethomepage.dev/configs/",
   "source": "https://github.com/gethomepage/homepage",
-  "memory": 130,
+  "memory": 150,
   "web": [{ "service": "homepage", "port": 3000 }],
   "values": {
     "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
