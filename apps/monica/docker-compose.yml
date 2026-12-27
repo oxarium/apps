@@ -1,0 +1,62 @@
+services:
+  monica:
+    image: monica:4.1.2-apache
+    restart: always
+    # `production` sends everybody to https.
+    entrypoint:
+      - sh
+      - -c
+      - |
+        case "$$APP_URL" in https:*) export APP_ENV=production ;; *) export APP_ENV=local ;; esac
+        exec entrypoint.sh apache2-foreground
+    environment: &environment
+      APP_URL: ${PUBLIC_URL}
+      APP_KEY: base64:${APP_KEY}
+      HASH_SALT: ${HASH_SALT}
+      APP_TRUSTED_PROXIES: "*"
+      # The first account can still be made.
+      APP_DISABLE_SIGNUP: "true"
+      APP_SIGNUP_DOUBLE_OPTIN: "false"
+      APP_DEFAULT_TIMEZONE: ${TIMEZONE:-UTC}
+      DB_HOST: db
+      DB_DATABASE: monica
+      DB_USERNAME: monica
+      DB_PASSWORD: ${DB_PASSWORD}
+      LOG_CHANNEL: stderr
+    volumes:
+      - storage:/var/www/html/storage
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # Reminders
+  cron:
+    image: monica:4.1.2-apache
+    restart: always
+    command: cron.sh
+    environment: *environment
+    volumes:
+      - storage:/var/www/html/storage
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mariadb:12.3.4
+    restart: always
+    environment:
+      MARIADB_DATABASE: monica
+      MARIADB_USER: monica
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    volumes:
+      - db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  storage:
+  db:
