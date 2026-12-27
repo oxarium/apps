@@ -1,0 +1,31 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Redmine",
+  "description": "Projects with tickets, a wiki, a calendar and time tracking.",
+  "category": "business",
+  "tags": ["projects", "issues", "wiki", "gantt"],
+  "website": "https://www.redmine.org",
+  "docs": "https://www.redmine.org/guide",
+  "source": "https://github.com/redmine/redmine",
+  "memory": 300,
+  "web": [{ "service": "redmine", "port": 3000 }],
+  "managed": { "db": "postgres" },
+  "values": {
+    "DB_PASSWORD": { "generate": "password" },
+    "SECRET_KEY": { "generate": "hex" },
+    "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
+    "TIMEZONE": { "ask": "Time zone" }
+  },
+  "login": {
+    "user": "admin",
+    "password": "${ADMIN_PASSWORD}",
+    "note": "Load the default configuration on the Administration page first: it brings the trackers, states and roles."
+  },
+  "translations": {
+    "id": {
+      "description": "Proyek dengan tiket, wiki, kalender, dan pencatatan waktu.",
+      "note": "Muat dulu konfigurasi bawaan di halaman Administration: isinya tracker, status, dan peran.",
+      "ask": { "TIMEZONE": "Zona waktu" }
+    }
+  }
+}
