@@ -1,0 +1,104 @@
+services:
+  drupal:
+    image: drupal:12.0.1-apache
+    restart: always
+    command:
+      - sh
+      - -c
+      - |
+        set -e
+        runuser -u www-data -- php -d memory_limit=512M /first-start.php
+        exec apache2-foreground
+    environment:
+      DB_PASSWORD: ${DB_PASSWORD}
+      SITE_NAME: ${SITE_NAME:-Drupal}
+      ADMIN_USER: ${ADMIN_USER:-admin}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@example.com}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+    configs:
+      - source: first-start
+        target: /first-start.php
+    volumes:
+      # All of it: modules that Composer brings are in vendor and composer.json too.
+      - drupal:/opt/drupal
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:18.7-alpine
+    restart: always
+    environment:
+      POSTGRES_DB: drupal
+      POSTGRES_USER: drupal
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U drupal -d drupal"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+configs:
+  # Installs the site before the page is open, so that no visitor can do it.
+  first-start:
+    content: |
+      <?php
+      chdir('/opt/drupal/web');
+      $$site = 'sites/default';
+      if (file_exists("$$site/files/.installed")) {
+        exit(0);
+      }
+
+      if (!file_exists("$$site/settings.php")) {
+        copy("$$site/default.settings.php", "$$site/settings.php");
+        file_put_contents("$$site/settings.php", <<<'SETTINGS'
+
+      // Only the proxy reaches this container.
+      if (isset($$_SERVER['REMOTE_ADDR'])) {
+        $$settings['reverse_proxy'] = TRUE;
+        $$settings['reverse_proxy_addresses'] = [$$_SERVER['REMOTE_ADDR']];
+      }
+
+      SETTINGS, FILE_APPEND);
+      }
+
+      $$loader = require 'autoload.php';
+      require_once 'core/includes/install.core.inc';
+      $$driver = 'Drupal\\pgsql\\Driver\\Database\\pgsql';
+      install_drupal($$loader, [
+        'interactive' => FALSE,
+        'site_path' => $$site,
+        'parameters' => ['profile' => 'standard', 'langcode' => 'en'],
+        'forms' => [
+          'install_settings_form' => [
+            'driver' => $$driver,
+            $$driver => [
+              'host' => 'db',
+              'port' => '5432',
+              'database' => 'drupal',
+              'username' => 'drupal',
+              'password' => getenv('DB_PASSWORD'),
+              'prefix' => '',
+            ],
+          ],
+          'install_configure_form' => [
+            'site_name' => getenv('SITE_NAME'),
+            'site_mail' => getenv('ADMIN_EMAIL'),
+            'account' => [
+              'name' => getenv('ADMIN_USER'),
+              'mail' => getenv('ADMIN_EMAIL'),
+              'pass' => ['pass1' => getenv('ADMIN_PASSWORD'), 'pass2' => getenv('ADMIN_PASSWORD')],
+            ],
+            'enable_update_status_module' => TRUE,
+            'enable_update_status_emails' => NULL,
+          ],
+        ],
+      ]);
+      touch("$$site/files/.installed");
+      echo "Drupal is installed.\n";
+
+volumes:
+  drupal:
+  db:

@@ -1,0 +1,29 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Leantime",
+  "description": "Plan projects with goals, tasks, timelines and notes.",
+  "category": "business",
+  "tags": ["projects", "tasks", "kanban", "goals", "timesheet"],
+  "website": "https://leantime.io",
+  "docs": "https://docs.leantime.io",
+  "source": "https://github.com/Leantime/leantime",
+  "memory": 300,
+  "web": [{ "service": "leantime", "port": 8080 }],
+  "values": {
+    "DB_PASSWORD": { "generate": "password" },
+    "SESSION_PASSWORD": { "generate": "password" },
+    "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
+    "PUBLIC_URL": { "value": "${url}" },
+    "ADMIN_EMAIL": { "ask": "Admin e-mail address", "type": "email" },
+    "SITE_NAME": { "ask": "Name of the site" },
+    "LANGUAGE": { "ask": "Language, for example en-US or id-ID" },
+    "TIMEZONE": { "ask": "Time zone" }
+  },
+  "login": { "user": "${ADMIN_EMAIL}", "password": "${ADMIN_PASSWORD}" },
+  "translations": {
+    "id": {
+      "description": "Rencanakan proyek dengan target, tugas, dan linimasa.",
+      "ask": { "ADMIN_EMAIL": "Alamat email admin", "SITE_NAME": "Nama situs", "LANGUAGE": "Bahasa, misalnya en-US atau id-ID", "TIMEZONE": "Zona waktu" }
+    }
+  }
+}

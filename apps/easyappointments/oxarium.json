@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Easy!Appointments",
+  "description": "Customers book an appointment with you on a page.",
+  "category": "business",
+  "tags": ["appointments", "booking", "calendar"],
+  "website": "https://easyappointments.org",
+  "docs": "https://easyappointments.org/docs.html",
+  "source": "https://github.com/alextselegidis/easyappointments",
+  "memory": 200,
+  "web": [{ "service": "easyappointments", "port": 80 }],
+  "values": {
+    "DB_PASSWORD": { "generate": "password" },
+    "PUBLIC_URL": { "value": "${url}" },
+    "LANGUAGE": { "ask": "Language, for example english or german" }
+  },
+  "login": { "note": "The first visitor creates the admin account. Open the app right after the install." },
+  "translations": {
+    "id": {
+      "description": "Pelanggan memesan janji temu dengan Anda lewat satu halaman.",
+      "note": "Pengunjung pertama membuat akun admin. Buka aplikasinya begitu selesai dipasang.",
+      "ask": { "LANGUAGE": "Bahasa, misalnya english atau german" }
+    }
+  }
+}
