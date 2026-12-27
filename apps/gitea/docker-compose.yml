@@ -10,6 +10,7 @@ services:
       GITEA__database__PASSWD: ${DB_PASSWORD}
       GITEA__server__ROOT_URL: ${PUBLIC_URL}/
       GITEA__server__DISABLE_SSH: "true"
+      GITEA__service__DISABLE_REGISTRATION: ${DISABLE_REGISTRATION:-false}
       GITEA__security__INSTALL_LOCK: "true"
       GITEA__security__SECRET_KEY: ${SECRET_KEY}
     volumes:
