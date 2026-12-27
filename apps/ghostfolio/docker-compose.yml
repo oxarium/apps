@@ -4,7 +4,7 @@ services:
     restart: always
     init: true
     environment:
-      DATABASE_URL: postgresql://ghostfolio:${DB_PASSWORD}@db:5432/ghostfolio?connect_timeout=300&sslmode=prefer
+      DATABASE_URL: postgresql://ghostfolio:${DB_PASSWORD}@db:5432/ghostfolio
       REDIS_HOST: redis
       REDIS_PORT: "6379"
       ACCESS_TOKEN_SALT: ${ACCESS_TOKEN_SALT}
