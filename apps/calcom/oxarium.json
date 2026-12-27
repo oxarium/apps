@@ -7,22 +7,22 @@
   "website": "https://cal.com",
   "docs": "https://cal.com/docs",
   "source": "https://github.com/calcom/cal.com",
-  "memory": 1500,
+  "memory": 1050,
   "web": [{ "service": "calcom", "port": 3000 }],
   "managed": { "db": "postgres" },
   "values": {
     "DB_PASSWORD": { "generate": "password" },
     "SECRET_KEY": { "generate": "hex" },
     "ENCRYPTION_KEY": { "generate": "password" },
-    "PUBLIC_URL": { "value": "${url}" },
-    "MAIL_FROM": { "ask": "Sender of e-mails", "type": "email" }
+    "PUBLIC_URL": { "value": "${url}" }
   },
-  "login": { "note": "The first visitor creates the admin account. Open the app right after the install." },
+  "login": {
+    "note": "The first visitor creates the admin account. Then switch on disable-signup under Settings, Admin, Features so that nobody else can sign up."
+  },
   "translations": {
     "id": {
       "description": "Biarkan orang memesan waktu di kalender Anda.",
-      "note": "Pengunjung pertama membuat akun admin. Buka aplikasinya begitu selesai dipasang.",
-      "ask": { "MAIL_FROM": "Pengirim email" }
+      "note": "Pengunjung pertama membuat akun admin. Lalu nyalakan disable-signup di Settings, Admin, Features supaya orang lain tidak bisa mendaftar."
     }
   }
 }

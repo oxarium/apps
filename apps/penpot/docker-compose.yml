@@ -3,7 +3,7 @@ services:
     image: penpotapp/frontend:2.20.0
     restart: always
     environment:
-      PENPOT_FLAGS: disable-email-verification ${REGISTRATION:-enable-registration}
+      PENPOT_FLAGS: disable-email-verification disable-admin-console ${REGISTRATION:-enable-registration}
       PENPOT_PUBLIC_URI: ${PUBLIC_URL}
       PENPOT_BACKEND_URI: http://backend:6060
       PENPOT_EXPORTER_URI: http://exporter:6061
@@ -17,7 +17,7 @@ services:
     image: penpotapp/backend:2.20.0
     restart: always
     environment:
-      PENPOT_FLAGS: disable-email-verification ${REGISTRATION:-enable-registration}
+      PENPOT_FLAGS: disable-email-verification disable-admin-console ${REGISTRATION:-enable-registration}
       PENPOT_PUBLIC_URI: ${PUBLIC_URL}
       PENPOT_SECRET_KEY: ${SECRET_KEY}
       PENPOT_DATABASE_URI: postgresql://db/penpot
