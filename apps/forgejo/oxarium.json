@@ -7,7 +7,7 @@
   "website": "https://forgejo.org",
   "docs": "https://forgejo.org/docs/",
   "source": "https://codeberg.org/forgejo/forgejo",
-  "memory": 200,
+  "memory": 290,
   "web": [{ "service": "forgejo", "port": 3000 }],
   "managed": { "db": "postgres" },
   "values": {

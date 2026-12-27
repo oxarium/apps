@@ -7,7 +7,7 @@
   "website": "https://n8n.io",
   "docs": "https://docs.n8n.io",
   "source": "https://github.com/n8n-io/n8n",
-  "memory": 510,
+  "memory": 620,
   "web": [{ "service": "n8n", "port": 5678 }],
   "managed": { "db": "postgres" },
   "values": {

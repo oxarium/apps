@@ -7,7 +7,7 @@
   "website": "https://privatebin.info",
   "docs": "https://github.com/PrivateBin/PrivateBin/wiki",
   "source": "https://github.com/PrivateBin/PrivateBin",
-  "memory": 40,
+  "memory": 60,
   "web": [{ "service": "privatebin", "port": 8080 }],
   "translations": {
     "id": {
