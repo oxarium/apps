@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "File Browser",
+  "description": "Upload, sort and share files in the browser.",
+  "category": "files",
+  "tags": ["file manager", "upload", "sharing"],
+  "website": "https://filebrowser.org",
+  "docs": "https://filebrowser.org/",
+  "source": "https://github.com/filebrowser/filebrowser",
+  "memory": 30,
+  "web": [{ "service": "filebrowser", "port": 80 }],
+  "values": {
+    "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
+    "ADMIN_USER": { "ask": "Admin user name" }
+  },
+  "login": { "user": "${ADMIN_USER}", "password": "${ADMIN_PASSWORD}" },
+  "translations": {
+    "id": {
+      "description": "Unggah, rapikan, dan bagikan berkas lewat browser.",
+      "ask": { "ADMIN_USER": "Nama pengguna admin" }
+    }
+  }
+}
