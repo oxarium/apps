@@ -1,0 +1,31 @@
+services:
+  docuseal:
+    image: docuseal/docuseal:3.4.4
+    restart: always
+    environment:
+      DATABASE_URL: postgresql://docuseal:${DB_PASSWORD}@db:5432/docuseal
+      SECRET_KEY_BASE: ${SECRET_KEY}
+    volumes:
+      - data:/data/docuseal
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:18.7-alpine
+    restart: always
+    environment:
+      POSTGRES_DB: docuseal
+      POSTGRES_USER: docuseal
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U docuseal -d docuseal"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  data:
+  db:
