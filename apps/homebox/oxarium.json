@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Homebox",
+  "description": "Keep track of what you own and where it is.",
+  "category": "other",
+  "tags": ["inventory", "home", "warranty"],
+  "website": "https://homebox.software",
+  "docs": "https://homebox.software/en/quick-start/",
+  "source": "https://github.com/sysadminsmedia/homebox",
+  "memory": 60,
+  "web": [{ "service": "homebox", "port": 7745 }],
+  "values": {
+    "API_KEY_PEPPER": { "generate": "hex" },
+    "DOMAIN": { "value": "${host}" },
+    "ALLOW_REGISTRATION": { "ask": "Everybody may sign up", "type": "choice", "choices": ["true", "false"] }
+  },
+  "login": {
+    "note": "Create your account, then set ALLOW_REGISTRATION to false so that nobody else can."
+  },
+  "translations": {
+    "id": {
+      "description": "Catat barang milik Anda dan di mana letaknya.",
+      "note": "Buat akun Anda, lalu isi ALLOW_REGISTRATION dengan false supaya orang lain tidak bisa mendaftar.",
+      "ask": { "ALLOW_REGISTRATION": "Semua orang boleh mendaftar" }
+    }
+  }
+}
