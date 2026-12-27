@@ -10,7 +10,7 @@ services:
       MB_DB_USER: metabase
       MB_DB_PASS: ${DB_PASSWORD}
       MB_ENCRYPTION_SECRET_KEY: ${SECRET_KEY}
-      JAVA_TOOL_OPTIONS: "${JAVA_OPTIONS:--Xmx1g -XX:+UseSerialGC}"
+      JAVA_TOOL_OPTIONS: ${JAVA_OPTIONS:--Xmx1g}
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS http://localhost:3000/api/health"]
       interval: 10s
