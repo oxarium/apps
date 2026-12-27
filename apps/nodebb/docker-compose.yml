@@ -1,0 +1,46 @@
+services:
+  nodebb:
+    image: ghcr.io/nodebb/nodebb:4.17.3
+    restart: always
+    environment:
+      # The first start sets the forum up and ends; the next one serves it.
+      NODEBB_INIT_VERB: setup
+      NODEBB_URL: ${PUBLIC_URL}
+      NODEBB_PORT: "4567"
+      NODEBB_ADMIN_USERNAME: ${ADMIN_USER:-admin}
+      NODEBB_ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      NODEBB_ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@example.com}
+      NODEBB_DB: postgres
+      NODEBB_DB_HOST: db
+      NODEBB_DB_PORT: "5432"
+      NODEBB_DB_USER: nodebb
+      NODEBB_DB_PASSWORD: ${DB_PASSWORD}
+      NODEBB_DB_NAME: nodebb
+    volumes:
+      - config:/opt/config
+      - build:/usr/src/app/build
+      - uploads:/usr/src/app/public/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:18.7-alpine
+    restart: always
+    environment:
+      POSTGRES_DB: nodebb
+      POSTGRES_USER: nodebb
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nodebb -d nodebb"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  config:
+  build:
+  uploads:
+  db:

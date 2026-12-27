@@ -1,0 +1,22 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Matomo",
+  "description": "Web statistics that stay on your own server.",
+  "category": "analytics",
+  "tags": ["statistics", "privacy"],
+  "website": "https://matomo.org",
+  "docs": "https://matomo.org/guides/",
+  "source": "https://github.com/matomo-org/matomo",
+  "memory": 350,
+  "web": [{ "service": "matomo", "port": 80 }],
+  "values": {
+    "DB_PASSWORD": { "generate": "password" }
+  },
+  "login": { "note": "The first visitor creates the admin account. Open the app right after the install." },
+  "translations": {
+    "id": {
+      "description": "Statistik web yang tetap di server Anda sendiri.",
+      "note": "Pengunjung pertama membuat akun admin. Buka aplikasinya begitu selesai dipasang."
+    }
+  }
+}

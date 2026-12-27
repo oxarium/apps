@@ -1,0 +1,64 @@
+services:
+  affine:
+    image: ghcr.io/toeverything/affine:0.27.5
+    restart: always
+    environment: &environment
+      DEPLOYMENT_TYPE: selfhosted
+      AFFINE_SERVER_EXTERNAL_URL: ${PUBLIC_URL}
+      AFFINE_INDEXER_ENABLED: "false"
+      DATABASE_URL: postgresql://affine:${DB_PASSWORD}@db:5432/affine
+      REDIS_SERVER_HOST: redis
+    volumes: &files
+      - storage:/root/.affine/storage
+      - config:/root/.affine/config
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      migration:
+        condition: service_completed_successfully
+
+  migration:
+    image: ghcr.io/toeverything/affine:0.27.5
+    restart: "no"
+    command: ["node", "./scripts/self-host-predeploy.js"]
+    environment: *environment
+    volumes: *files
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  db:
+    image: pgvector/pgvector:1.0.0-pg18
+    restart: always
+    environment:
+      POSTGRES_DB: affine
+      POSTGRES_USER: affine
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U affine -d affine"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:8.12.2-alpine
+    restart: always
+    volumes:
+      - redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  storage:
+  config:
+  db:
+  redis:

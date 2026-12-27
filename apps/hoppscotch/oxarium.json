@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Hoppscotch",
+  "description": "Send requests to any API and look at the answers.",
+  "category": "development",
+  "tags": ["api", "http", "graphql"],
+  "website": "https://hoppscotch.com",
+  "docs": "https://docs.hoppscotch.io",
+  "source": "https://github.com/hoppscotch/hoppscotch",
+  "memory": 700,
+  "web": [{ "service": "hoppscotch", "port": 80 }],
+  "managed": { "db": "postgres" },
+  "values": {
+    "DB_PASSWORD": { "generate": "password" },
+    "ENCRYPTION_KEY": { "generate": "password" },
+    "PUBLIC_URL": { "value": "${url}" },
+    "DOMAIN": { "value": "${host}" }
+  },
+  "login": {
+    "note": "It works without an account. For teams, open /admin right after the install and connect your mail server or GitHub."
+  },
+  "translations": {
+    "id": {
+      "description": "Kirim permintaan ke API mana pun dan lihat jawabannya.",
+      "note": "Bisa dipakai tanpa akun. Untuk tim, buka /admin begitu selesai dipasang dan hubungkan server email atau GitHub."
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Joplin Server",
+  "description": "Syncs Joplin notes between your devices.",
+  "category": "documents",
+  "tags": ["notes", "sync"],
+  "website": "https://joplinapp.org",
+  "docs": "https://joplinapp.org/help/",
+  "source": "https://github.com/laurent22/joplin",
+  "memory": 300,
+  "web": [{ "service": "joplin", "port": 22300 }],
+  "managed": { "db": "postgres" },
+  "values": {
+    "DB_PASSWORD": { "generate": "password" },
+    "PUBLIC_URL": { "value": "${url}" }
+  },
+  "login": {
+    "user": "admin@localhost",
+    "password": "admin",
+    "note": "Everybody knows this password. Change it right after the first sign-in."
+  },
+  "translations": {
+    "id": {
+      "description": "Menyinkronkan catatan Joplin di semua perangkat Anda.",
+      "note": "Semua orang tahu kata sandi ini. Ganti begitu Anda masuk pertama kali."
+    }
+  }
+}

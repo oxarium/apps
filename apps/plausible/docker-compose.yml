@@ -1,0 +1,93 @@
+services:
+  plausible:
+    image: ghcr.io/plausible/community-edition:v3.2.2
+    restart: always
+    command: ["sh", "-c", "/entrypoint.sh db migrate && exec /entrypoint.sh run"]
+    environment:
+      BASE_URL: ${PUBLIC_URL}
+      SECRET_KEY_BASE: ${SECRET_KEY}
+      TOTP_VAULT_KEY: ${TOTP_KEY}
+      DATABASE_URL: postgres://plausible:${DB_PASSWORD}@db:5432/plausible
+      CLICKHOUSE_DATABASE_URL: http://plausible:${EVENTS_PASSWORD}@events:8123/plausible
+      TMPDIR: /var/lib/plausible/tmp
+    volumes:
+      - data:/var/lib/plausible
+    depends_on:
+      db:
+        condition: service_healthy
+      events:
+        condition: service_healthy
+
+  db:
+    image: postgres:18.7-alpine
+    restart: always
+    environment:
+      POSTGRES_DB: plausible
+      POSTGRES_USER: plausible
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U plausible -d plausible"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  events:
+    image: clickhouse/clickhouse-server:24.12.6.70-alpine
+    restart: always
+    environment:
+      CLICKHOUSE_DB: plausible
+      CLICKHOUSE_USER: plausible
+      CLICKHOUSE_PASSWORD: ${EVENTS_PASSWORD}
+    volumes:
+      - events:/var/lib/clickhouse
+    configs:
+      - source: server
+        target: /etc/clickhouse-server/config.d/small-server.xml
+      - source: profile
+        target: /etc/clickhouse-server/users.d/small-server.xml
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1:8123/ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+
+configs:
+  # Few logs, IPv4 only and small caches: otherwise it plans for a large server.
+  server:
+    content: |
+      <clickhouse>
+        <listen_host>0.0.0.0</listen_host>
+        <logger>
+          <level>warning</level>
+          <console>true</console>
+        </logger>
+        <mark_cache_size>268435456</mark_cache_size>
+        <metric_log remove="remove"/>
+        <asynchronous_metric_log remove="remove"/>
+        <query_log remove="remove"/>
+        <query_thread_log remove="remove"/>
+        <text_log remove="remove"/>
+        <trace_log remove="remove"/>
+        <session_log remove="remove"/>
+        <part_log remove="remove"/>
+      </clickhouse>
+  profile:
+    content: |
+      <clickhouse>
+        <profiles>
+          <default>
+            <max_threads>1</max_threads>
+            <max_block_size>8192</max_block_size>
+            <max_download_threads>1</max_download_threads>
+            <input_format_parallel_parsing>0</input_format_parallel_parsing>
+            <output_format_parallel_formatting>0</output_format_parallel_formatting>
+          </default>
+        </profiles>
+      </clickhouse>
+
+volumes:
+  data:
+  db:
+  events:

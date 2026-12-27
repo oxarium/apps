@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "GlitchTip",
+  "description": "Collects the errors of your apps, works with Sentry SDKs.",
+  "category": "monitoring",
+  "tags": ["errors", "sentry", "uptime"],
+  "website": "https://glitchtip.com",
+  "docs": "https://glitchtip.com/documentation",
+  "source": "https://gitlab.com/glitchtip/glitchtip-backend",
+  "memory": 500,
+  "web": [{ "service": "glitchtip", "port": 8000 }],
+  "values": {
+    "DB_PASSWORD": { "generate": "password" },
+    "SECRET_KEY": { "generate": "hex" },
+    "PUBLIC_URL": { "value": "${url}" },
+    "ENABLE_REGISTRATION": { "ask": "Everybody may sign up", "type": "choice", "choices": ["False", "True"] },
+    "MAIL_FROM": { "ask": "Sender of e-mails", "type": "email" }
+  },
+  "login": { "note": "The first visitor creates the admin account. Open the app right after the install." },
+  "translations": {
+    "id": {
+      "description": "Mengumpulkan error aplikasi Anda lewat SDK Sentry.",
+      "note": "Pengunjung pertama membuat akun admin. Buka aplikasinya begitu selesai dipasang.",
+      "ask": { "ENABLE_REGISTRATION": "Semua orang boleh mendaftar", "MAIL_FROM": "Pengirim email" }
+    }
+  }
+}
