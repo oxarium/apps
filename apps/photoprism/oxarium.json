@@ -23,7 +23,7 @@
   "translations": {
     "id": {
       "description": "Menata dan mencari foto menurut tempat, wajah, dan isi.",
-      "note": "Pembuatnya menyarankan server dengan RAM minimal 3 GB: menata foto baru butuh jauh lebih banyak daripada saat diam.",
+      "note": "Pembuatnya menyarankan server dengan RAM minimal 3 GB: memproses foto baru butuh memori jauh lebih banyak daripada saat aplikasinya diam.",
       "ask": { "ADMIN_USER": "Nama pengguna admin" }
     }
   }
