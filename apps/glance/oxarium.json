@@ -7,7 +7,7 @@
   "website": "https://github.com/glanceapp/glance",
   "docs": "https://github.com/glanceapp/glance/blob/main/docs/configuration.md",
   "source": "https://github.com/glanceapp/glance",
-  "memory": 30,
+  "memory": 40,
   "web": [{ "service": "glance", "port": 8080 }],
   "values": {
     "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
@@ -16,12 +16,12 @@
   "login": {
     "user": "admin",
     "password": "${ADMIN_PASSWORD}",
-    "note": "What the page shows stands in one file. Change it in the app's Terminal with: vi config/glance.yml"
+    "note": "What the page shows stands in one file. Change it in the app's Terminal with: vi /app/config/glance.yml"
   },
   "translations": {
     "id": {
       "description": "Feed, berita, dan tautan di satu halaman milik Anda.",
-      "note": "Isi halamannya ada di satu berkas. Ubah lewat Terminal aplikasi dengan: vi config/glance.yml"
+      "note": "Isi halamannya ada di satu berkas. Ubah lewat Terminal aplikasi dengan: vi /app/config/glance.yml"
     }
   }
 }
