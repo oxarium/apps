@@ -9,6 +9,7 @@
   "source": "https://github.com/meilisearch/meilisearch",
   "memory": 1640,
   "web": [{ "service": "meilisearch", "port": 7700 }],
+  "gives": { "MEILISEARCH_HOST": "http://${name}:7700", "MEILISEARCH_KEY": "${MASTER_KEY}" },
   "values": {
     "MASTER_KEY": { "generate": "password", "length": 48 }
   },
