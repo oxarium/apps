@@ -67,7 +67,7 @@ configs:
       $$loader = require 'autoload.php';
       require_once 'core/includes/install.core.inc';
       $$driver = 'Drupal\\pgsql\\Driver\\Database\\pgsql';
-      install_drupal($$loader, [
+      $$answers = [
         'interactive' => FALSE,
         'site_path' => $$site,
         'parameters' => ['profile' => 'standard', 'langcode' => 'en'],
@@ -95,7 +95,12 @@ configs:
             'enable_update_status_emails' => NULL,
           ],
         ],
-      ]);
+      ];
+      try {
+        install_drupal($$loader, $$answers);
+      }
+      catch (\Drupal\Core\Installer\Exception\AlreadyInstalledException) {
+      }
       touch("$$site/files/.installed");
       echo "Drupal is installed.\n";
 
