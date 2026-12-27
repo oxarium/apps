@@ -9,6 +9,8 @@ services:
       database__connection__user: ghost
       database__connection__password: ${DB_PASSWORD}
       database__connection__database: ghost
+      # Otherwise every new browser needs a code from an e-mail, and mail is not set up here.
+      security__staffDeviceVerification: "false"
     volumes:
       - content:/var/lib/ghost/content
     depends_on:
