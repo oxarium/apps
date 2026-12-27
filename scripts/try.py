@@ -3,8 +3,9 @@
 
 Every ${NAME} gets a value the way an install fills it. The app is started, its pages have to answer, it is replaced by new
 containers on the same volumes, and its pages have to answer again. No password that was made for it may stand in a log. Then every
-container has to stay up for a while, and the app may not take clearly more memory than its oxarium.json says. What it wrote outside
-its volumes is listed: that is gone with every new container. At the end it is removed with its volumes, unless --keep.
+container has to stay up for a while, and the app may not take clearly more memory than its oxarium.json says: each container sees as
+much of it as a small server has. What it wrote outside its volumes is listed: that is gone with every new container. At the end it is
+removed with its volumes, unless --keep.
 """
 import argparse, collections, html, json, os, pathlib, re, subprocess, sys, tempfile, time, urllib.error, urllib.request
 
@@ -13,6 +14,7 @@ from common import APPS, compose_of, fill, placeholders, settings_of, slugs
 PATIENCE_S = 300
 WATCHED_S = 30  # after its pages answer
 MEMORY_MARGIN = 1.1  # a start is never twice the same
+SMALL_SERVER = "4g"  # Java and others take a part of the memory that they see, however much that is
 # What a program may lose with its container.
 FLEETING = re.compile(r"^/(tmp|run|var/(run|tmp|cache|log|lock)|dev|proc|sys|etc/(hosts|hostname|resolv\.conf|mtab))(/|$)|/(\.cache|\.npm|__pycache__)(/|$)")
 
@@ -145,6 +147,8 @@ def main():
         override["services"].setdefault(service, {"ports": []})["ports"].append(f"127.0.0.1:{port}:{entry['port']}")
         for name in [f".{service}"] + ([""] if i == 0 else []):
             addresses["url" + name], addresses["host" + name] = base, f"localhost:{port}"
+    for service in compose_file["services"]:
+        override["services"].setdefault(service, {})["mem_limit"] = SMALL_SERVER
 
     with tempfile.TemporaryDirectory() as folder:
         folder = pathlib.Path(folder)
