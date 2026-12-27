@@ -55,9 +55,11 @@ services:
 
 configs:
   # Few logs, IPv4 only and small caches: otherwise it plans for a large server.
+  # It compares its program in memory with a checksum. Inside gVisor the two differ, and it would stop.
   server:
     content: |
       <clickhouse>
+        <skip_binary_checksum_checks>1</skip_binary_checksum_checks>
         <listen_host>0.0.0.0</listen_host>
         <logger>
           <level>warning</level>

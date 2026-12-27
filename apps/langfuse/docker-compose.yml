@@ -117,6 +117,9 @@ services:
       CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD}
     volumes:
       - clickhouse:/var/lib/clickhouse
+    configs:
+      - source: clickhouse
+        target: /etc/clickhouse-server/config.d/server.xml
     healthcheck:
       test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1:8123/ping"]
       interval: 5s
@@ -146,6 +149,18 @@ services:
       S3_BUCKET: langfuse
     volumes:
       - storage:/data
+
+configs:
+  # ClickHouse compares its program in memory with a checksum. Inside gVisor the two differ, and it would stop.
+  clickhouse:
+    content: |
+      <clickhouse>
+        <skip_binary_checksum_checks>1</skip_binary_checksum_checks>
+        <logger>
+          <level>warning</level>
+          <console>true</console>
+        </logger>
+      </clickhouse>
 
 volumes:
   db:
