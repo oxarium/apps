@@ -1,0 +1,13 @@
+services:
+  wallos:
+    image: bellamy/wallos:6.2.1
+    restart: always
+    environment:
+      TZ: ${TIMEZONE:-UTC}
+    volumes:
+      - db:/var/www/html/db
+      - logos:/var/www/html/images/uploads/logos
+
+volumes:
+  db:
+  logos:
