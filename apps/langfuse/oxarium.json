@@ -1,0 +1,33 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Langfuse",
+  "description": "Traces, tests and costs of your LLM apps.",
+  "category": "ai",
+  "tags": ["llm", "tracing", "evaluation"],
+  "website": "https://langfuse.com",
+  "docs": "https://langfuse.com/docs",
+  "source": "https://github.com/langfuse/langfuse",
+  "memory": 2500,
+  "web": [{ "service": "langfuse", "port": 3000 }, { "service": "storage", "port": 8333 }],
+  "managed": { "db": "postgres" },
+  "values": {
+    "DB_PASSWORD": { "generate": "password" },
+    "CLICKHOUSE_PASSWORD": { "generate": "password" },
+    "REDIS_PASSWORD": { "generate": "password" },
+    "STORAGE_KEY": { "generate": "password" },
+    "SECRET_KEY": { "generate": "hex" },
+    "SALT": { "generate": "hex" },
+    "ENCRYPTION_KEY": { "generate": "hex" },
+    "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
+    "PUBLIC_URL": { "value": "${url}" },
+    "STORAGE_URL": { "value": "${url.storage}" },
+    "ADMIN_EMAIL": { "ask": "Admin e-mail address", "type": "email" }
+  },
+  "login": { "user": "${ADMIN_EMAIL}", "password": "${ADMIN_PASSWORD}" },
+  "translations": {
+    "id": {
+      "description": "Jejak, uji, dan biaya aplikasi LLM Anda.",
+      "ask": { "ADMIN_EMAIL": "Alamat email admin" }
+    }
+  }
+}
