@@ -3,7 +3,10 @@
 The apps themselves, their names and their logos belong to their makers.
 
 - Logos: files from [homarr-labs/dashboard-icons](https://github.com/homarr-labs/dashboard-icons), Apache-2.0.
-- Compose files: we compared ours with those of [Dokploy/templates](https://github.com/Dokploy/templates), and parts of some come from there, under this licence:
+- Compose files: we compared ours with those of two other projects, and parts of some come from there, changed by us:
+  - [coollabsio/coolify](https://github.com/coollabsio/coolify), `templates/compose`, Copyright 2025 Andras Bacsai, Apache-2.0, the licence of this
+    repository too ([LICENSE](LICENSE)).
+  - [Dokploy/templates](https://github.com/Dokploy/templates), under this licence:
 
 ```
 MIT License

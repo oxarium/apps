@@ -3,8 +3,6 @@
 Apps for [Oxarium](https://github.com/oxarium/oxarium), installed with one click. Each one is a plain `docker-compose.yml` with a small
 `oxarium.json` beside it, and everybody can add theirs.
 
-> **Not in a release yet.** The app store comes with the version after 0.1.0. Until then every app here starts with plain Docker Compose.
-
 <!-- apps -->
 
 | | App | |
