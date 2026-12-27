@@ -83,13 +83,13 @@ People should be able to install the app without typing anything. So every `${NA
 A cache or a database is of use next to somebody's own code. An entry with `gives` can be added to a project, and the project's services then have these variables:
 
 ```json
-"oxarium": "0.3.0",
+"oxarium": "0.2.0",
 "gives": { "REDIS_URL": "redis://default:${REDIS_PASSWORD}@${name}:6379" }
 ```
 
 - `${NAME}` is one of the values, `${name}` the host of the first service there, and `${name.worker}` that of the service `worker`.
 - Take the names that libraries look for by themselves. Whoever adds it can change them.
-- It needs no `web`. Without one it needs `"oxarium": "0.3.0"`, the first version that can add something to a project, and a `healthcheck` on its first service.
+- It needs no `web`. Without one it needs `"oxarium": "0.2.0"`, the first version that can add something to a project, and a `healthcheck` on its first service.
 - With both, `web` and `gives`, it can be installed alone or added to a project.
 
 ### managed

@@ -8,7 +8,7 @@
   "docs": "https://www.mongodb.com/docs/manual/",
   "source": "https://github.com/mongodb/mongo",
   "memory": 200,
-  "oxarium": "0.3.0",
+  "oxarium": "0.2.0",
   "gives": { "MONGODB_URI": "mongodb://app:${MONGODB_PASSWORD}@${name}:27017/app?authSource=admin" },
   "values": {
     "MONGODB_PASSWORD": { "generate": "password" },

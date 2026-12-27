@@ -32,7 +32,7 @@ REFUSED = {
 # The dashboard shows an app under its folder's name, beside these pages of its own.
 RESERVED = {"compose", "database"}
 # The first version that can add something to a project, and so the first that knows an entry without a page.
-ADDS = (0, 3, 0)
+ADDS = (0, 2, 0)
 # What every container may do anyway.
 CAPABILITIES = {"AUDIT_WRITE", "CHOWN", "DAC_OVERRIDE", "FOWNER", "FSETID", "KILL", "MKNOD", "NET_BIND_SERVICE", "SETFCAP", "SETGID", "SETPCAP", "SETUID", "SYS_CHROOT"}
 ACTIVE_SVG = re.compile(r"<\s*(script|foreignObject|iframe|image|use)\b|\son[a-z]+\s*=|javascript:|(?:href|src)\s*=\s*[\"'](?!#)|@import|url\(\s*[\"']?(?!#)", re.I)

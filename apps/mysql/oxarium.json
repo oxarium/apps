@@ -8,7 +8,7 @@
   "docs": "https://dev.mysql.com/doc/refman/8.4/en/",
   "source": "https://github.com/mysql/mysql-server",
   "memory": 250,
-  "oxarium": "0.3.0",
+  "oxarium": "0.2.0",
   "gives": {
     "MYSQL_URL": "mysql://app:${MYSQL_PASSWORD}@${name}:3306/app",
     "MYSQL_HOST": "${name}",

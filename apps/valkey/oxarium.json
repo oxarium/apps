@@ -8,7 +8,7 @@
   "docs": "https://valkey.io/docs/",
   "source": "https://github.com/valkey-io/valkey",
   "memory": 12,
-  "oxarium": "0.3.0",
+  "oxarium": "0.2.0",
   "gives": { "REDIS_URL": "redis://default:${VALKEY_PASSWORD}@${name}:6379" },
   "values": {
     "VALKEY_PASSWORD": { "generate": "password" },

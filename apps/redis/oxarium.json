@@ -8,7 +8,7 @@
   "docs": "https://redis.io/docs/latest/",
   "source": "https://github.com/redis/redis",
   "memory": 20,
-  "oxarium": "0.3.0",
+  "oxarium": "0.2.0",
   "gives": { "REDIS_URL": "redis://default:${REDIS_PASSWORD}@${name}:6379" },
   "values": {
     "REDIS_PASSWORD": { "generate": "password" },
