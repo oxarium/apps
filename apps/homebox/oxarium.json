@@ -7,7 +7,7 @@
   "website": "https://homebox.software",
   "docs": "https://homebox.software/en/quick-start/",
   "source": "https://github.com/sysadminsmedia/homebox",
-  "memory": 60,
+  "memory": 50,
   "web": [{ "service": "homebox", "port": 7745 }],
   "values": {
     "API_KEY_PEPPER": { "generate": "hex" },
