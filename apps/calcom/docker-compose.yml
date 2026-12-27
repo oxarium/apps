@@ -1,0 +1,37 @@
+services:
+  calcom:
+    image: calcom/cal.com:v6.2.0
+    restart: always
+    environment:
+      NEXT_PUBLIC_WEBAPP_URL: ${PUBLIC_URL}
+      NEXT_PUBLIC_WEBSITE_URL: ${PUBLIC_URL}
+      NEXTAUTH_URL: ${PUBLIC_URL}/api/auth
+      NEXTAUTH_SECRET: ${SECRET_KEY}
+      CALENDSO_ENCRYPTION_KEY: ${ENCRYPTION_KEY}
+      DATABASE_HOST: db:5432
+      DATABASE_URL: postgresql://calcom:${DB_PASSWORD}@db:5432/calcom
+      DATABASE_DIRECT_URL: postgresql://calcom:${DB_PASSWORD}@db:5432/calcom
+      NEXT_PUBLIC_LICENSE_CONSENT: agree
+      CALCOM_TELEMETRY_DISABLED: "1"
+      EMAIL_FROM: ${MAIL_FROM:-calendar@example.com}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:18.7-alpine
+    restart: always
+    environment:
+      POSTGRES_DB: calcom
+      POSTGRES_USER: calcom
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U calcom -d calcom"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  db:
