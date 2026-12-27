@@ -7,7 +7,7 @@
   "website": "https://linkding.link",
   "docs": "https://linkding.link/installation/",
   "source": "https://github.com/sissbruecker/linkding",
-  "memory": 250,
+  "memory": 330,
   "web": [{ "service": "linkding", "port": 9090 }],
   "values": {
     "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
