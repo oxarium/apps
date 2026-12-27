@@ -3,9 +3,10 @@ services:
     image: ghcr.io/twin/gatus:v5.38.0
     restart: always
     environment:
-      GATUS_CONFIG_PATH: /config/config.yaml
+      # Not in /config: the image has an example of its own there, and a new disk takes it over.
+      GATUS_CONFIG_PATH: /settings/config.yaml
     volumes:
-      - config:/config
+      - config:/settings
       - data:/data
     depends_on:
       first-config:
@@ -71,7 +72,7 @@ configs:
       }
       :8080 {
         basic_auth {
-          {$$GATE_USER} {$$GATE_HASH}
+          "{$$GATE_USER}" "{$$GATE_HASH}"
         }
         reverse_proxy {$$APP} {
           header_up -Authorization

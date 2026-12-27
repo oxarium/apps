@@ -7,7 +7,7 @@
   "website": "https://gatus.io",
   "docs": "https://github.com/TwiN/gatus#readme",
   "source": "https://github.com/TwiN/gatus",
-  "memory": 60,
+  "memory": 80,
   "web": [{ "service": "gate", "port": 8080 }],
   "values": {
     "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
