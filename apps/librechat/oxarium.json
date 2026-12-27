@@ -14,7 +14,6 @@
     "CREDS_IV": { "generate": "hex", "length": 32 },
     "JWT_SECRET": { "generate": "hex" },
     "JWT_REFRESH_SECRET": { "generate": "hex" },
-    "SEARCH_KEY": { "generate": "hex" },
     "PUBLIC_URL": { "value": "${url}" },
     "ALLOW_REGISTRATION": { "ask": "Everybody may sign up", "type": "choice", "choices": ["true", "false"] }
   },
