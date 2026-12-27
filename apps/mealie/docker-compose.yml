@@ -2,7 +2,21 @@ services:
   mealie:
     image: ghcr.io/mealie-recipes/mealie:v3.33.0
     restart: always
+    # Everybody knows the password of Mealie's first account. The first start changes it before the page opens.
+    entrypoint:
+      - /bin/bash
+      - -c
+      - |
+        set -e
+        if [ ! -e /app/data/.own-password ]; then
+          cd /app
+          python -m mealie.db.init_db
+          printf '%s\n' changeme@example.com "$$ADMIN_PASSWORD" "$$ADMIN_PASSWORD" "" | python -m mealie.scripts.change_password
+          touch /app/data/.own-password
+        fi
+        exec /app/run.sh
     environment:
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
       BASE_URL: ${PUBLIC_URL}
       ALLOW_SIGNUP: "false"
       TZ: ${TIMEZONE:-UTC}
