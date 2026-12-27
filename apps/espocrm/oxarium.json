@@ -15,7 +15,7 @@
     "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
     "PUBLIC_URL": { "value": "${url}" },
     "ADMIN_USER": { "ask": "Admin user name" },
-    "LANGUAGE": { "ask": "Language, such as en_US or id_ID" },
+    "LANGUAGE": { "ask": "Language, for example en_US or id_ID" },
     "TIMEZONE": { "ask": "Time zone" },
     "CURRENCY": { "ask": "Currency" }
   },

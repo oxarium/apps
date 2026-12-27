@@ -1,27 +1,25 @@
 {
   "$schema": "../../schema/oxarium.schema.json",
   "name": "Meilisearch",
-  "description": "Search for your app that forgives typing mistakes.",
+  "description": "Fast search for your own apps and sites.",
   "category": "database",
-  "tags": ["search", "laravel", "full text"],
+  "tags": ["search", "full text", "api"],
   "website": "https://www.meilisearch.com",
   "docs": "https://www.meilisearch.com/docs",
   "source": "https://github.com/meilisearch/meilisearch",
-  "memory": 60,
-  "oxarium": "0.3.0",
-  "gives": { "MEILISEARCH_HOST": "http://${name}:7700", "MEILISEARCH_KEY": "${MEILISEARCH_KEY}" },
+  "memory": 1640,
+  "web": [{ "service": "meilisearch", "port": 7700 }],
   "values": {
-    "MEILISEARCH_KEY": { "generate": "password", "length": 40 },
-    "INDEXING_MEMORY": {
-      "ask": "Memory while it takes in documents, at most",
-      "type": "choice",
-      "choices": ["128MiB", "256MiB", "1GiB", "4GiB"]
-    }
+    "MASTER_KEY": { "generate": "password", "length": 48 }
+  },
+  "login": {
+    "password": "${MASTER_KEY}",
+    "note": "The password is the master key: the page asks for it, and with it you make a key for each of your apps."
   },
   "translations": {
     "id": {
-      "description": "Pencarian untuk aplikasi Anda yang memaklumi salah ketik.",
-      "ask": { "INDEXING_MEMORY": "Memori saat memasukkan dokumen, paling banyak" }
+      "description": "Pencarian cepat untuk aplikasi dan situs Anda sendiri.",
+      "note": "Kata sandinya adalah master key: diminta oleh halamannya, dan dipakai untuk membuat kunci bagi tiap aplikasi Anda."
     }
   }
 }

@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "RSSHub",
+  "description": "Makes RSS feeds for sites that have none.",
+  "category": "reading",
+  "tags": ["rss", "feeds", "news"],
+  "website": "https://rsshub.app",
+  "docs": "https://docs.rsshub.app",
+  "source": "https://github.com/DIYgod/RSSHub",
+  "memory": 780,
+  "web": [{ "service": "rsshub", "port": 1200 }],
+  "values": {
+    "ACCESS_KEY": { "generate": "password" }
+  },
+  "login": {
+    "password": "${ACCESS_KEY}",
+    "note": "The password is the key of your feeds: add ?key= and the key to every feed address."
+  },
+  "translations": {
+    "id": {
+      "description": "Membuat feed RSS untuk situs yang tidak punya.",
+      "note": "Kata sandi ini adalah kunci feed Anda: tambahkan ?key= dan kuncinya di setiap alamat feed."
+    }
+  }
+}

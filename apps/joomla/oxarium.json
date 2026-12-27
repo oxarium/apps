@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Joomla",
+  "description": "Build a website and change its pages in the browser.",
+  "category": "website",
+  "tags": ["cms", "blog", "homepage"],
+  "website": "https://www.joomla.org",
+  "docs": "https://docs.joomla.org",
+  "source": "https://github.com/joomla/joomla-cms",
+  "memory": 250,
+  "web": [{ "service": "joomla", "port": 80 }],
+  "values": {
+    "DB_PASSWORD": { "generate": "password" },
+    "DB_ROOT_PASSWORD": { "generate": "password" },
+    "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
+    "ADMIN_USER": { "ask": "Admin user name" },
+    "ADMIN_EMAIL": { "ask": "Admin e-mail address", "type": "email" },
+    "SITE_NAME": { "ask": "Name of the site" }
+  },
+  "login": {
+    "user": "${ADMIN_USER}",
+    "password": "${ADMIN_PASSWORD}",
+    "note": "The site is managed at /administrator."
+  },
+  "translations": {
+    "id": {
+      "description": "Buat situs web dan ubah halamannya lewat browser.",
+      "note": "Situsnya dikelola di /administrator.",
+      "ask": { "ADMIN_USER": "Nama pengguna admin", "ADMIN_EMAIL": "Alamat email admin", "SITE_NAME": "Nama situs" }
+    }
+  }
+}

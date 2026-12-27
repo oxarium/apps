@@ -1,0 +1,40 @@
+services:
+  node-red:
+    image: nodered/node-red:5.0.12
+    restart: always
+    command: ["--settings", "/etc/node-red/settings.js"]
+    environment:
+      ADMIN_USER: ${ADMIN_USER:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      CREDENTIAL_SECRET: ${CREDENTIAL_SECRET}
+      TZ: ${TIMEZONE:-UTC}
+    volumes:
+      - data:/data
+    configs:
+      - source: settings
+        target: /etc/node-red/settings.js
+
+# Node-RED's own settings, and a sign-in for the editor: without one, every visitor could run code here.
+configs:
+  settings:
+    content: |
+      const { createHash, timingSafeEqual } = require("crypto");
+      const { ADMIN_USER, ADMIN_PASSWORD, CREDENTIAL_SECRET } = process.env;
+      if (!ADMIN_USER || !ADMIN_PASSWORD) throw new Error("ADMIN_USER and ADMIN_PASSWORD are missing");
+
+      const hash = (text) => createHash("sha256").update(String(text)).digest();
+      const right = (name, password) => name === ADMIN_USER && timingSafeEqual(hash(password), hash(ADMIN_PASSWORD));
+      const admin = { username: ADMIN_USER, permissions: "*" };
+
+      module.exports = {
+        ...require("node-red/settings.js"),
+        credentialSecret: CREDENTIAL_SECRET,
+        adminAuth: {
+          type: "credentials",
+          users: async (name) => (name === ADMIN_USER ? admin : null),
+          authenticate: async (name, password) => (right(name, password) ? admin : null),
+        },
+      };
+
+volumes:
+  data:

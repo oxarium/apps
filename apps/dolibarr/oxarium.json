@@ -7,10 +7,11 @@
   "website": "https://www.dolibarr.org",
   "docs": "https://wiki.dolibarr.org",
   "source": "https://github.com/Dolibarr/dolibarr",
-  "memory": 200,
+  "memory": 260,
   "web": [{ "service": "dolibarr", "port": 80 }],
   "values": {
     "DB_PASSWORD": { "generate": "password" },
+    "DB_ROOT_PASSWORD": { "generate": "password" },
     "SECRET_KEY": { "generate": "hex" },
     "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
     "PUBLIC_URL": { "value": "${url}" },

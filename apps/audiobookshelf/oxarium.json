@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Audiobookshelf",
+  "description": "Listen to your own audiobooks and podcasts anywhere.",
+  "category": "media",
+  "tags": ["audiobooks", "podcasts", "e-books"],
+  "website": "https://www.audiobookshelf.org",
+  "docs": "https://www.audiobookshelf.org/docs",
+  "source": "https://github.com/advplyr/audiobookshelf",
+  "memory": 170,
+  "web": [{ "service": "audiobookshelf", "port": 80 }],
+  "values": {
+    "TIMEZONE": { "ask": "Time zone" }
+  },
+  "login": {
+    "note": "The first visitor creates the admin account. Open the app right after the install, then add a library with the folder /audiobooks or /podcasts."
+  },
+  "translations": {
+    "id": {
+      "description": "Dengarkan buku audio dan podcast Anda di mana saja.",
+      "note": "Pengunjung pertama membuat akun admin. Buka aplikasinya begitu selesai dipasang, lalu buat pustaka dengan folder /audiobooks atau /podcasts.",
+      "ask": { "TIMEZONE": "Zona waktu" }
+    }
+  }
+}

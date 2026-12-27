@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Web-Check",
+  "description": "Shows what a website reveals: DNS, TLS, headers and more.",
+  "category": "monitoring",
+  "tags": ["osint", "dns", "tls"],
+  "website": "https://web-check.xyz",
+  "docs": "https://github.com/Lissy93/web-check#readme",
+  "source": "https://github.com/Lissy93/web-check",
+  "memory": 240,
+  "web": [{ "service": "gate", "port": 8080 }],
+  "values": {
+    "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
+    "ADMIN_USER": { "ask": "Admin user name" }
+  },
+  "login": {
+    "user": "${ADMIN_USER}",
+    "password": "${ADMIN_PASSWORD}",
+    "note": "Your browser asks for this sign-in before the page opens."
+  },
+  "translations": {
+    "id": {
+      "description": "Tampilkan data sebuah situs: DNS, TLS, header, dan lainnya.",
+      "note": "Browser Anda meminta login ini sebelum halamannya terbuka.",
+      "ask": { "ADMIN_USER": "Nama pengguna admin" }
+    }
+  }
+}

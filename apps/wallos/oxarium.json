@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Wallos",
+  "description": "Keep track of your subscriptions and what they cost.",
+  "category": "business",
+  "tags": ["subscriptions", "expenses", "budget"],
+  "website": "https://wallosapp.com",
+  "docs": "https://github.com/ellite/Wallos#readme",
+  "source": "https://github.com/ellite/Wallos",
+  "memory": 60,
+  "web": [{ "service": "wallos", "port": 80 }],
+  "values": {
+    "TIMEZONE": { "ask": "Time zone" }
+  },
+  "login": {
+    "note": "The first visitor creates the admin account. Open the app right after the install."
+  },
+  "translations": {
+    "id": {
+      "description": "Catat semua langganan Anda beserta biayanya.",
+      "note": "Pengunjung pertama membuat akun admin. Buka aplikasinya begitu selesai dipasang.",
+      "ask": { "TIMEZONE": "Zona waktu" }
+    }
+  }
+}

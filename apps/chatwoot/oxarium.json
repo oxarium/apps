@@ -7,7 +7,7 @@
   "website": "https://www.chatwoot.com",
   "docs": "https://developers.chatwoot.com",
   "source": "https://github.com/chatwoot/chatwoot",
-  "memory": 1000,
+  "memory": 1390,
   "web": [{ "service": "chatwoot", "port": 3000 }],
   "values": {
     "DB_PASSWORD": { "generate": "password" },

@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "DocuSeal",
+  "description": "Fill in and sign documents online.",
+  "category": "documents",
+  "tags": ["signature", "pdf", "forms"],
+  "website": "https://www.docuseal.com",
+  "docs": "https://www.docuseal.com/docs",
+  "source": "https://github.com/docusealco/docuseal",
+  "memory": 270,
+  "web": [{ "service": "docuseal", "port": 3000 }],
+  "managed": { "db": "postgres" },
+  "values": {
+    "DB_PASSWORD": { "generate": "password" },
+    "SECRET_KEY": { "generate": "hex", "length": 128 }
+  },
+  "login": { "note": "The first visitor creates the admin account. Open the app right after the install." },
+  "translations": {
+    "id": {
+      "description": "Isi dan tanda tangani dokumen secara online.",
+      "note": "Pengunjung pertama membuat akun admin. Buka aplikasinya begitu selesai dipasang."
+    }
+  }
+}

@@ -1,0 +1,64 @@
+services:
+  glance:
+    image: glanceapp/glance:v0.8.9
+    restart: always
+    environment:
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      # Glance wants 64 bytes in base64: 86 letters and digits, and two `=`.
+      SECRET_KEY: ${SECRET_KEY}==
+    # The first start puts an example on the disk. From then on the file there counts.
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        [ -s config/glance.yml ] || cat example.yml > config/glance.yml
+        exec /app/glance --config /app/config/glance.yml
+    configs:
+      - source: example
+        target: /app/example.yml
+    volumes:
+      - config:/app/config
+
+volumes:
+  config:
+
+configs:
+  example:
+    content: |
+      # All that can stand here: https://github.com/glanceapp/glance/blob/main/docs/configuration.md
+      # Glance reads this file again as soon as it is saved.
+      server:
+        port: 8080
+        proxied: true
+
+      # The key and the password are the app's variables.
+      auth:
+        secret-key: $${SECRET_KEY}
+        users:
+          admin:
+            password: $${ADMIN_PASSWORD}
+
+      pages:
+        - name: Home
+          columns:
+            - size: small
+              widgets:
+                - type: calendar
+                - type: to-do
+                - type: bookmarks
+                  groups:
+                    - links:
+                        - title: Glance
+                          url: https://github.com/glanceapp/glance
+            - size: full
+              widgets:
+                - type: search
+                  search-engine: duckduckgo
+                - type: group
+                  widgets:
+                    - type: hacker-news
+                    - type: lobsters
+            - size: small
+              widgets:
+                - type: releases
+                  repositories:
+                    - glanceapp/glance

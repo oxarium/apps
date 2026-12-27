@@ -1,0 +1,13 @@
+services:
+  pocket-id:
+    image: ghcr.io/pocket-id/pocket-id:v3.4.0
+    restart: always
+    environment:
+      APP_URL: ${PUBLIC_URL}
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY}
+      TRUST_PROXY: 10.0.0.0/8,172.16.0.0/12,192.168.0.0/16
+    volumes:
+      - data:/app/data
+
+volumes:
+  data:

@@ -1,0 +1,17 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Excalidraw",
+  "description": "Quick sketches and diagrams with a hand-drawn look.",
+  "category": "documents",
+  "tags": ["whiteboard", "drawing", "diagrams"],
+  "website": "https://excalidraw.com",
+  "docs": "https://docs.excalidraw.com",
+  "source": "https://github.com/excalidraw/excalidraw",
+  "memory": 70,
+  "web": [{ "service": "excalidraw", "port": 80 }],
+  "translations": {
+    "id": {
+      "description": "Sketsa dan diagram bergaya gambar tangan."
+    }
+  }
+}

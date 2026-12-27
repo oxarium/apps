@@ -7,7 +7,7 @@
   "website": "https://qdrant.tech",
   "docs": "https://qdrant.tech/documentation/",
   "source": "https://github.com/qdrant/qdrant",
-  "memory": 100,
+  "memory": 30,
   "web": [{ "service": "qdrant", "port": 6333, "path": "/dashboard" }],
   "gives": { "QDRANT_URL": "http://${name}:6333", "QDRANT_API_KEY": "${API_KEY}" },
   "values": {
@@ -15,12 +15,12 @@
   },
   "login": {
     "password": "${API_KEY}",
-    "note": "The password is the API key: the dashboard asks for it, and your apps send it as `api-key`."
+    "note": "The password is the API key: the dashboard asks for it, and your apps send it in the header api-key."
   },
   "translations": {
     "id": {
       "description": "Database vektor untuk pencarian dan agen AI.",
-      "note": "Kata sandinya adalah kunci API: diminta oleh dasbor, dan dikirim aplikasi Anda sebagai `api-key`."
+      "note": "Kata sandinya adalah kunci API: diminta oleh dasbor, dan dikirim aplikasi Anda di header api-key."
     }
   }
 }

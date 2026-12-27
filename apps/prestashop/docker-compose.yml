@@ -1,0 +1,67 @@
+services:
+  prestashop:
+    image: prestashop/prestashop:9.2.2
+    restart: always
+    # install-dev is there until the set-up has ended: one that was interrupted begins again.
+    # The country: PrestaShop finds its currency and taxes only in small letters.
+    command:
+      - sh
+      - -c
+      - |
+        [ ! -d install-dev ] || rm -rf app/config/parameters.php admin-dev install-dev
+        rm -f install.lock
+        case "$$PUBLIC_URL" in https:*) export PS_ENABLE_SSL=1 ;; esac
+        export PS_COUNTRY="$$(echo "$$PS_COUNTRY" | tr A-Z a-z)"
+        exec /tmp/docker_run.sh
+    environment:
+      PUBLIC_URL: ${PUBLIC_URL}
+      PS_DOMAIN: ${DOMAIN}
+      PS_INSTALL_AUTO: "1"
+      # The names in PrestaShop's own compose file. With others the last step of the set-up fails.
+      PS_FOLDER_ADMIN: admin-dev
+      PS_FOLDER_INSTALL: install-dev
+      PS_LANGUAGE: ${LANGUAGE:-en}
+      PS_COUNTRY: ${COUNTRY:-US}
+      ADMIN_MAIL: ${ADMIN_EMAIL:-admin@example.com}
+      ADMIN_PASSWD: ${ADMIN_PASSWORD}
+      DB_SERVER: db
+      DB_PORT: "3306"
+      DB_NAME: prestashop
+      DB_USER: prestashop
+      DB_PASSWD: ${DB_PASSWORD}
+    configs:
+      - source: https
+        target: /etc/apache2/conf-enabled/https.conf
+    volumes:
+      - html:/var/www/html
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mariadb:12.3.4
+    restart: always
+    environment:
+      MARIADB_DATABASE: prestashop
+      MARIADB_USER: prestashop
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+      # Only its very first start reads it: a database that is older keeps the one it has.
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MARIADB_ROOT_HOST: localhost
+    volumes:
+      - db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+configs:
+  # HTTPS ends at the proxy. PrestaShop refuses every sign-in when it does not know that.
+  https:
+    content: |
+      SetEnvIf X-Forwarded-Proto https HTTPS=on
+
+volumes:
+  html:
+  db:

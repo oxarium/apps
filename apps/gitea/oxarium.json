@@ -1,0 +1,29 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Gitea",
+  "description": "Host your code with issues, reviews and packages.",
+  "category": "development",
+  "tags": ["git", "code", "ci"],
+  "website": "https://about.gitea.com",
+  "docs": "https://docs.gitea.com",
+  "source": "https://github.com/go-gitea/gitea",
+  "memory": 280,
+  "web": [{ "service": "gitea", "port": 3000 }],
+  "managed": { "db": "postgres" },
+  "values": {
+    "DB_PASSWORD": { "generate": "password" },
+    "SECRET_KEY": { "generate": "hex" },
+    "PUBLIC_URL": { "value": "${url}" },
+    "DISABLE_REGISTRATION": { "ask": "Nobody else may sign up", "type": "choice", "choices": ["false", "true"] }
+  },
+  "login": {
+    "note": "Whoever registers first is the admin. Then set DISABLE_REGISTRATION to true so that nobody else can. Repositories are cloned over HTTPS."
+  },
+  "translations": {
+    "id": {
+      "description": "Simpan kode Anda, lengkap dengan issue, review, dan paket.",
+      "note": "Yang mendaftar pertama menjadi admin. Lalu isi DISABLE_REGISTRATION dengan true supaya orang lain tidak bisa mendaftar. Repositori di-clone lewat HTTPS.",
+      "ask": { "DISABLE_REGISTRATION": "Orang lain tidak boleh mendaftar" }
+    }
+  }
+}

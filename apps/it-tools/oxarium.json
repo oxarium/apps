@@ -6,7 +6,7 @@
   "tags": ["tools", "converter"],
   "website": "https://it-tools.tech",
   "source": "https://github.com/CorentinTh/it-tools",
-  "memory": 20,
+  "memory": 50,
   "web": [{ "service": "it-tools", "port": 80 }],
   "translations": {
     "id": {

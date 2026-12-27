@@ -1,0 +1,45 @@
+services:
+  photoprism:
+    image: photoprism/photoprism:261223
+    restart: always
+    environment:
+      PHOTOPRISM_ADMIN_USER: ${ADMIN_USER:-admin}
+      PHOTOPRISM_ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      PHOTOPRISM_SITE_URL: ${PUBLIC_URL}/
+      PHOTOPRISM_DISABLE_TLS: "true"
+      PHOTOPRISM_DATABASE_DRIVER: mysql
+      PHOTOPRISM_DATABASE_SERVER: db:3306
+      PHOTOPRISM_DATABASE_NAME: photoprism
+      PHOTOPRISM_DATABASE_USER: photoprism
+      PHOTOPRISM_DATABASE_PASSWORD: ${DB_PASSWORD}
+      PHOTOPRISM_UID: "1000"
+      PHOTOPRISM_GID: "1000"
+    volumes:
+      - originals:/photoprism/originals
+      - storage:/photoprism/storage
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mariadb:12.3.4
+    restart: always
+    environment:
+      MARIADB_DATABASE: photoprism
+      MARIADB_USER: photoprism
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+      # Only its very first start reads it: a database that is older keeps the one it has.
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MARIADB_ROOT_HOST: localhost
+    volumes:
+      - db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  originals:
+  storage:
+  db:

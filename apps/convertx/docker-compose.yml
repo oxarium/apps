@@ -1,0 +1,14 @@
+services:
+  convertx:
+    image: ghcr.io/c4illin/convertx:v0.20.0
+    restart: always
+    environment:
+      JWT_SECRET: ${JWT_SECRET}
+      ACCOUNT_REGISTRATION: "false"
+      PUID: "1000"
+      PGID: "1000"
+    volumes:
+      - data:/app/data
+
+volumes:
+  data:

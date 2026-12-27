@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Kimai",
+  "description": "Record working hours per project and bill them.",
+  "category": "business",
+  "tags": ["time tracking", "timesheet", "invoices"],
+  "website": "https://www.kimai.org",
+  "docs": "https://www.kimai.org/documentation/",
+  "source": "https://github.com/kimai/kimai",
+  "memory": 280,
+  "web": [{ "service": "kimai", "port": 8001 }],
+  "values": {
+    "DB_PASSWORD": { "generate": "password" },
+    "DB_ROOT_PASSWORD": { "generate": "password" },
+    "APP_SECRET": { "generate": "hex" },
+    "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
+    "PUBLIC_URL": { "value": "${url}" },
+    "ADMIN_EMAIL": { "ask": "Admin e-mail address", "type": "email" },
+    "TIMEZONE": { "ask": "Time zone" }
+  },
+  "login": { "user": "admin", "password": "${ADMIN_PASSWORD}" },
+  "translations": {
+    "id": {
+      "description": "Catat jam kerja per proyek lalu buat tagihannya.",
+      "ask": { "ADMIN_EMAIL": "Alamat email admin", "TIMEZONE": "Zona waktu" }
+    }
+  }
+}

@@ -3,17 +3,12 @@ services:
     image: getmeili/meilisearch:v1.60.2
     restart: always
     environment:
-      MEILI_ENV: production
-      MEILI_MASTER_KEY: ${MEILISEARCH_KEY}
+      MEILI_MASTER_KEY: ${MASTER_KEY}
+      # Has a page to search in, which asks for the key. The API wants the key as well.
+      MEILI_ENV: development
       MEILI_NO_ANALYTICS: "true"
-      MEILI_MAX_INDEXING_MEMORY: ${INDEXING_MEMORY:-256MiB}
     volumes:
       - data:/meili_data
-    healthcheck:
-      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1:7700/health"]
-      interval: 10s
-      timeout: 5s
-      retries: 30
 
 volumes:
   data:

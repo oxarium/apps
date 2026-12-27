@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Immich",
+  "description": "Backs up the photos and videos of your phone.",
+  "category": "media",
+  "tags": ["photos", "videos", "backup"],
+  "website": "https://immich.app",
+  "docs": "https://docs.immich.app",
+  "source": "https://github.com/immich-app/immich",
+  "memory": 2250,
+  "web": [{ "service": "immich", "port": 2283 }],
+  "values": {
+    "DB_PASSWORD": { "generate": "password" },
+    "TIMEZONE": { "ask": "Time zone" }
+  },
+  "login": { "note": "The first visitor creates the admin account. Open the app right after the install." },
+  "translations": {
+    "id": {
+      "description": "Mencadangkan foto dan video dari ponsel Anda.",
+      "note": "Pengunjung pertama membuat akun admin. Buka aplikasinya begitu selesai dipasang.",
+      "ask": { "TIMEZONE": "Zona waktu" }
+    }
+  }
+}

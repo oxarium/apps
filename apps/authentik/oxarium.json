@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "authentik",
+  "description": "Sign-in for your apps, with flows and rules of your own.",
+  "category": "security",
+  "tags": ["sso", "oidc", "ldap"],
+  "website": "https://goauthentik.io",
+  "docs": "https://docs.goauthentik.io",
+  "source": "https://github.com/goauthentik/authentik",
+  "memory": 1300,
+  "web": [{ "service": "authentik", "port": 9000 }],
+  "managed": { "db": "postgres" },
+  "values": {
+    "DB_PASSWORD": { "generate": "password" },
+    "PUBLIC_URL": { "value": "${url}" },
+    "SECRET_KEY": { "generate": "password", "length": 60 },
+    "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
+    "ADMIN_EMAIL": { "ask": "Admin e-mail address", "type": "email" }
+  },
+  "login": { "user": "akadmin", "password": "${ADMIN_PASSWORD}" },
+  "translations": {
+    "id": {
+      "description": "Login untuk aplikasi Anda, dengan alur dan aturan sendiri.",
+      "ask": { "ADMIN_EMAIL": "Alamat email admin" }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "CloudBeaver",
+  "description": "Open and edit many kinds of databases in the browser.",
+  "category": "database",
+  "tags": ["sql", "postgres", "mysql", "dbeaver"],
+  "website": "https://github.com/dbeaver/cloudbeaver",
+  "docs": "https://github.com/dbeaver/cloudbeaver/wiki",
+  "source": "https://github.com/dbeaver/cloudbeaver",
+  "memory": 330,
+  "web": [{ "service": "cloudbeaver", "port": 8978 }],
+  "values": {
+    "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
+    "PUBLIC_URL": { "value": "${url}" },
+    "ADMIN_USER": { "ask": "Admin user name" }
+  },
+  "login": { "user": "${ADMIN_USER}", "password": "${ADMIN_PASSWORD}" },
+  "translations": {
+    "id": {
+      "description": "Buka dan ubah berbagai jenis database lewat browser.",
+      "ask": { "ADMIN_USER": "Nama pengguna admin" }
+    }
+  }
+}

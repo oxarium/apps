@@ -1,0 +1,17 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "OmniTools",
+  "description": "Tools for images, PDFs, video and text, in the browser.",
+  "category": "files",
+  "tags": ["convert", "pdf", "images", "text"],
+  "website": "https://omnitools.app",
+  "docs": "https://github.com/iib0011/omni-tools#readme",
+  "source": "https://github.com/iib0011/omni-tools",
+  "memory": 50,
+  "web": [{ "service": "omni-tools", "port": 80 }],
+  "translations": {
+    "id": {
+      "description": "Alat untuk gambar, PDF, video, dan teks di browser."
+    }
+  }
+}

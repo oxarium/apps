@@ -1,0 +1,29 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Verdaccio",
+  "description": "A private npm registry for your own packages.",
+  "category": "development",
+  "tags": ["npm", "registry", "packages"],
+  "website": "https://www.verdaccio.org",
+  "docs": "https://www.verdaccio.org/docs/what-is-verdaccio",
+  "source": "https://github.com/verdaccio/verdaccio",
+  "memory": 130,
+  "web": [{ "service": "verdaccio", "port": 4873 }],
+  "values": {
+    "PUBLIC_URL": { "value": "${url}" },
+    "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
+    "ADMIN_USER": { "ask": "Admin user name" }
+  },
+  "login": {
+    "user": "${ADMIN_USER}",
+    "password": "${ADMIN_PASSWORD}",
+    "note": "Use the same sign-in with npm login --registry and this app's address. Packages from npmjs.org come through it, too."
+  },
+  "translations": {
+    "id": {
+      "description": "Registry npm pribadi untuk paket Anda sendiri.",
+      "note": "Pakai login yang sama untuk npm login --registry dengan alamat aplikasi ini. Paket dari npmjs.org juga lewat sini.",
+      "ask": { "ADMIN_USER": "Nama pengguna admin" }
+    }
+  }
+}

@@ -1,0 +1,63 @@
+services:
+  activepieces:
+    image: ghcr.io/activepieces/activepieces:0.95.0
+    restart: always
+    environment:
+      AP_ENVIRONMENT: prod
+      AP_FRONTEND_URL: ${PUBLIC_URL}
+      AP_ENGINE_EXECUTABLE_PATH: dist/packages/engine/main.js
+      AP_EXECUTION_MODE: UNSANDBOXED
+      AP_ENCRYPTION_KEY: ${ENCRYPTION_KEY}
+      AP_JWT_SECRET: ${SECRET_KEY}
+      AP_POSTGRES_HOST: db
+      AP_POSTGRES_PORT: "5432"
+      AP_POSTGRES_DATABASE: activepieces
+      AP_POSTGRES_USERNAME: activepieces
+      AP_POSTGRES_PASSWORD: ${DB_PASSWORD}
+      AP_REDIS_HOST: redis
+      AP_REDIS_PORT: "6379"
+      AP_FLOW_TIMEOUT_SECONDS: "600"
+      AP_WEBHOOK_TIMEOUT_SECONDS: "30"
+      AP_TRIGGER_DEFAULT_POLL_INTERVAL: "5"
+      # Without a bound the two processes fill the server before they tidy up.
+      NODE_OPTIONS: --max-old-space-size=1024
+      AP_TELEMETRY_ENABLED: "false"
+      AP_TEMPLATES_SOURCE_URL: https://cloud.activepieces.com/api/v1/flow-templates
+    volumes:
+      - cache:/usr/src/app/cache
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  db:
+    image: pgvector/pgvector:1.0.0-pg18
+    restart: always
+    environment:
+      POSTGRES_DB: activepieces
+      POSTGRES_USER: activepieces
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U activepieces -d activepieces"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:8.12.2-alpine
+    restart: always
+    volumes:
+      - redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  cache:
+  db:
+  redis:

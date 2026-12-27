@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Pocket ID",
+  "description": "Sign in to all your apps with a passkey, not a password.",
+  "category": "security",
+  "tags": ["sso", "oidc", "passkey", "login"],
+  "website": "https://pocket-id.org",
+  "docs": "https://pocket-id.org/docs/setup/first-admin",
+  "source": "https://github.com/pocket-id/pocket-id",
+  "memory": 40,
+  "web": [{ "service": "pocket-id", "port": 1411 }],
+  "values": {
+    "ENCRYPTION_KEY": { "generate": "base64" },
+    "PUBLIC_URL": { "value": "${url}" }
+  },
+  "login": {
+    "note": "The first visitor creates the admin account. Open the app right after the install. Passkeys need HTTPS and belong to this one address."
+  },
+  "translations": {
+    "id": {
+      "description": "Masuk ke semua aplikasi dengan passkey, tanpa kata sandi.",
+      "note": "Pengunjung pertama membuat akun admin. Buka aplikasinya begitu selesai dipasang. Passkey butuh HTTPS dan hanya berlaku di alamat ini."
+    }
+  }
+}

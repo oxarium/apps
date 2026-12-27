@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "AFFiNE",
+  "description": "Notes, whiteboards and tables in one workspace.",
+  "category": "documents",
+  "tags": ["notes", "whiteboard", "wiki"],
+  "website": "https://affine.pro",
+  "docs": "https://docs.affine.pro",
+  "source": "https://github.com/toeverything/AFFiNE",
+  "memory": 270,
+  "web": [{ "service": "affine", "port": 3010 }],
+  "managed": { "db": "postgres" },
+  "values": {
+    "DB_PASSWORD": { "generate": "password" },
+    "PUBLIC_URL": { "value": "${url}" }
+  },
+  "login": { "note": "Open /admin right after the install: the first visitor creates the admin account there." },
+  "translations": {
+    "id": {
+      "description": "Catatan, papan tulis, dan tabel dalam satu ruang kerja.",
+      "note": "Buka /admin begitu selesai dipasang: pengunjung pertama membuat akun admin di sana."
+    }
+  }
+}

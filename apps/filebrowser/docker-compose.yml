@@ -1,0 +1,18 @@
+services:
+  filebrowser:
+    image: filebrowser/filebrowser:v2.63.23
+    restart: always
+    # The first start makes the admin account, and File Browser takes its password only as a hash.
+    entrypoint: ["sh", "-c", "export FB_PASSWORD=\"$$(filebrowser hash \"$$ADMIN_PASSWORD\")\"; exec tini -- /init.sh"]
+    environment:
+      FB_USERNAME: ${ADMIN_USER:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+    volumes:
+      - files:/srv
+      - database:/database
+      - config:/config
+
+volumes:
+  files:
+  database:
+  config:

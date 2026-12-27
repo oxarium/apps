@@ -1,0 +1,12 @@
+services:
+  siyuan:
+    image: b3log/siyuan:v3.9.1
+    restart: always
+    environment:
+      SIYUAN_ACCESS_AUTH_CODE: ${ACCESS_CODE}
+      TZ: ${TIMEZONE:-UTC}
+    volumes:
+      - workspace:/siyuan/workspace
+
+volumes:
+  workspace:

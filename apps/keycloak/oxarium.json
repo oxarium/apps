@@ -1,0 +1,31 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Keycloak",
+  "description": "User accounts and sign-in for many apps: OpenID and SAML.",
+  "category": "security",
+  "tags": ["sso", "oidc", "saml"],
+  "website": "https://www.keycloak.org",
+  "docs": "https://www.keycloak.org/documentation",
+  "source": "https://github.com/keycloak/keycloak",
+  "memory": 1640,
+  "web": [{ "service": "keycloak", "port": 8080 }],
+  "managed": { "db": "postgres" },
+  "values": {
+    "DB_PASSWORD": { "generate": "password" },
+    "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
+    "PUBLIC_URL": { "value": "${url}" },
+    "ADMIN_USER": { "ask": "Admin user name" }
+  },
+  "login": {
+    "user": "${ADMIN_USER}",
+    "password": "${ADMIN_PASSWORD}",
+    "note": "This admin is only for the start. Create your own under Users, then delete this one."
+  },
+  "translations": {
+    "id": {
+      "description": "Akun dan login untuk banyak aplikasi: OpenID dan SAML.",
+      "note": "Admin ini hanya untuk awal. Buat admin Anda sendiri di Users, lalu hapus yang ini.",
+      "ask": { "ADMIN_USER": "Nama pengguna admin" }
+    }
+  }
+}

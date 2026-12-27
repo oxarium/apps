@@ -1,0 +1,54 @@
+services:
+  verdaccio:
+    image: verdaccio/verdaccio:7.2.0
+    restart: always
+    # The first start writes the one account. Nobody can register: `max_users: -1`.
+    command:
+      - /bin/sh
+      - -c
+      - |
+        set -e
+        [ -s /verdaccio/storage/htpasswd ] || node -p '
+          const { ADMIN_USER, ADMIN_PASSWORD } = process.env;
+          `$${ADMIN_USER}:{SHA}$${require("crypto").createHash("sha1").update(ADMIN_PASSWORD).digest("base64")}`
+        ' > /verdaccio/storage/htpasswd
+        exec verdaccio --config /verdaccio/conf/config.yaml --listen http://0.0.0.0:4873
+    environment:
+      ADMIN_USER: ${ADMIN_USER:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      VERDACCIO_PUBLIC_URL: ${PUBLIC_URL}
+    volumes:
+      - storage:/verdaccio/storage
+    configs:
+      - source: config
+        target: /verdaccio/conf/config.yaml
+
+configs:
+  config:
+    content: |
+      storage: /verdaccio/storage/data
+      auth:
+        htpasswd:
+          file: /verdaccio/storage/htpasswd
+          max_users: -1
+      uplinks:
+        npmjs:
+          url: https://registry.npmjs.org/
+      packages:
+        "@*/*":
+          access: $$authenticated
+          publish: $$authenticated
+          unpublish: $$authenticated
+          proxy: npmjs
+        "**":
+          access: $$authenticated
+          publish: $$authenticated
+          unpublish: $$authenticated
+          proxy: npmjs
+      middlewares:
+        audit:
+          enabled: true
+      log: { type: stdout, format: pretty, level: warn }
+
+volumes:
+  storage:

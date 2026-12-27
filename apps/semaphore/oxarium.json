@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Semaphore UI",
+  "description": "Run Ansible, Terraform and scripts from the browser.",
+  "category": "automation",
+  "tags": ["ansible", "terraform", "devops"],
+  "website": "https://semaphoreui.com",
+  "docs": "https://semaphoreui.com/docs",
+  "source": "https://github.com/semaphoreui/semaphore",
+  "memory": 30,
+  "web": [{ "service": "semaphore", "port": 3000 }],
+  "values": {
+    "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
+    "ENCRYPTION_KEY": { "generate": "base64" },
+    "COOKIE_HASH": { "generate": "base64" },
+    "COOKIE_ENCRYPTION": { "generate": "base64" },
+    "PUBLIC_URL": { "value": "${url}" },
+    "ADMIN_USER": { "ask": "Admin user name" },
+    "TIMEZONE": { "ask": "Time zone" }
+  },
+  "login": { "user": "${ADMIN_USER}", "password": "${ADMIN_PASSWORD}" },
+  "translations": {
+    "id": {
+      "description": "Jalankan Ansible, Terraform, dan skrip dari browser.",
+      "ask": { "ADMIN_USER": "Nama pengguna admin", "TIMEZONE": "Zona waktu" }
+    }
+  }
+}

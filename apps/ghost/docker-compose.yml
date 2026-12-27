@@ -9,6 +9,8 @@ services:
       database__connection__user: ghost
       database__connection__password: ${DB_PASSWORD}
       database__connection__database: ghost
+      # Otherwise every new browser needs a code from an e-mail, and mail is not set up here.
+      security__staffDeviceVerification: "false"
     volumes:
       - content:/var/lib/ghost/content
     depends_on:
@@ -22,7 +24,9 @@ services:
       MYSQL_DATABASE: ghost
       MYSQL_USER: ghost
       MYSQL_PASSWORD: ${DB_PASSWORD}
-      MYSQL_RANDOM_ROOT_PASSWORD: "1"
+      # Only its very first start reads it: a database that is older keeps the one it has.
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MYSQL_ROOT_HOST: localhost
     volumes:
       - db:/var/lib/mysql
     healthcheck:

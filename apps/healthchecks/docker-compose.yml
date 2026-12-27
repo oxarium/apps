@@ -1,0 +1,51 @@
+services:
+  healthchecks:
+    image: healthchecks/healthchecks:v5.1
+    restart: always
+    # The admin account is made once, as long as there is no other.
+    command:
+      - sh
+      - -c
+      - |
+        set -e
+        ./manage.py migrate --noinput
+        if ./manage.py shell -c 'import sys; from django.contrib.auth.models import User; sys.exit(User.objects.exists())'; then
+          ./manage.py createsuperuser --email "$$ADMIN_EMAIL" --password "$$ADMIN_PASSWORD"
+        fi
+        exec /opt/healthchecks/run.sh
+    environment:
+      SITE_NAME: ${SITE_NAME:-Healthchecks}
+      SITE_ROOT: ${PUBLIC_URL}
+      SECRET_KEY: ${SECRET_KEY}
+      DEBUG: "False"
+      REGISTRATION_OPEN: "False"
+      SECURE_PROXY_SSL_HEADER: HTTP_X_FORWARDED_PROTO,https
+      GUNICORN_WORKERS: "2"
+      DB: postgres
+      DB_HOST: db
+      DB_NAME: healthchecks
+      DB_USER: healthchecks
+      DB_PASSWORD: ${DB_PASSWORD}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@example.com}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:18.7-alpine
+    restart: always
+    environment:
+      POSTGRES_DB: healthchecks
+      POSTGRES_USER: healthchecks
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U healthchecks -d healthchecks"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  db:

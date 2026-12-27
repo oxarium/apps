@@ -1,0 +1,30 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "SearXNG",
+  "description": "Asks many search engines at once, without tracking you.",
+  "category": "other",
+  "tags": ["search", "privacy", "metasearch"],
+  "website": "https://docs.searxng.org",
+  "docs": "https://docs.searxng.org",
+  "source": "https://github.com/searxng/searxng",
+  "memory": 190,
+  "web": [{ "service": "gate", "port": 8080 }],
+  "values": {
+    "SECRET_KEY": { "generate": "hex" },
+    "PUBLIC_URL": { "value": "${url}" },
+    "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
+    "ADMIN_USER": { "ask": "Admin user name" }
+  },
+  "login": {
+    "user": "${ADMIN_USER}",
+    "password": "${ADMIN_PASSWORD}",
+    "note": "Your browser asks for this sign-in before the page opens."
+  },
+  "translations": {
+    "id": {
+      "description": "Mencari di banyak mesin pencari tanpa melacak Anda.",
+      "note": "Browser Anda meminta login ini sebelum halamannya terbuka.",
+      "ask": { "ADMIN_USER": "Nama pengguna admin" }
+    }
+  }
+}

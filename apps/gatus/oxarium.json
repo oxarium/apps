@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Gatus",
+  "description": "Checks your sites and services and shows how they do.",
+  "category": "monitoring",
+  "tags": ["uptime", "status page", "health checks"],
+  "website": "https://gatus.io",
+  "docs": "https://github.com/TwiN/gatus#readme",
+  "source": "https://github.com/TwiN/gatus",
+  "memory": 80,
+  "web": [{ "service": "gate", "port": 8080 }],
+  "values": {
+    "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
+    "ADMIN_USER": { "ask": "Admin user name" }
+  },
+  "login": {
+    "user": "${ADMIN_USER}",
+    "password": "${ADMIN_PASSWORD}",
+    "note": "What it checks stands in one file. Change it in the Terminal of the service gate with: vi /gatus/config.yaml"
+  },
+  "translations": {
+    "id": {
+      "description": "Memeriksa situs dan layanan Anda, lalu menampilkan hasilnya.",
+      "note": "Yang diperiksa diatur di satu berkas. Ubah lewat Terminal layanan gate dengan: vi /gatus/config.yaml",
+      "ask": { "ADMIN_USER": "Nama pengguna admin" }
+    }
+  }
+}

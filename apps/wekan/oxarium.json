@@ -1,0 +1,22 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "WeKan",
+  "description": "Kanban boards with swimlanes, checklists and rules.",
+  "category": "business",
+  "tags": ["kanban", "tasks", "projects"],
+  "website": "https://wekan.fi",
+  "docs": "https://github.com/wekan/wekan/wiki",
+  "source": "https://github.com/wekan/wekan",
+  "memory": 560,
+  "web": [{ "service": "wekan", "port": 8080 }],
+  "values": {
+    "PUBLIC_URL": { "value": "${url}" }
+  },
+  "login": { "note": "Whoever registers first is the admin. Then close sign-up under Admin Panel, Settings." },
+  "translations": {
+    "id": {
+      "description": "Papan Kanban dengan swimlane, daftar periksa, dan aturan.",
+      "note": "Yang mendaftar pertama menjadi admin. Setelah itu tutup pendaftaran di Admin Panel, Settings."
+    }
+  }
+}

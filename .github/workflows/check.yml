@@ -45,7 +45,7 @@ jobs:
     timeout-minutes: 20
     strategy:
       fail-fast: false
-      max-parallel: 6
+      max-parallel: 10
       matrix:
         app: ${{ fromJSON(needs.rules.outputs.apps) }}
     steps:
@@ -63,7 +63,7 @@ jobs:
     needs: [rules, start]
     if: always() && needs.rules.result == 'success' && (needs.start.result == 'success' || needs.start.result == 'skipped')
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:

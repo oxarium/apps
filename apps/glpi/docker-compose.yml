@@ -1,0 +1,53 @@
+services:
+  glpi:
+    image: glpi/glpi:12.0.3
+    restart: always
+    # GLPI starts with four accounts whose passwords everybody knows. Before the page is open for
+    # the first time, the admin gets the generated one and the other three are switched off.
+    command:
+      - sh
+      - -c
+      - |
+        set -e
+        if [ ! -e /var/glpi/config/.accounts-closed ]; then
+          bin/console user:reset_password glpi --password="$$ADMIN_PASSWORD" --no-interaction
+          for name in post-only tech normal; do bin/console user:disable "$$name" --no-interaction; done
+          touch /var/glpi/config/.accounts-closed
+        fi
+        exec /usr/bin/supervisord -c /etc/supervisor/supervisord.conf
+    environment:
+      GLPI_URL_BASE: ${PUBLIC_URL}
+      GLPI_DB_HOST: db
+      GLPI_DB_PORT: "3306"
+      GLPI_DB_NAME: glpi
+      GLPI_DB_USER: glpi
+      GLPI_DB_PASSWORD: ${DB_PASSWORD}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      TZ: ${TIMEZONE:-UTC}
+    volumes:
+      - glpi:/var/glpi
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mariadb:12.3.4
+    restart: always
+    environment:
+      MARIADB_DATABASE: glpi
+      MARIADB_USER: glpi
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+      # Only its very first start reads it: a database that is older keeps the one it has.
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MARIADB_ROOT_HOST: localhost
+    volumes:
+      - db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  glpi:
+  db:

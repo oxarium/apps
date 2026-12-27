@@ -10,27 +10,37 @@
 would become something else, so that nobody is offered an update for a corrected sentence or a new logo. A server passes over what
 it does not know in here: a new field needs no new `format`.
 """
-import concurrent.futures, datetime, gzip, hashlib, io, json, re, subprocess, sys, tarfile, urllib.error, urllib.parse, urllib.request
+import concurrent.futures, datetime, gzip, hashlib, io, json, random, re, subprocess, sys, tarfile, time
+import urllib.error, urllib.parse, urllib.request
 
 from common import APPS, ROOT, compose_of, settings_of, slugs
 
 INDEX = ("application/vnd.oci.image.index.v1+json", "application/vnd.docker.distribution.manifest.list.v2+json")
 MANIFEST = ("application/vnd.oci.image.manifest.v1+json", "application/vnd.docker.distribution.manifest.v2+json")
+DOCKER_HUB, ITS_MIRROR = "registry-1.docker.io", "mirror.gcr.io"
+WAITS = (2, 8, 25)  # seconds before a registry is asked again
 
 
 def fetch(url, headers):
-    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "oxarium-apps", **headers}), timeout=30) as answer:
-        return answer.read(4 << 20), answer.headers
+    """A registry that has had enough questions, or that stumbles, is asked again after a while."""
+    for wait in (*WAITS, None):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "oxarium-apps", **headers}), timeout=30) as answer:
+                return answer.read(4 << 20), answer.headers
+        except OSError as e:  # a refusal (HTTPError), no connection, no answer in time
+            if wait is None or getattr(e, "code", 503) not in (429, 500, 502, 503, 504):
+                raise
+        time.sleep(wait * random.uniform(1, 2))
 
 
 def split(image):
     name, _, digest = image.partition("@")
     first = name.split("/")[0]
     if "/" not in name or not ("." in first or ":" in first or first == "localhost"):
-        host, name = "registry-1.docker.io", name if "/" in name else "library/" + name
+        host, name = DOCKER_HUB, name if "/" in name else "library/" + name
     else:
         host, name = name.split("/", 1)
-        host = "registry-1.docker.io" if host == "docker.io" else host
+        host = DOCKER_HUB if host == "docker.io" else host
     path, _, tag = name.partition(":")
     return host, path, digest or tag
 
@@ -52,6 +62,16 @@ def manifest(host, path, reference, token):
 
 def resolve(image):
     host, path, reference = split(image)
+    try:
+        return look_up(host, path, reference)
+    except urllib.error.HTTPError as e:
+        # Docker Hub answers so many questions from one address and then none for hours. Google's copy of it has the same manifests.
+        if e.code != 429 or host != DOCKER_HUB:
+            raise
+        return look_up(ITS_MIRROR, path, reference)
+
+
+def look_up(host, path, reference):
     body, token = manifest(host, path, reference, None)
     found = json.loads(body)
     if "manifests" in found:
@@ -84,7 +104,7 @@ def main():
         for service in compose_of(slug)[1]["services"].values():
             images[service["image"]] = None
     wrong = 0
-    with concurrent.futures.ThreadPoolExecutor(8) as pool:
+    with concurrent.futures.ThreadPoolExecutor(4) as pool:
         waiting = {pool.submit(resolve, image): image for image in images}
         for done in concurrent.futures.as_completed(waiting):
             try:
