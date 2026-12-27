@@ -13,7 +13,6 @@ services:
       JOOMLA_ADMIN_USERNAME: ${ADMIN_USER:-admin}
       JOOMLA_ADMIN_PASSWORD: ${ADMIN_PASSWORD}
       JOOMLA_ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@example.com}
-      JOOMLA_CLI_COMMANDS: config:set behind_loadbalancer=true
     volumes:
       - html:/var/www/html
     depends_on:
