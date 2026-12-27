@@ -7,7 +7,7 @@
   "website": "https://hoppscotch.com",
   "docs": "https://docs.hoppscotch.io",
   "source": "https://github.com/hoppscotch/hoppscotch",
-  "memory": 450,
+  "memory": 520,
   "web": [{ "service": "hoppscotch", "port": 80 }],
   "managed": { "db": "postgres" },
   "values": {

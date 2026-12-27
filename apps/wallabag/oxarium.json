@@ -7,7 +7,7 @@
   "website": "https://wallabag.org",
   "docs": "https://doc.wallabag.org",
   "source": "https://github.com/wallabag/wallabag",
-  "memory": 250,
+  "memory": 150,
   "web": [{ "service": "wallabag", "port": 80 }],
   "managed": { "db": "postgres" },
   "values": {

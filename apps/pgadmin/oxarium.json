@@ -7,7 +7,7 @@
   "website": "https://www.pgadmin.org",
   "docs": "https://www.pgadmin.org/docs/",
   "source": "https://github.com/pgadmin-org/pgadmin4",
-  "memory": 300,
+  "memory": 360,
   "web": [{ "service": "pgadmin", "port": 8080 }],
   "values": {
     "ADMIN_PASSWORD": { "generate": "password", "length": 24 },

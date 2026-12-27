@@ -7,7 +7,7 @@
   "website": "https://easyappointments.org",
   "docs": "https://easyappointments.org/docs.html",
   "source": "https://github.com/alextselegidis/easyappointments",
-  "memory": 200,
+  "memory": 240,
   "web": [{ "service": "easyappointments", "port": 80 }],
   "values": {
     "DB_PASSWORD": { "generate": "password" },

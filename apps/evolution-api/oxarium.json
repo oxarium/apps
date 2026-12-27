@@ -7,7 +7,7 @@
   "website": "https://evolution-api.com",
   "docs": "https://doc.evolution-api.com",
   "source": "https://github.com/EvolutionAPI/evolution-api",
-  "memory": 300,
+  "memory": 330,
   "web": [{ "service": "api", "port": 8080, "path": "/manager" }],
   "managed": { "db": "postgres" },
   "values": {

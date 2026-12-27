@@ -7,7 +7,7 @@
   "website": "https://wekan.fi",
   "docs": "https://github.com/wekan/wekan/wiki",
   "source": "https://github.com/wekan/wekan",
-  "memory": 500,
+  "memory": 560,
   "web": [{ "service": "wekan", "port": 8080 }],
   "values": {
     "PUBLIC_URL": { "value": "${url}" }

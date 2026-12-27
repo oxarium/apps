@@ -7,7 +7,7 @@
   "website": "https://ghostfol.io",
   "docs": "https://github.com/ghostfolio/ghostfolio#self-hosting",
   "source": "https://github.com/ghostfolio/ghostfolio",
-  "memory": 500,
+  "memory": 1040,
   "web": [{ "service": "ghostfolio", "port": 3333 }],
   "managed": { "db": "postgres" },
   "values": {

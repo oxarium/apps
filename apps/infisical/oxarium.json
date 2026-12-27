@@ -7,7 +7,7 @@
   "website": "https://infisical.com",
   "docs": "https://infisical.com/docs",
   "source": "https://github.com/Infisical/infisical",
-  "memory": 2000,
+  "memory": 2390,
   "web": [{ "service": "infisical", "port": 8080 }],
   "managed": { "db": "postgres" },
   "values": {

@@ -7,7 +7,7 @@
   "website": "https://shlink.io",
   "docs": "https://shlink.io/documentation/",
   "source": "https://github.com/shlinkio/shlink",
-  "memory": 260,
+  "memory": 420,
   "web": [
     { "service": "shlink", "port": 8080 },
     { "service": "web", "port": 8080 }

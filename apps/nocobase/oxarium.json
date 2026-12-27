@@ -7,7 +7,7 @@
   "website": "https://www.nocobase.com",
   "docs": "https://docs.nocobase.com",
   "source": "https://github.com/nocobase/nocobase",
-  "memory": 750,
+  "memory": 840,
   "web": [{ "service": "nocobase", "port": 80 }],
   "managed": { "db": "postgres" },
   "values": {

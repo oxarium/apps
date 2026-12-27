@@ -7,7 +7,7 @@
   "website": "https://www.monicahq.com",
   "docs": "https://github.com/monicahq/monica/tree/4.x/docs",
   "source": "https://github.com/monicahq/monica",
-  "memory": 250,
+  "memory": 270,
   "web": [{ "service": "monica", "port": 80 }],
   "values": {
     "DB_PASSWORD": { "generate": "password" },
