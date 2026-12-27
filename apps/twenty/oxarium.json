@@ -7,7 +7,7 @@
   "website": "https://twenty.com",
   "docs": "https://docs.twenty.com",
   "source": "https://github.com/twentyhq/twenty",
-  "memory": 1850,
+  "memory": 2110,
   "web": [{ "service": "twenty", "port": 3000 }],
   "managed": { "db": "postgres" },
   "values": {

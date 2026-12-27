@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Grist",
+  "description": "Spreadsheets that work like a database, with formulas.",
+  "category": "documents",
+  "tags": ["spreadsheet", "database", "no-code"],
+  "website": "https://www.getgrist.com",
+  "docs": "https://support.getgrist.com",
+  "source": "https://github.com/gristlabs/grist-core",
+  "memory": 670,
+  "web": [{ "service": "gate", "port": 8080 }],
+  "values": {
+    "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
+    "SESSION_SECRET": { "generate": "hex" },
+    "PUBLIC_URL": { "value": "${url}" },
+    "ADMIN_EMAIL": { "ask": "Admin e-mail address", "type": "email" }
+  },
+  "login": { "user": "${ADMIN_EMAIL}", "password": "${ADMIN_PASSWORD}" },
+  "translations": {
+    "id": {
+      "description": "Spreadsheet yang bekerja seperti database, dengan rumus.",
+      "ask": { "ADMIN_EMAIL": "Alamat email admin" }
+    }
+  }
+}

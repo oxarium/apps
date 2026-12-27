@@ -7,7 +7,7 @@
   "website": "https://plausible.io",
   "docs": "https://github.com/plausible/community-edition/wiki",
   "source": "https://github.com/plausible/analytics",
-  "memory": 600,
+  "memory": 700,
   "web": [{ "service": "plausible", "port": 8000 }],
   "managed": { "db": "postgres" },
   "values": {

@@ -7,7 +7,7 @@
   "website": "https://langfuse.com",
   "docs": "https://langfuse.com/docs",
   "source": "https://github.com/langfuse/langfuse",
-  "memory": 1850,
+  "memory": 2190,
   "web": [{ "service": "langfuse", "port": 3000 }, { "service": "storage", "port": 8333 }],
   "managed": { "db": "postgres" },
   "values": {

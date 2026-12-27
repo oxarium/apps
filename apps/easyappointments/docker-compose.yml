@@ -1,0 +1,83 @@
+services:
+  easyappointments:
+    image: alextselegidis/easyappointments:1.6.1
+    restart: always
+    # The image's start script writes the settings and ends with `apache2-foreground`. Here the
+    # setup form is filled in before that, so that no visitor can do it.
+    entrypoint:
+      - bash
+      - -c
+      - |
+        set -e
+        apache2-foreground() {
+          answer="$$(runuser -u www-data -- php /setup.php)"
+          case "$$answer" in *'"success":false'*) echo "$$answer" >&2; exit 1 ;; esac
+          runuser -u www-data -- php index.php console migrate
+          exec /usr/local/bin/apache2-foreground
+        }
+        . docker-entrypoint.sh
+    environment:
+      BASE_URL: ${PUBLIC_URL}
+      LANGUAGE: ${LANGUAGE:-english}
+      DEBUG_MODE: "FALSE"
+      DB_HOST: db
+      DB_NAME: easyappointments
+      DB_USERNAME: easyappointments
+      DB_PASSWORD: ${DB_PASSWORD}
+      COMPANY_NAME: ${COMPANY_NAME:-My Company}
+      ADMIN_USER: ${ADMIN_USER:-admin}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@example.com}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+    configs:
+      - source: setup
+        target: /setup.php
+    volumes:
+      - storage:/var/www/html/storage
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mariadb:12.3.4
+    restart: always
+    environment:
+      MARIADB_DATABASE: easyappointments
+      MARIADB_USER: easyappointments
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    volumes:
+      - db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+configs:
+  # Does nothing when Easy!Appointments is set up already.
+  setup:
+    content: |
+      <?php
+      chdir('/var/www/html');
+      $$_SERVER['REQUEST_METHOD'] = 'POST';
+      $$_SERVER['argv'] = ['index.php', 'installation', 'perform'];
+      $$_POST = [
+        'admin' => [
+          'first_name' => 'Admin',
+          'last_name' => 'Admin',
+          'email' => getenv('ADMIN_EMAIL'),
+          'username' => getenv('ADMIN_USER'),
+          'password' => getenv('ADMIN_PASSWORD'),
+          'language' => getenv('LANGUAGE'),
+        ],
+        'company' => [
+          'company_name' => getenv('COMPANY_NAME'),
+          'company_email' => getenv('ADMIN_EMAIL'),
+          'company_link' => getenv('BASE_URL'),
+        ],
+      ];
+      require '/var/www/html/index.php';
+
+volumes:
+  storage:
+  db:

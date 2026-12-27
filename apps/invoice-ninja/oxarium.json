@@ -7,7 +7,7 @@
   "website": "https://invoiceninja.com",
   "docs": "https://invoiceninja.github.io",
   "source": "https://github.com/invoiceninja/invoiceninja",
-  "memory": 900,
+  "memory": 940,
   "web": [{ "service": "web", "port": 80 }],
   "values": {
     "DB_PASSWORD": { "generate": "password" },

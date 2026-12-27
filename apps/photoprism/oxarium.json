@@ -1,0 +1,30 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "PhotoPrism",
+  "description": "Sorts and finds your photos by place, face and content.",
+  "category": "media",
+  "tags": ["photos", "gallery", "ai"],
+  "website": "https://www.photoprism.app",
+  "docs": "https://docs.photoprism.app",
+  "source": "https://github.com/photoprism/photoprism",
+  "memory": 330,
+  "web": [{ "service": "photoprism", "port": 2342 }],
+  "values": {
+    "DB_PASSWORD": { "generate": "password" },
+    "PUBLIC_URL": { "value": "${url}" },
+    "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
+    "ADMIN_USER": { "ask": "Admin user name" }
+  },
+  "login": {
+    "user": "${ADMIN_USER}",
+    "password": "${ADMIN_PASSWORD}",
+    "note": "The makers advise a server with at least 3 GB of memory: sorting new photos takes far more than the app at rest."
+  },
+  "translations": {
+    "id": {
+      "description": "Menata dan mencari foto menurut tempat, wajah, dan isi.",
+      "note": "Pembuatnya menyarankan server dengan RAM minimal 3 GB: memproses foto baru butuh memori jauh lebih banyak daripada saat aplikasinya diam.",
+      "ask": { "ADMIN_USER": "Nama pengguna admin" }
+    }
+  }
+}

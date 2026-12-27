@@ -7,7 +7,7 @@
   "website": "https://omnitools.app",
   "docs": "https://github.com/iib0011/omni-tools#readme",
   "source": "https://github.com/iib0011/omni-tools",
-  "memory": 40,
+  "memory": 50,
   "web": [{ "service": "omni-tools", "port": 80 }],
   "translations": {
     "id": {

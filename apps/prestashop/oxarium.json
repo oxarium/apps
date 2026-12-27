@@ -1,0 +1,33 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "PrestaShop",
+  "description": "An online shop with products, stock, orders and invoices.",
+  "category": "business",
+  "tags": ["shop", "e-commerce", "store"],
+  "website": "https://prestashop.com",
+  "docs": "https://docs.prestashop-project.org",
+  "source": "https://github.com/PrestaShop/PrestaShop",
+  "memory": 400,
+  "web": [{ "service": "prestashop", "port": 80 }],
+  "values": {
+    "DB_PASSWORD": { "generate": "password" },
+    "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
+    "PUBLIC_URL": { "value": "${url}" },
+    "DOMAIN": { "value": "${host}" },
+    "ADMIN_EMAIL": { "ask": "Admin e-mail address", "type": "email" },
+    "LANGUAGE": { "ask": "Language, for example en or id" },
+    "COUNTRY": { "ask": "Country, for example US or ID" }
+  },
+  "login": {
+    "user": "${ADMIN_EMAIL}",
+    "password": "${ADMIN_PASSWORD}",
+    "note": "The shop is managed at /admin-dev. The first start takes a few minutes."
+  },
+  "translations": {
+    "id": {
+      "description": "Toko online dengan produk, stok, pesanan, dan faktur.",
+      "note": "Tokonya dikelola di /admin-dev. Pemasangan pertama butuh beberapa menit.",
+      "ask": { "ADMIN_EMAIL": "Alamat email admin", "LANGUAGE": "Bahasa, misalnya en atau id", "COUNTRY": "Negara, misalnya US atau ID" }
+    }
+  }
+}

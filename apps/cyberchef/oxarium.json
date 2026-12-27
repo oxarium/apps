@@ -7,7 +7,7 @@
   "website": "https://gchq.github.io/CyberChef/",
   "docs": "https://github.com/gchq/CyberChef/wiki",
   "source": "https://github.com/gchq/CyberChef",
-  "memory": 80,
+  "memory": 90,
   "web": [{ "service": "cyberchef", "port": 8080 }],
   "translations": {
     "id": {

@@ -7,7 +7,7 @@
   "website": "https://glitchtip.com",
   "docs": "https://glitchtip.com/documentation",
   "source": "https://gitlab.com/glitchtip/glitchtip-backend",
-  "memory": 280,
+  "memory": 330,
   "web": [{ "service": "glitchtip", "port": 8000 }],
   "values": {
     "DB_PASSWORD": { "generate": "password" },

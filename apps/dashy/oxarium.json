@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Dashy",
+  "description": "One start page for all your apps, with their status.",
+  "category": "other",
+  "tags": ["dashboard", "start page", "status"],
+  "website": "https://dashy.to",
+  "docs": "https://dashy.to/docs/",
+  "source": "https://github.com/Lissy93/dashy",
+  "memory": 110,
+  "web": [{ "service": "gate", "port": 8080 }],
+  "values": {
+    "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
+    "ADMIN_USER": { "ask": "Admin user name" }
+  },
+  "login": {
+    "user": "${ADMIN_USER}",
+    "password": "${ADMIN_PASSWORD}",
+    "note": "Your browser asks for this sign-in before the page opens."
+  },
+  "translations": {
+    "id": {
+      "description": "Satu halaman awal untuk semua aplikasi Anda.",
+      "note": "Browser Anda meminta login ini sebelum halamannya terbuka.",
+      "ask": { "ADMIN_USER": "Nama pengguna admin" }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+services:
+  joomla:
+    image: joomla:6.2.2-php8.4-apache
+    restart: always
+    environment:
+      JOOMLA_DB_HOST: db
+      JOOMLA_DB_NAME: joomla
+      JOOMLA_DB_USER: joomla
+      JOOMLA_DB_PASSWORD: ${DB_PASSWORD}
+      # The first start sets the site up with these.
+      JOOMLA_SITE_NAME: ${SITE_NAME:-Joomla}
+      JOOMLA_ADMIN_USER: Admin
+      JOOMLA_ADMIN_USERNAME: ${ADMIN_USER:-admin}
+      JOOMLA_ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      JOOMLA_ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@example.com}
+    volumes:
+      - html:/var/www/html
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mariadb:12.3.4
+    restart: always
+    environment:
+      MARIADB_DATABASE: joomla
+      MARIADB_USER: joomla
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    volumes:
+      - db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  html:
+  db:

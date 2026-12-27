@@ -7,7 +7,7 @@
   "website": "https://syncthing.net",
   "docs": "https://docs.syncthing.net",
   "source": "https://github.com/syncthing/syncthing",
-  "memory": 40,
+  "memory": 50,
   "web": [{ "service": "syncthing", "port": 8384 }],
   "values": {
     "ADMIN_PASSWORD": { "generate": "password", "length": 24 },

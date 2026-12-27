@@ -7,7 +7,7 @@
   "website": "https://js.wiki",
   "docs": "https://docs.requarks.io",
   "source": "https://github.com/requarks/wiki",
-  "memory": 300,
+  "memory": 360,
   "web": [{ "service": "wiki", "port": 3000 }],
   "managed": { "db": "postgres" },
   "values": {

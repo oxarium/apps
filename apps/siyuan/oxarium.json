@@ -7,7 +7,7 @@
   "website": "https://b3log.org/siyuan/en/",
   "docs": "https://github.com/siyuan-note/siyuan#readme",
   "source": "https://github.com/siyuan-note/siyuan",
-  "memory": 450,
+  "memory": 500,
   "web": [{ "service": "siyuan", "port": 6806 }],
   "values": {
     "ACCESS_CODE": { "generate": "password", "length": 24 },
