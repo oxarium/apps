@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "YOURLS",
+  "description": "Short links on your own domain, with click statistics.",
+  "category": "website",
+  "tags": ["short links", "url shortener", "redirect"],
+  "website": "https://yourls.org",
+  "docs": "https://yourls.org/docs",
+  "source": "https://github.com/YOURLS/YOURLS",
+  "memory": 200,
+  "web": [{ "service": "yourls", "port": 8080, "path": "/admin/" }],
+  "values": {
+    "DB_PASSWORD": { "generate": "password" },
+    "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
+    "PUBLIC_URL": { "value": "${url}" },
+    "ADMIN_USER": { "ask": "Admin user name" }
+  },
+  "login": { "user": "${ADMIN_USER}", "password": "${ADMIN_PASSWORD}" },
+  "translations": {
+    "id": {
+      "description": "Tautan pendek di domain Anda sendiri, dengan statistik klik.",
+      "ask": { "ADMIN_USER": "Nama pengguna admin" }
+    }
+  }
+}

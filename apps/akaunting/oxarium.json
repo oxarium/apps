@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Akaunting",
+  "description": "Bookkeeping for small companies, with invoices and bills.",
+  "category": "business",
+  "tags": ["accounting", "invoices", "finance"],
+  "website": "https://akaunting.com",
+  "docs": "https://akaunting.com/hc/docs",
+  "source": "https://github.com/akaunting/akaunting",
+  "memory": 250,
+  "web": [{ "service": "akaunting", "port": 80 }],
+  "managed": { "db": "postgres" },
+  "values": {
+    "DB_PASSWORD": { "generate": "password" },
+    "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
+    "PUBLIC_URL": { "value": "${url}" },
+    "ADMIN_EMAIL": { "ask": "Admin e-mail address", "type": "email" },
+    "COMPANY_NAME": { "ask": "Name of the company" },
+    "LANGUAGE": { "ask": "Language, for example en-GB or id-ID" }
+  },
+  "login": { "user": "${ADMIN_EMAIL}", "password": "${ADMIN_PASSWORD}" },
+  "translations": {
+    "id": {
+      "description": "Pembukuan usaha kecil, dengan faktur dan tagihan.",
+      "ask": { "ADMIN_EMAIL": "Alamat email admin", "COMPANY_NAME": "Nama perusahaan", "LANGUAGE": "Bahasa, misalnya en-GB atau id-ID" }
+    }
+  }
+}

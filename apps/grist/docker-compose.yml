@@ -1,0 +1,71 @@
+services:
+  grist:
+    image: gristlabs/grist:1.7.23
+    restart: always
+    environment:
+      APP_HOME_URL: ${PUBLIC_URL}
+      GRIST_SESSION_SECRET: ${SESSION_SECRET}
+      GRIST_DEFAULT_EMAIL: ${ADMIN_EMAIL:-admin@example.com}
+      # The service gate asks for the password at this one path and says here who it is.
+      GRIST_FORWARD_AUTH_HEADER: X-Forwarded-User
+      GRIST_FORWARD_AUTH_LOGIN_PATH: /auth/login
+      GRIST_FORWARD_AUTH_LOGOUT_PATH: /signed-out
+      # Strangers see only what somebody shares with everybody.
+      GRIST_ANON_PLAYGROUND: "false"
+      GRIST_IN_SERVICE: "true"
+      # Keeps the formulas of a document away from the server.
+      GRIST_SANDBOX_FLAVOR: pyodide
+    volumes:
+      - data:/persist
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1:8484/status"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+
+  gate:
+    image: caddy:2.11.9-alpine
+    restart: always
+    command: ["sh", "-c", "export GATE_HASH=\"$$(echo \"$$GATE_PASSWORD\" | caddy hash-password --bcrypt-cost 10)\"; exec caddy run --config /etc/caddy/Caddyfile"]
+    environment:
+      APP: grist:8484
+      GATE_USER: ${ADMIN_EMAIL:-admin@example.com}
+      GATE_PASSWORD: ${ADMIN_PASSWORD}
+    configs:
+      - source: gate
+        target: /etc/caddy/Caddyfile
+    depends_on:
+      grist:
+        condition: service_healthy
+
+configs:
+  gate:
+    content: |
+      {
+        admin off
+        persist_config off
+        servers {
+          trusted_proxies static private_ranges
+        }
+      }
+      :8080 {
+        handle /auth/login {
+          basic_auth {
+            "{$$GATE_USER}" "{$$GATE_HASH}"
+          }
+          reverse_proxy {$$APP} {
+            header_up -Authorization
+            header_up X-Forwarded-User "{$$GATE_USER}"
+          }
+        }
+        handle {
+          @asked header Authorization Basic*
+          request_header @asked -Authorization
+          reverse_proxy {$$APP} {
+            header_up -X-Forwarded-User
+          }
+        }
+      }
+
+volumes:
+  data:

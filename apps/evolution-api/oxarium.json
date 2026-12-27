@@ -1,0 +1,30 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Evolution API",
+  "description": "Send and receive WhatsApp messages through an API.",
+  "category": "chat",
+  "tags": ["whatsapp", "api", "chatbot", "webhook"],
+  "website": "https://evolution-api.com",
+  "docs": "https://doc.evolution-api.com",
+  "source": "https://github.com/EvolutionAPI/evolution-api",
+  "memory": 300,
+  "web": [{ "service": "api", "port": 8080, "path": "/manager" }],
+  "managed": { "db": "postgres" },
+  "values": {
+    "DB_PASSWORD": { "generate": "password" },
+    "API_KEY": { "generate": "password" },
+    "PUBLIC_URL": { "value": "${url}" },
+    "TIMEZONE": { "ask": "Time zone" }
+  },
+  "login": {
+    "password": "${API_KEY}",
+    "note": "The password is the API key: your apps send it in the header apikey. Not made by WhatsApp, which can block numbers that send automated messages."
+  },
+  "translations": {
+    "id": {
+      "description": "Kirim dan terima pesan WhatsApp lewat API.",
+      "note": "Kata sandinya adalah kunci API: aplikasi Anda mengirimnya di header apikey. Bukan buatan WhatsApp, yang bisa memblokir nomor pengirim pesan otomatis.",
+      "ask": { "TIMEZONE": "Zona waktu" }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Monica",
+  "description": "Remember what matters about your friends and your family.",
+  "category": "other",
+  "tags": ["contacts", "crm", "birthdays", "reminders"],
+  "website": "https://www.monicahq.com",
+  "docs": "https://github.com/monicahq/monica/tree/4.x/docs",
+  "source": "https://github.com/monicahq/monica",
+  "memory": 250,
+  "web": [{ "service": "monica", "port": 80 }],
+  "values": {
+    "DB_PASSWORD": { "generate": "password" },
+    "APP_KEY": { "generate": "base64" },
+    "HASH_SALT": { "generate": "password" },
+    "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
+    "PUBLIC_URL": { "value": "${url}" },
+    "ADMIN_EMAIL": { "ask": "Your e-mail address", "type": "email" }
+  },
+  "login": { "user": "${ADMIN_EMAIL}", "password": "${ADMIN_PASSWORD}" },
+  "translations": {
+    "id": {
+      "description": "Ingat hal penting tentang teman dan keluarga Anda.",
+      "ask": { "ADMIN_EMAIL": "Alamat email Anda" }
+    }
+  }
+}

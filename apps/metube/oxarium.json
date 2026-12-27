@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "MeTube",
+  "description": "Downloads videos and playlists from YouTube and others.",
+  "category": "media",
+  "tags": ["youtube", "video", "downloads"],
+  "website": "https://github.com/alexta69/metube",
+  "source": "https://github.com/alexta69/metube",
+  "memory": 100,
+  "web": [{ "service": "gate", "port": 8080 }],
+  "values": {
+    "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
+    "ADMIN_USER": { "ask": "Admin user name" }
+  },
+  "login": {
+    "user": "${ADMIN_USER}",
+    "password": "${ADMIN_PASSWORD}",
+    "note": "Your browser asks for this sign-in before the page opens."
+  },
+  "translations": {
+    "id": {
+      "description": "Mengunduh video dan playlist dari YouTube dan lainnya.",
+      "note": "Browser Anda meminta login ini sebelum halamannya terbuka.",
+      "ask": { "ADMIN_USER": "Nama pengguna admin" }
+    }
+  }
+}

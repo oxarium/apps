@@ -1,0 +1,29 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Apache Answer",
+  "description": "Questions and answers for your team or your community.",
+  "category": "website",
+  "tags": ["questions", "forum", "community", "knowledge base"],
+  "website": "https://answer.apache.org",
+  "docs": "https://answer.apache.org/docs",
+  "source": "https://github.com/apache/answer",
+  "memory": 200,
+  "web": [{ "service": "answer", "port": 80 }],
+  "managed": { "db": "postgres" },
+  "values": {
+    "DB_PASSWORD": { "generate": "password" },
+    "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
+    "PUBLIC_URL": { "value": "${url}" },
+    "ADMIN_EMAIL": { "ask": "Admin e-mail address", "type": "email" },
+    "ADMIN_USER": { "ask": "Admin user name" },
+    "SITE_NAME": { "ask": "Name of the site" },
+    "LANGUAGE": { "ask": "Language, for example en_US or de_DE" }
+  },
+  "login": { "user": "${ADMIN_EMAIL}", "password": "${ADMIN_PASSWORD}" },
+  "translations": {
+    "id": {
+      "description": "Tempat tanya jawab untuk tim atau komunitas.",
+      "ask": { "ADMIN_EMAIL": "Alamat email admin", "ADMIN_USER": "Nama pengguna admin", "SITE_NAME": "Nama situs", "LANGUAGE": "Bahasa, misalnya en_US atau de_DE" }
+    }
+  }
+}

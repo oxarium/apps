@@ -1,0 +1,33 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Etherpad",
+  "description": "Write a text together, at the same time, in the browser.",
+  "category": "documents",
+  "tags": ["editor", "notes", "collaboration"],
+  "website": "https://etherpad.org",
+  "docs": "https://docs.etherpad.org",
+  "source": "https://github.com/ether/etherpad",
+  "memory": 400,
+  "web": [{ "service": "etherpad", "port": 9001 }],
+  "managed": { "db": "postgres" },
+  "values": {
+    "DB_PASSWORD": { "generate": "password" },
+    "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
+    "USER_PASSWORD": { "generate": "password", "length": 16 },
+    "PUBLIC_URL": { "value": "${url}" },
+    "SITE_NAME": { "ask": "Name of the site" },
+    "REQUIRE_SIGN_IN": { "ask": "Pads need a password", "type": "choice", "choices": ["true", "false"] }
+  },
+  "login": {
+    "user": "admin",
+    "password": "${ADMIN_PASSWORD}",
+    "note": "People who write with you sign in with the name user and the password in USER_PASSWORD, under Variables."
+  },
+  "translations": {
+    "id": {
+      "description": "Menulis teks bersama-sama, pada saat yang sama, di browser.",
+      "note": "Orang yang menulis bersama Anda masuk dengan nama user dan kata sandi di USER_PASSWORD, pada Variabel.",
+      "ask": { "SITE_NAME": "Nama situs", "REQUIRE_SIGN_IN": "Pad perlu kata sandi" }
+    }
+  }
+}

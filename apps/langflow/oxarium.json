@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Langflow",
+  "description": "Build AI agents and flows by drag and drop.",
+  "category": "ai",
+  "tags": ["agents", "llm", "workflows"],
+  "website": "https://www.langflow.org",
+  "docs": "https://docs.langflow.org",
+  "source": "https://github.com/langflow-ai/langflow",
+  "memory": 1350,
+  "web": [{ "service": "langflow", "port": 7860 }],
+  "managed": { "db": "postgres" },
+  "values": {
+    "DB_PASSWORD": { "generate": "password" },
+    "SECRET_KEY": { "generate": "password", "length": 43 },
+    "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
+    "ADMIN_USER": { "ask": "Admin user name" }
+  },
+  "login": { "user": "${ADMIN_USER}", "password": "${ADMIN_PASSWORD}" },
+  "translations": {
+    "id": {
+      "description": "Rancang agen dan alur AI dengan seret dan lepas.",
+      "ask": { "ADMIN_USER": "Nama pengguna admin" }
+    }
+  }
+}

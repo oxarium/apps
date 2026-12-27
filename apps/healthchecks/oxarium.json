@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Healthchecks",
+  "description": "Tells you when a cron job or a backup did not run.",
+  "category": "monitoring",
+  "tags": ["cron", "backup", "alerts", "uptime"],
+  "website": "https://healthchecks.io",
+  "docs": "https://healthchecks.io/docs/self_hosted/",
+  "source": "https://github.com/healthchecks/healthchecks",
+  "memory": 350,
+  "web": [{ "service": "healthchecks", "port": 8000 }],
+  "managed": { "db": "postgres" },
+  "values": {
+    "DB_PASSWORD": { "generate": "password" },
+    "SECRET_KEY": { "generate": "hex" },
+    "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
+    "PUBLIC_URL": { "value": "${url}" },
+    "ADMIN_EMAIL": { "ask": "Admin e-mail address", "type": "email" },
+    "SITE_NAME": { "ask": "Name of the site" }
+  },
+  "login": { "user": "${ADMIN_EMAIL}", "password": "${ADMIN_PASSWORD}" },
+  "translations": {
+    "id": {
+      "description": "Memberi tahu saat cron job atau backup tidak berjalan.",
+      "ask": { "ADMIN_EMAIL": "Alamat email admin", "SITE_NAME": "Nama situs" }
+    }
+  }
+}
