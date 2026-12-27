@@ -2,19 +2,22 @@ services:
   monica:
     image: monica:4.1.2-apache
     restart: always
-    # `production` sends everybody to https.
+    # `production` sends everybody to https. The image makes and updates the tables whenever it is
+    # told to run Apache; the first account is made after that and before the page is open.
     entrypoint:
       - sh
       - -c
       - |
+        set -e
         case "$$APP_URL" in https:*) export APP_ENV=production ;; *) export APP_ENV=local ;; esac
-        exec entrypoint.sh apache2-foreground
+        entrypoint.sh apache2 -v
+        runuser -u www-data -- php /first-account.php
+        exec apache2-foreground
     environment: &environment
       APP_URL: ${PUBLIC_URL}
       APP_KEY: base64:${APP_KEY}
       HASH_SALT: ${HASH_SALT}
       APP_TRUSTED_PROXIES: "*"
-      # The first account can still be made.
       APP_DISABLE_SIGNUP: "true"
       APP_SIGNUP_DOUBLE_OPTIN: "false"
       DB_HOST: db
@@ -22,6 +25,11 @@ services:
       DB_USERNAME: monica
       DB_PASSWORD: ${DB_PASSWORD}
       LOG_CHANNEL: stderr
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@example.com}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+    configs:
+      - source: first-account
+        target: /first-account.php
     volumes:
       - storage:/var/www/html/storage
     depends_on:
@@ -55,6 +63,18 @@ services:
       interval: 5s
       timeout: 5s
       retries: 30
+
+configs:
+  first-account:
+    content: |
+      <?php
+      require '/var/www/html/vendor/autoload.php';
+      $$app = require '/var/www/html/bootstrap/app.php';
+      $$app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap();
+      if (! App\Helpers\InstanceHelper::hasAtLeastOneAccount()) {
+        App\Models\Account\Account::createDefault('Admin', 'Admin', getenv('ADMIN_EMAIL'), getenv('ADMIN_PASSWORD'));
+        echo "The first account is made.\n";
+      }
 
 volumes:
   storage:

@@ -13,13 +13,15 @@
     "DB_PASSWORD": { "generate": "password" },
     "APP_KEY": { "generate": "base64" },
     "HASH_SALT": { "generate": "password" },
-    "PUBLIC_URL": { "value": "${url}" }
+    "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
+    "PUBLIC_URL": { "value": "${url}" },
+    "ADMIN_EMAIL": { "ask": "Your e-mail address", "type": "email" }
   },
-  "login": { "note": "The first visitor creates the only account. Open the app right after the install." },
+  "login": { "user": "${ADMIN_EMAIL}", "password": "${ADMIN_PASSWORD}" },
   "translations": {
     "id": {
       "description": "Ingat hal penting tentang teman dan keluarga Anda.",
-      "note": "Pengunjung pertama membuat satu-satunya akun. Buka aplikasinya begitu selesai dipasang."
+      "ask": { "ADMIN_EMAIL": "Alamat email Anda" }
     }
   }
 }
