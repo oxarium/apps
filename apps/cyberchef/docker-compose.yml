@@ -1,0 +1,4 @@
+services:
+  cyberchef:
+    image: ghcr.io/gchq/cyberchef:11.7.0
+    restart: always

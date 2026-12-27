@@ -1,0 +1,63 @@
+services:
+  immich:
+    image: ghcr.io/immich-app/immich-server:v4.0.1
+    restart: always
+    environment:
+      DB_HOSTNAME: db
+      DB_USERNAME: immich
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_DATABASE_NAME: immich
+      REDIS_HOSTNAME: valkey
+      TZ: ${TIMEZONE:-UTC}
+    volumes:
+      - photos:/data
+      - cache:/cache
+    depends_on:
+      db:
+        condition: service_healthy
+      valkey:
+        condition: service_healthy
+
+  # The name is the one that the server looks for.
+  immich-machine-learning:
+    image: ghcr.io/immich-app/immich-machine-learning:v4.0.1
+    restart: always
+    volumes:
+      - models:/cache
+
+  db:
+    image: ghcr.io/immich-app/postgres:19-vectorchord1.5.0
+    restart: always
+    environment:
+      POSTGRES_DB: immich
+      POSTGRES_USER: immich
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_INITDB_ARGS: --data-checksums
+      # The disk is a local one. Inside gVisor it has another name, which this image takes for a network share.
+      IGNORE_DATABASE_FSTYPE: "true"
+    volumes:
+      - db:/var/lib/postgresql/data
+    shm_size: 128mb
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U immich -d immich"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+
+  valkey:
+    image: valkey/valkey:9.2.2-alpine
+    restart: always
+    volumes:
+      - valkey:/data
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  photos:
+  cache:
+  models:
+  db:
+  valkey:

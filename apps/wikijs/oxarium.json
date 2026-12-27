@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Wiki.js",
+  "description": "A wiki with a visual editor and Markdown.",
+  "category": "documents",
+  "tags": ["wiki", "docs", "markdown"],
+  "website": "https://js.wiki",
+  "docs": "https://docs.requarks.io",
+  "source": "https://github.com/requarks/wiki",
+  "memory": 300,
+  "web": [{ "service": "wiki", "port": 3000 }],
+  "managed": { "db": "postgres" },
+  "values": {
+    "DB_PASSWORD": { "generate": "password" },
+    "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
+    "ADMIN_EMAIL": { "ask": "Admin e-mail address", "type": "email" }
+  },
+  "login": { "user": "${ADMIN_EMAIL}", "password": "${ADMIN_PASSWORD}" },
+  "translations": {
+    "id": {
+      "description": "Wiki dengan editor visual dan Markdown.",
+      "ask": { "ADMIN_EMAIL": "Alamat email admin" }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Homepage",
+  "description": "A start page for your services and bookmarks.",
+  "category": "other",
+  "tags": ["dashboard", "start page", "bookmarks"],
+  "website": "https://gethomepage.dev",
+  "docs": "https://gethomepage.dev/configs/",
+  "source": "https://github.com/gethomepage/homepage",
+  "memory": 150,
+  "web": [{ "service": "homepage", "port": 3000 }],
+  "values": {
+    "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
+    "AUTH_SECRET": { "generate": "hex" },
+    "PUBLIC_URL": { "value": "${url}" },
+    "DOMAIN": { "value": "${host}" }
+  },
+  "login": {
+    "password": "${ADMIN_PASSWORD}",
+    "note": "The page is made of a few files. Change them in the app's Terminal, for example with: vi /app/config/services.yaml"
+  },
+  "translations": {
+    "id": {
+      "description": "Halaman awal untuk layanan dan bookmark Anda.",
+      "note": "Isi halamannya diatur lewat beberapa berkas. Ubah lewat Terminal aplikasi, misalnya dengan: vi /app/config/services.yaml"
+    }
+  }
+}

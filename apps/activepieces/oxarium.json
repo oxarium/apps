@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Activepieces",
+  "description": "Automations that join your apps, step by step.",
+  "category": "automation",
+  "tags": ["workflows", "integrations", "ai"],
+  "website": "https://www.activepieces.com",
+  "docs": "https://www.activepieces.com/docs",
+  "source": "https://github.com/activepieces/activepieces",
+  "memory": 2000,
+  "web": [{ "service": "activepieces", "port": 80 }],
+  "managed": { "db": "postgres" },
+  "values": {
+    "DB_PASSWORD": { "generate": "password" },
+    "SECRET_KEY": { "generate": "hex" },
+    "ENCRYPTION_KEY": { "generate": "hex", "length": 32 },
+    "PUBLIC_URL": { "value": "${url}" }
+  },
+  "login": { "note": "The first visitor creates the admin account. Open the app right after the install." },
+  "translations": {
+    "id": {
+      "description": "Otomatisasi yang menghubungkan aplikasi Anda.",
+      "note": "Pengunjung pertama membuat akun admin. Buka aplikasinya begitu selesai dipasang."
+    }
+  }
+}

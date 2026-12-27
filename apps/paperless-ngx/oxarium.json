@@ -7,7 +7,7 @@
   "website": "https://docs.paperless-ngx.com",
   "docs": "https://docs.paperless-ngx.com",
   "source": "https://github.com/paperless-ngx/paperless-ngx",
-  "memory": 700,
+  "memory": 750,
   "web": [{ "service": "paperless", "port": 8000 }],
   "managed": { "db": "postgres" },
   "values": {

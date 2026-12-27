@@ -96,6 +96,19 @@ python3 scripts/try.py your-app
 
 `check.py` reads the files. `try.py` starts the app with Docker Compose, opens its page, replaces its containers and opens the page again. CI does the same with your pull request.
 
+## What is different on a server
+
+`try.py` uses plain Docker. An Oxarium server runs every container inside [gVisor](https://gvisor.dev), and no program gets more rights than its container
+started with. Most apps do not notice. This is what we have met so far:
+
+| | |
+| --- | --- |
+| `sudo`, setuid, file capabilities | They give no rights. An app that opens port 80 this way, without being root, needs a port above 1023 |
+| The names of the other services | They stand in `/etc/hosts`. A program that asks a DNS server itself, such as nginx with `resolver`, does not find them |
+| A check of the file system | A volume shows itself as `v9fs`. An image that takes this for a network share needs its own switch: `IGNORE_DATABASE_FSTYPE` for Immich's Postgres |
+| ClickHouse | It compares its program in memory with a checksum, and there the two differ. Its setting `skip_binary_checksum_checks` leaves the check out |
+| Memory | An app takes more than in plain Docker, some of them twice as much. We measure it there and correct `memory` |
+
 ## Updating an app
 
 A pull request that changes the version of its images is enough. Say in one line what changed for people who run it, above all when they have to do something.

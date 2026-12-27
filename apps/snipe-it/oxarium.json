@@ -14,7 +14,7 @@
     "APP_KEY": { "generate": "base64", "length": 32 },
     "PUBLIC_URL": { "value": "${url}" },
     "TIMEZONE": { "ask": "Time zone" },
-    "LANGUAGE": { "ask": "Language, such as en-US or id-ID" },
+    "LANGUAGE": { "ask": "Language, for example en-US or id-ID" },
     "MAIL_FROM": { "ask": "Sender of e-mails", "type": "email" }
   },
   "login": { "note": "The first visitor creates the admin account. Open the app right after the install." },

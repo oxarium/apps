@@ -1,0 +1,11 @@
+services:
+  dokuwiki:
+    image: dokuwiki/dokuwiki:2026-07-14d
+    restart: always
+    environment:
+      PHP_TIMEZONE: ${TIMEZONE:-UTC}
+    volumes:
+      - storage:/storage
+
+volumes:
+  storage:

@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Rocket.Chat",
+  "description": "Team chat with channels, files and guests.",
+  "category": "chat",
+  "tags": ["team", "messages", "support"],
+  "website": "https://www.rocket.chat",
+  "docs": "https://docs.rocket.chat",
+  "source": "https://github.com/RocketChat/Rocket.Chat",
+  "memory": 950,
+  "web": [{ "service": "rocketchat", "port": 3000 }],
+  "values": {
+    "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
+    "PUBLIC_URL": { "value": "${url}" },
+    "ADMIN_USER": { "ask": "Admin user name" },
+    "ADMIN_EMAIL": { "ask": "Admin e-mail address", "type": "email" },
+    "REGISTRATION": { "ask": "Sign-up of new people", "type": "choice", "choices": ["Disabled", "Public", "Secret URL"] }
+  },
+  "login": { "user": "${ADMIN_USER}", "password": "${ADMIN_PASSWORD}" },
+  "translations": {
+    "id": {
+      "description": "Chat tim dengan kanal, berkas, dan tamu.",
+      "ask": { "ADMIN_USER": "Nama pengguna admin", "ADMIN_EMAIL": "Alamat email admin", "REGISTRATION": "Pendaftaran orang baru" }
+    }
+  }
+}

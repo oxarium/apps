@@ -1,0 +1,22 @@
+services:
+  syncthing:
+    image: syncthing/syncthing:2.2.0
+    restart: always
+    # The first start writes the settings with a sign-in: without one, the page would be open to everybody.
+    entrypoint:
+      - /bin/entrypoint.sh
+      - /bin/sh
+      - -c
+      - |
+        set -e
+        [ -f "$$STHOMEDIR/config.xml" ] || /bin/syncthing generate --gui-user="$$ADMIN_USER" --gui-password="$$ADMIN_PASSWORD"
+        exec /bin/syncthing
+    environment:
+      ADMIN_USER: ${ADMIN_USER:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      STNOBROWSER: "true"
+    volumes:
+      - data:/var/syncthing
+
+volumes:
+  data:

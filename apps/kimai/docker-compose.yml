@@ -1,0 +1,44 @@
+services:
+  kimai:
+    image: kimai/kimai2:2.77.0
+    restart: always
+    environment:
+      DATABASE_URL: mysql://kimai:${DB_PASSWORD}@db:3306/kimai?charset=utf8mb4&serverVersion=12.3.4-MariaDB
+      APP_SECRET: ${APP_SECRET}
+      DEFAULT_URI: ${PUBLIC_URL}
+      # Only the proxy reaches the container.
+      TRUSTED_PROXIES: REMOTE_ADDR
+      ADMINMAIL: ${ADMIN_EMAIL:-admin@example.com}
+      ADMINPASS: ${ADMIN_PASSWORD}
+      MAILER_URL: null://null
+      MAILER_FROM: ${ADMIN_EMAIL:-admin@example.com}
+      TIMEZONE: ${TIMEZONE:-UTC}
+    volumes:
+      - data:/opt/kimai/var/data
+      - invoices:/opt/kimai/var/invoices
+      - plugins:/opt/kimai/var/plugins
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mariadb:12.3.4
+    restart: always
+    environment:
+      MARIADB_DATABASE: kimai
+      MARIADB_USER: kimai
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    volumes:
+      - db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  data:
+  invoices:
+  plugins:
+  db:

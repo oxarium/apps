@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Opengist",
+  "description": "Share pieces of code and keep each one's history in Git.",
+  "category": "development",
+  "tags": ["gist", "snippets", "pastebin", "git"],
+  "website": "https://opengist.io",
+  "docs": "https://opengist.io/docs/",
+  "source": "https://github.com/thomiceli/opengist",
+  "memory": 40,
+  "web": [{ "service": "opengist", "port": 6157 }],
+  "values": {
+    "PUBLIC_URL": { "value": "${url}" }
+  },
+  "login": {
+    "note": "Whoever registers first is the admin. Then close the sign-up for others under Admin, Configuration."
+  },
+  "translations": {
+    "id": {
+      "description": "Bagikan potongan kode, lengkap dengan riwayatnya di Git.",
+      "note": "Yang mendaftar pertama menjadi admin. Setelah itu, tutup pendaftaran untuk orang lain di Admin, Configuration."
+    }
+  }
+}

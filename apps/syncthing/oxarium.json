@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Syncthing",
+  "description": "Keeps folders in sync between your devices.",
+  "category": "files",
+  "tags": ["sync", "backup", "peer-to-peer"],
+  "website": "https://syncthing.net",
+  "docs": "https://docs.syncthing.net",
+  "source": "https://github.com/syncthing/syncthing",
+  "memory": 40,
+  "web": [{ "service": "syncthing", "port": 8384 }],
+  "values": {
+    "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
+    "ADMIN_USER": { "ask": "Admin user name" }
+  },
+  "login": {
+    "user": "${ADMIN_USER}",
+    "password": "${ADMIN_PASSWORD}",
+    "note": "No port is open for your other devices: they reach this one through Syncthing's public relays, encrypted."
+  },
+  "translations": {
+    "id": {
+      "description": "Menyamakan isi folder di semua perangkat Anda.",
+      "note": "Tidak ada port terbuka untuk perangkat lain: mereka terhubung lewat relay publik Syncthing, terenkripsi.",
+      "ask": { "ADMIN_USER": "Nama pengguna admin" }
+    }
+  }
+}

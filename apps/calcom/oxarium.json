@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Cal.com",
+  "description": "Let people book a time in your calendar.",
+  "category": "business",
+  "tags": ["calendar", "appointments", "meetings"],
+  "website": "https://cal.com",
+  "docs": "https://cal.com/docs",
+  "source": "https://github.com/calcom/cal.com",
+  "memory": 2150,
+  "web": [{ "service": "calcom", "port": 3000 }],
+  "managed": { "db": "postgres" },
+  "values": {
+    "DB_PASSWORD": { "generate": "password" },
+    "SECRET_KEY": { "generate": "hex" },
+    "ENCRYPTION_KEY": { "generate": "password" },
+    "PUBLIC_URL": { "value": "${url}" }
+  },
+  "login": {
+    "note": "The first visitor creates the admin account. Then switch on disable-signup under Settings, Admin, Features so that nobody else can sign up."
+  },
+  "translations": {
+    "id": {
+      "description": "Biarkan orang memesan waktu di kalender Anda.",
+      "note": "Pengunjung pertama membuat akun admin. Lalu nyalakan disable-signup di Settings, Admin, Features supaya orang lain tidak bisa mendaftar."
+    }
+  }
+}

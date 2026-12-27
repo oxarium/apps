@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Twenty",
+  "description": "Customers, deals and tasks of your team in one CRM.",
+  "category": "business",
+  "tags": ["crm", "sales", "contacts"],
+  "website": "https://twenty.com",
+  "docs": "https://docs.twenty.com",
+  "source": "https://github.com/twentyhq/twenty",
+  "memory": 1850,
+  "web": [{ "service": "twenty", "port": 3000 }],
+  "managed": { "db": "postgres" },
+  "values": {
+    "DB_PASSWORD": { "generate": "password" },
+    "ENCRYPTION_KEY": { "generate": "base64" },
+    "PUBLIC_URL": { "value": "${url}" }
+  },
+  "login": { "note": "The first visitor creates the admin account. Open the app right after the install." },
+  "translations": {
+    "id": {
+      "description": "Pelanggan, transaksi, dan tugas tim Anda dalam satu CRM.",
+      "note": "Pengunjung pertama membuat akun admin. Buka aplikasinya begitu selesai dipasang."
+    }
+  }
+}
