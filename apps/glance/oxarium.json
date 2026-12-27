@@ -7,7 +7,7 @@
   "website": "https://github.com/glanceapp/glance",
   "docs": "https://github.com/glanceapp/glance/blob/main/docs/configuration.md",
   "source": "https://github.com/glanceapp/glance",
-  "memory": 40,
+  "memory": 60,
   "web": [{ "service": "glance", "port": 8080 }],
   "values": {
     "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
