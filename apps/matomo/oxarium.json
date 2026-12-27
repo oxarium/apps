@@ -7,7 +7,7 @@
   "website": "https://matomo.org",
   "docs": "https://matomo.org/guides/",
   "source": "https://github.com/matomo-org/matomo",
-  "memory": 160,
+  "memory": 200,
   "web": [{ "service": "matomo", "port": 80 }],
   "values": {
     "DB_PASSWORD": { "generate": "password" }

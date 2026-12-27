@@ -7,7 +7,7 @@
   "website": "https://rsshub.app",
   "docs": "https://docs.rsshub.app",
   "source": "https://github.com/DIYgod/RSSHub",
-  "memory": 350,
+  "memory": 650,
   "web": [{ "service": "rsshub", "port": 1200 }],
   "values": {
     "ACCESS_KEY": { "generate": "password" }
