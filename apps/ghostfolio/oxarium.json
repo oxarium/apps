@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema/oxarium.schema.json",
+  "name": "Ghostfolio",
+  "description": "Follow your stocks, funds and crypto in one portfolio.",
+  "category": "business",
+  "tags": ["finance", "portfolio", "stocks", "etf", "crypto"],
+  "website": "https://ghostfol.io",
+  "docs": "https://github.com/ghostfolio/ghostfolio#self-hosting",
+  "source": "https://github.com/ghostfolio/ghostfolio",
+  "memory": 400,
+  "web": [{ "service": "ghostfolio", "port": 3333 }],
+  "managed": { "db": "postgres" },
+  "values": {
+    "DB_PASSWORD": { "generate": "password" },
+    "ACCESS_TOKEN_SALT": { "generate": "password" },
+    "JWT_SECRET_KEY": { "generate": "hex" },
+    "PUBLIC_URL": { "value": "${url}" }
+  },
+  "login": { "note": "The first visitor becomes the admin. Open the app right after the install, then turn off User Signup under Admin Control." },
+  "translations": {
+    "id": {
+      "description": "Pantau saham, reksa dana, dan kripto dalam satu portofolio.",
+      "note": "Pengunjung pertama menjadi admin. Buka aplikasinya begitu selesai dipasang, lalu matikan User Signup di Admin Control."
+    }
+  }
+}
