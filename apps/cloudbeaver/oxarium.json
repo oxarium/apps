@@ -7,7 +7,7 @@
   "website": "https://github.com/dbeaver/cloudbeaver",
   "docs": "https://github.com/dbeaver/cloudbeaver/wiki",
   "source": "https://github.com/dbeaver/cloudbeaver",
-  "memory": 400,
+  "memory": 270,
   "web": [{ "service": "cloudbeaver", "port": 8978 }],
   "values": {
     "ADMIN_PASSWORD": { "generate": "password", "length": 24 },

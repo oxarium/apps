@@ -7,7 +7,7 @@
   "website": "https://pocket-id.org",
   "docs": "https://pocket-id.org/docs/setup/first-admin",
   "source": "https://github.com/pocket-id/pocket-id",
-  "memory": 80,
+  "memory": 40,
   "web": [{ "service": "pocket-id", "port": 1411 }],
   "values": {
     "ENCRYPTION_KEY": { "generate": "base64" },

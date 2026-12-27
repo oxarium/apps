@@ -7,7 +7,7 @@
   "website": "https://librespeed.org",
   "docs": "https://github.com/librespeed/speedtest/blob/master/doc_docker.md",
   "source": "https://github.com/librespeed/speedtest",
-  "memory": 100,
+  "memory": 130,
   "web": [{ "service": "gate", "port": 8080 }],
   "values": {
     "ADMIN_PASSWORD": { "generate": "password", "length": 24 },

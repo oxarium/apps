@@ -7,7 +7,7 @@
   "website": "https://semaphoreui.com",
   "docs": "https://semaphoreui.com/docs",
   "source": "https://github.com/semaphoreui/semaphore",
-  "memory": 150,
+  "memory": 30,
   "web": [{ "service": "semaphore", "port": 3000 }],
   "values": {
     "ADMIN_PASSWORD": { "generate": "password", "length": 24 },

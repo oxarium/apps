@@ -7,7 +7,7 @@
   "website": "https://glpi-project.org",
   "docs": "https://help.glpi-project.org",
   "source": "https://github.com/glpi-project/glpi",
-  "memory": 400,
+  "memory": 290,
   "web": [{ "service": "glpi", "port": 80 }],
   "values": {
     "DB_PASSWORD": { "generate": "password" },
