@@ -53,10 +53,11 @@ configs:
       cd /var/www/wallabag
       users() { PGPASSWORD="$$SYMFONY__ENV__DATABASE_PASSWORD" psql -qAt -h db -U wallabag -d wallabag -c 'SELECT 1 FROM wallabag_user LIMIT 1' 2>/dev/null; }
       console() { su -s /bin/sh nobody -c "php bin/console $$* --env=prod"; }
-      if [ "$$(users)" != 1 ]; then
+      if [ ! -e data/.first-start-done ]; then
         envsubst < /etc/wallabag/parameters.template.yml > app/config/parameters.yml
-        console wallabag:install -n
+        [ "$$(users)" = 1 ] || console wallabag:install -n
         console fos:user:change-password wallabag "$$ADMIN_PASSWORD"
+        touch data/.first-start-done
       fi
       exec /entrypoint.sh wallabag
 
