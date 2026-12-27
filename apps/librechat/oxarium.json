@@ -7,7 +7,7 @@
   "website": "https://www.librechat.ai",
   "docs": "https://www.librechat.ai/docs",
   "source": "https://github.com/danny-avila/LibreChat",
-  "memory": 750,
+  "memory": 800,
   "web": [{ "service": "librechat", "port": 3080 }],
   "values": {
     "CREDS_KEY": { "generate": "hex" },
