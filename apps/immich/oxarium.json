@@ -7,7 +7,7 @@
   "website": "https://immich.app",
   "docs": "https://docs.immich.app",
   "source": "https://github.com/immich-app/immich",
-  "memory": 1500,
+  "memory": 1850,
   "web": [{ "service": "immich", "port": 2283 }],
   "values": {
     "DB_PASSWORD": { "generate": "password" },
