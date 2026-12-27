@@ -4,6 +4,8 @@ services:
     restart: always
     command:
       - marimo
+      # Without it the log shows the address of the first sign-in, and the password is in it.
+      - --quiet
       - edit
       - --headless
       - --host=0.0.0.0
