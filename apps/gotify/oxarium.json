@@ -7,7 +7,7 @@
   "website": "https://gotify.net",
   "docs": "https://gotify.net/docs/",
   "source": "https://github.com/gotify/server",
-  "memory": 50,
+  "memory": 10,
   "web": [{ "service": "gotify", "port": 80 }],
   "values": {
     "ADMIN_PASSWORD": { "generate": "password", "length": 24 },

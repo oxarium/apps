@@ -7,7 +7,7 @@
   "website": "https://nodered.org",
   "docs": "https://nodered.org/docs/",
   "source": "https://github.com/node-red/node-red",
-  "memory": 150,
+  "memory": 100,
   "web": [{ "service": "node-red", "port": 1880 }],
   "values": {
     "CREDENTIAL_SECRET": { "generate": "hex" },

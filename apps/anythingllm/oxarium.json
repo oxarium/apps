@@ -7,7 +7,7 @@
   "website": "https://anythingllm.com",
   "docs": "https://docs.anythingllm.com",
   "source": "https://github.com/Mintplex-Labs/anything-llm",
-  "memory": 500,
+  "memory": 250,
   "web": [{ "service": "anythingllm", "port": 3001 }],
   "values": {
     "ADMIN_PASSWORD": { "generate": "password", "length": 24 },
