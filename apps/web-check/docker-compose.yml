@@ -35,7 +35,7 @@ configs:
       }
       :8080 {
         basic_auth {
-          {$$GATE_USER} {$$GATE_HASH}
+          "{$$GATE_USER}" "{$$GATE_HASH}"
         }
         reverse_proxy {$$APP} {
           header_up -Authorization
