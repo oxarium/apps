@@ -8,6 +8,7 @@ services:
       DB_CONNECTION_URI: postgres://infisical:${DB_PASSWORD}@db:5432/infisical
       REDIS_URL: redis://redis:6379
       SITE_URL: ${PUBLIC_URL}
+      INSTANCE_SETUP_TOKEN: ${SETUP_TOKEN}
       TELEMETRY_ENABLED: "false"
     depends_on:
       db:
