@@ -7,7 +7,7 @@
   "website": "https://miniflux.app",
   "docs": "https://miniflux.app/docs/",
   "source": "https://github.com/miniflux/v2",
-  "memory": 40,
+  "memory": 70,
   "web": [{ "service": "miniflux", "port": 8080 }],
   "managed": { "db": "postgres" },
   "values": {
