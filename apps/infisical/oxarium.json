@@ -7,20 +7,24 @@
   "website": "https://infisical.com",
   "docs": "https://infisical.com/docs",
   "source": "https://github.com/Infisical/infisical",
-  "memory": 900,
+  "memory": 1000,
   "web": [{ "service": "infisical", "port": 8080 }],
   "managed": { "db": "postgres" },
   "values": {
     "DB_PASSWORD": { "generate": "password" },
     "ENCRYPTION_KEY": { "generate": "hex", "length": 32 },
     "AUTH_SECRET": { "generate": "base64" },
+    "SETUP_TOKEN": { "generate": "password" },
     "PUBLIC_URL": { "value": "${url}" }
   },
-  "login": { "note": "The first visitor creates the admin account. Open the app right after the install." },
+  "login": {
+    "password": "${SETUP_TOKEN}",
+    "note": "The first page asks for this setup token and creates the admin account. Nobody can do that without it."
+  },
   "translations": {
     "id": {
       "description": "Menyimpan rahasia aplikasi dan tim Anda.",
-      "note": "Pengunjung pertama membuat akun admin. Buka aplikasinya begitu selesai dipasang."
+      "note": "Halaman pertama meminta token ini dan membuat akun admin. Tanpa token ini tidak ada yang bisa."
     }
   }
 }
